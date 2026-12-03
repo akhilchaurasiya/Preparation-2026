@@ -1,0 +1,229 @@
+----------------------------------------------OOPS---------------------------------------------------------
+
+Object-Oriented Programming (OOP) is a programming model that uses classes and objects. It’s utilized to break down a software program into reusable code.
+Object-Oriented Programming is the backbone of Java and it main aims is to implement the real world entities.
+Java is an object-oriented programming language that emphasizes the four fundamental principles of OOP: Inheritance, Abstraction, Polymorphism, and Encapsulation. Each of these principles is designed to increase flexibility, modularity, and maintainability in your code.
+
+
+------------------------Class-------------------------------------------------
+
+A class is a blueprint or template for creating objects.
+Once a class is defined, it can be used to create multiple objects.
+It is a user defined and  the class in Java can contain:
+
+Fields
+Methods
+Constructors
+Blocks
+Nested Class
+
+
+--------------------------------------Objects----------------------------------------------
+
+An object is a real world entity that has some properties and characteristics in a well defined boundary.
+An object is an instance of a class. When a class is instantiated, memory is allocated for the object, and the class's attributes and methods become accessible to that object.
+
+
+
+
+---------------------Pillars of OOPs:---------------------
+
+1. ---------------------------Inheritance-------------------------------------------
+
+Inheritance is a core feature of OOPs in which one class inherit all the properties of parent class.
+When you inherit from an existing class, you can reuse methods and fields of the parent class.
+Inheritance represents the IS-A relationship which is also known as a parent-child relationship.
+
+Types:-
+1. Single Inheritance:-In single inheritance, a child class inherits from only one parent class.
+2. Multilevel Inheritance:- In multilevel inheritance, a class inherits from a parent class, which is itself derived from another class.
+3. Heirarchical Inheritance:- When two or more classes inherits a single class, it is known as hierarchical inheritance. 
+4. Multiple Inheritaance:-Java does not support multiple inheritance with classes, meaning a class cannot inherit from more than one class. However, it supports multiple inheritance using interfaces. A class can implement multiple interfaces, allowing it to inherit abstract methods from different sources.
+5. Hybrid Inheritance:- Hybrid inheritance is a combination of two or more types of inheritance (e.g., single and multiple inheritance). 
+
+Example:-Imagine different types of vehicles like cars, buses, and bicycles. They all have some common features (like the ability to move, start, stop, etc.), but they also have their own unique characteristics. We can define a Vehicle class that holds the common features and create subclasses like Car, Bus, and Bicycle to inherit from Vehicle and add their specific features.
+
+example2:-In a family, a son can inherit characteristics from parents.
+
+------------------Is-a-relationship------------(inheritance)
+
+"is-a" relationship is when one class is a subclass of another class. This means that the class inherits the properties and actions of the other class. For example, a Dog class is an "is-a" relationship with an Animal class because a Dog is a specialized type of Animal. 
+
+class Vehicle {
+    void move() {
+        System.out.println("Vehicle is moving");
+    }
+}
+
+class Bike extends Vehicle {
+    // Bike IS-A Vehicle (inherits from Vehicle)
+    void pedal() {
+        System.out.println("Pedaling the bike");
+    }
+}
+
+
+------------------------has-a-relationship---------------------------
+
+Whenever an instance of one class is used in another class, it is called HAS-A relationship.
+where one class contains an instance of another class as a field. It implies ownership or a part-of relationship.
+
+class Engine {
+    void start() {
+        System.out.println("Engine is starting");
+    }
+}
+
+class Car {
+    // Car HAS-A Engine
+    private Engine engine;
+
+    public Car() {
+        engine = new Engine();  // Composition: Car owns Engine
+    }
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is driving");
+    }
+}
+
+
+
+
+
+
+-----------------------------------Abstraction--------------------------------------------
+
+Abstraction is the core features of OOps that hide the implementation details and only showing the essential features of an object. In Java, abstraction is achieved using abstract classes and interfaces.
+
+Example:-when we use an ATM, you just see options like "Withdraw Money" or "Check Balance." You don't need to know how the ATM connects to the bank, processes your request, or secures your transaction—those details are hidden from you
+
+abstract class Animal {
+    // Abstract method (without implementation)
+    abstract void sound();
+
+    // Regular method with implementation
+    public void sleep() {
+        System.out.println("Animal is sleeping");
+    }
+}
+
+// Concrete class providing implementation for the abstract method
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+
+
+----------------------------------Encapsulation-------------------------------------------------
+
+Encapsulation is the concept of wrapping data (fields/variables) and methods (behavior) into a single unit.
+It also involves restricting access to certain components by using access modifiers like private, public, protected, and providing public getter and setter methods to control access.
+
+example:-Tv remote Control
+when we are using tv remote then The inner workings of the remote—how the remote communicates with the TV, how the circuits are designed, and how the signals are transmitted , these are hidden from the users.We only need to press a button to perform an action like turning the TV on or adjusting the volume. The internal mechanism is encapsulated and hidden from the user.
+
+example2:-A bank account is a great example of encapsulation in real life. When you have a bank account, you interact with it through certain actions like depositing money, withdrawing money, or checking your balance. However, the internal processes of how the bank manages your money, secures your account, or updates its records are hidden from you.
+
+
+class BankAccount {
+    // Private fields to encapsulate data
+    private double balance;
+
+    // Constructor to initialize the balance
+    public BankAccount(double balance) {
+        this.balance = balance;
+    }
+
+    // Public method to deposit money
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        }
+    }
+
+    // Public method to withdraw money
+    public void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Withdrew: " + amount);
+        } else {
+            System.out.println("Insufficient funds");
+        }
+    }
+
+    // Public getter to check balance (No direct access to the field)
+    public double getBalance() {
+        return balance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(1000);
+        account.deposit(500);
+        account.withdraw(300); 
+        System.out.println("Current Balance: " + account.getBalance());
+    }
+}
+
+
+
+
+
+--------------------------------Difference -----------------------------------------------
+
+Feature                	Abstraction	                                                        Encapsulation
+Definition	         Hides implementation details and shows only essential features.         Hides data by restricting direct access and allows controlled access via methods.
+Purpose	                 Focuses on what an object does.	                        Focuses on how data is protected and accessed.
+Implementation     	Achieved using abstract classes and interfaces.         	Achieved using private fields, getters, and setters.
+
+
+
+
+------------------------------------------Polymorphism----------------------------------
+
+Polymorphism in Java can be defined as the ability of an object to take many forms.
+Polymorphism in java is a concept by which we can perform a single action in different ways. It is derived from 2 Greek word : poly and Morphs . The word poly means many and morphs means forms . 
+Polymorphism allows us to perform a single action in different ways. In other words, polymorphism allows you to define one interface and have multiple implementations. The word “poly” means many and “morphs” means forms, So it means many forms.
+
+
+example:-Consider a payment system where different types of payment methods (like Credit Card, Debit Card, and PayPal) are available. In this case, each payment method has a specific way to process payments, but they all share a common behavior: "process payment."
+
+example2:- Consider a person, who can have multiple characteristics at a time, the person can be a father, a son, and an employee at the same time. The same person acts differently in different scenarios, this shows polymorphism.
+
+In Java Polymorphism is mainly divided into two types: 
+
+1.Compile-time Polymorphism(static polymorphism):-
+
+Compile-time polymorphism is resolved during the compile time.
+Achieved through method overloading and constructor overloading.
+
+a) Method Overloading:-
+When there are multiple functions with the same name but different parameters then these functions are said to be overloaded. Functions can be overloaded by changes in the number of arguments or/and a change in the type of arguments.
+
+b) Constructor Overloading:-
+When a class has multiple constructors with different parameter lists.
+
+
+
+2.Runtime Polymorphism(Dynamic polymorphism):-
+
+Run-time polymorphism is resolved during the run time. It occurs when a method call to an overridden method is determined at runtime, typically through method overriding.
+Achieved through method overriding.
+
+a) Method Overriding:-
+Method overriding occurs when a subclass (child class) has the same method as the parent class.So it overrides the method of parent class into the child class.
+If the same method is defined in both the superclass and the subclass, then the method of the subclass class overrides the method of the superclass. This is known as method overriding.
+
+
+
+
+
+
+

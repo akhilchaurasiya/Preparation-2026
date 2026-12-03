@@ -1,0 +1,239 @@
+Servlet Question-----------------------
+
+-----------------------Servlet:------------------------------------------------
+
+Java Servlets provide a dynamic, component-based, platform-independent technique for developing web-based applications, 
+A servlet is a small Java program that runs within a Web server.
+Servlets receive and respond to requests from Web clients, usually across HTTP, the HyperText Transfer Protocol.
+it can consist of both static and dynamic webpages.
+Servlet is an interface defined in jakarta.servlet package. 
+
+
+A Servlet is a Java class that takes incoming requests, processes them, and generates a response to send back to the user. 
+For example, an HttpServlet takes an HTTP request, processes its headers and content, and uses that information to write HTML, CSS, and JavaScript code into an HTTP response that can be sent back to the user's browser. 
+
+
+------------------Servelt Container----------------------------------------------------------------
+
+The Servlet container is the component of an application server that interacts with Java servlets and is responsible for managing the execution of servlets and JSP pages for Java applications.
+It is responsible for managing the life-cycle of servlets, mapping a URL to a particular servlet, and ensuring that the URL requester has the correct access rights and many more such services.
+The application server receives HTTP requests and forwards the request to the servlet container. 
+The servlet container determines which servlet is able to service this request. 
+Then the container invokes the servlet, which reads data in the request and formulates a response. 
+Then the application server returns the dynamically generated response to the Client.
+
+
+-------------------Servlet Work--------------------------------------
+
+When a client sends a request to the application server, the application server receives and passes the request to the appropriate servlet. 
+The servlet processes the request, generates the response, and sends the response back to the application server.  
+The application server sends the response back to the client. 
+Most servlets are HTTPServlets, which receive HTTP requests and generate HTTP Responses out of HTML, CSS, and JavaScript code.
+
+--------------------Web Server---------------------------------------------
+
+A web server is used to handle HTTP requests sent by a client, and return HTTP responses. 
+ They are designed to serve static files from a website (HTML files, images, etc).
+
+-----------------------------Application Server:--------------------------------------
+
+An application server can also handle HTTP requests, but they are not limited to just HTTP. 
+An application server provides business logic, processes dynamic requests, and interacts with databases.
+ It handles the server-side functionality beyond just serving static content.
+Executes server-side code (e.g., Java Servlets, PHP scripts) to generate dynamic content.
+Communicates with the database server to retrieve or store data.
+
+
+
+A web server responsibility is to handler HTTP requests from client browsers and respond with HTML response. A web server understands HTTP language and runs on HTTP protocol. Apache Web Server is kind of a web server and then we have specific containers that can execute servlets and JSPs known as the servlet container.
+
+Application Servers provide additional features such as Enterprise JavaBeans support, JMS Messaging support, Transaction Management, etc. So we can say that the Application server is a web server with additional functionalities to help developers with enterprise applications.
+
+----------------------------Life Cycle of Servlet-------------------------------------------
+
+There are three life cycle methods of a Servlet 
+init(): Initializes the servlet, called once.
+service(HttpServletRequest req, HttpServletResponse res): Handles client requests, called for each request.
+destroy(): Cleans up resources before the servlet is destroyed.
+
+Steps:-
+Step-1 : Loading of Servlet
+When the application server (e.g. Apache Tomcat) starts up, the servlet container deploys and loads all the servlet classes.
+
+Step-2 : Creating an instance of Servlet
+Once all the Servlet classes are loaded, the servlet container creates only one instance for each servlet class. All requests to the servlet are executed on that same servlet instance. Some application servers can create multiple instances of a servlet to handle a high volume of incoming requests, but that is not the default behavior.
+
+Step-3 : Invoke init() method once
+Once all the servlet classes are instantiated, the init() method is invoked for each instantiated servlet. The init() method is used to initialize the servlet. The init() method is called only once.
+
+Step-4 : Invoke service() method repeatedly for each client request
+The servlet container calls the service method each time a request for the servlet is received. The service() method determines the type of Http request (GET, POST, PUT, DELETE, etc.) also calls doGet(), doPost(), doPut(), doDelete(), etc. methods as appropriate.
+
+Step-5 : Invoke destroy() method once
+The destroy() method is called only once at the end of the a servlet's life. The servlet container calls this method before removing the servlet instance from the service.
+
+
+-------------------------Servlet API---------------------------------------------------
+
+The Servlet API provides interfaces and classes that are required to build servlets. 
+These interfaces and classes represented in  two packages:
+jakarta.servlet package -  used by the servlet or web container.
+jakarta.servlet.http package - used for handling http requests.
+
+
+---------------------------------Servlet Class Hierarchy---------------------------------------------
+
+The servlet class hierarchy defines how various classes and interfaces are organized and extended to create a servlet.
+
+javax.servlet.Servlet
+The main interface that every servlet must implement either directly or indirectly.
+Defines the basic lifecycle methods (init(), service(), and destroy()).
+
+javax.servlet.ServletConfig
+Provides servlet configuration information, such as initialization parameters and the servlet's ServletContext.
+
+javax.servlet.ServletContext
+Provides a servlet with information about its environment, such as the web application's context.
+
+
+Object: The root of the class hierarchy in which all java class is inherited.
+(java.lang.Object)
+
+GenericServlet: An abstract class that implements the Servlet and ServletConfig interfaces.
+Provides basic implementations for most methods of the Servlet interface except service(), which must be overridden by subclasses.
+(javax.servlet.GenericServlet)
+
+HttpServlet: Extends GenericServlet to handle HTTP requests, providing HTTP-specific methods.
+handling HTTP-specific requests, such as doGet(), doPost(), doPut(), doDelete(), etc.
+(javax.servlet.http.HttpServlet)
+
+
+----------------------------------Client -Server architecture------------------------------
+
+In the servlet it has the client and server architecture :
+A client-server architecture is a networking model in which the server provides services to clients to perform user-based tasks.
+A client and a server are two pieces of software that might be on the same computer, or two different computers that might be separated by miles but connected by the Internet.
+Server - A server is software designed to process requests and deliver responses to another computer over the internet.
+Client - A client is a program that runs on a local machine requesting service from the server.
+
+Types of Architecture:-
+1-tier architecture:-In 1-tier architecture, the presentation layer, business logic, and data layers are all stored on a single device or a shared storage device. 
+Example :- MS Office 
+2-tier architecture:- In Two-Tier Architecture ,Client Directly communicates with the server and the Server Processes requests and interacts with the database.
+In 2-tier architecture, the presentation and business logic layers are stored on the client while the data layer is stored on a server.
+Example :- Reservation System
+3-tier Architecture:-The 3-Tier architecture contains another layer between the client and server. In this architecture, client can't directly communicate with the server.
+The application on the client-end interacts with an application server which further communicates with the database system.
+example : Mobile applications
+n-tier architecture:-In n-tier architecture, there are multiple Business Logic & Data Logic layers. It increases the flexibility and reusability of applications but can be difficult to implement.
+
+
+The client-server model works in three steps, as you can see below:
+
+The client, such as a workstation or smartphone, connects to the network using a physical or wireless LAN or internet connection.
+The client sends various requests to the server in order to submit, retrieve, or modify the data located on the server.
+The server processes each client request.
+
+Furthermore, there are three basic layers to client-server architecture:
+
+The presentation layer is the part of the application that the user interacts with, also known as the user interface.
+The business logic layer represents the actual code of an application and connects and instructs the presentation and data layers.
+The data layer is made out of database tables and the logic required to operate on them. 
+
+
+
+-----------------------------Deployement Descriptor---------------------------------------------------
+
+A deployment descriptor file, commonly known as web.xml, is an XML file used to configure a web application in Java EE (Java Platform, Enterprise Edition).
+Java web applications use a deployment descriptor file to define the URLs that map to servlets, and to determine which URLs require authentication and additional information.
+A deployment descriptor file specifies the classes, resources, and configuration of the application and how the web server uses them to serve HTTP requests.
+
+The deployment descriptor is a file named web.xml.
+It resides within the app's WAR beneath the WEB-INF/ directory.
+The root element of the web.xml file is <web-app>.
+The web.xml file defines mappings between URL paths and the servlets that will handle requests with those paths. 
+The application server uses this configuration to find the servlet that handles a given request, and calls the servlet method that corresponds to the HTTP request method used.
+To map a URL to a servlet, you declare the servlet with the <servlet> element, then define a mapping from a URL path to a servlet declaration with the <servlet-mapping> element.
+
+
+------------------------------------Servlet Config------------------------------------------------------
+
+ServletConfig is an interface used to pass configuration data to a servlet during initialization.
+ServletConfig is an object created by the Servlet Container, used to pass initial parameters or configuration information to a particular servlet during initialization.  
+The <servlet> XML element in the deployment descriptor (web.xml) has a subelement called <init-param>  used to pass parameters to a servlet from the web.xml file. 
+The ServletConfig object is returned by the getServletConfig() method of HttpServlet, and so the XML properties added to ServletConfig are only shared with the single servlet indicated.
+
+ServletConfig is indeed an object created by the Servlet Container. When a servlet is initialized, the container automatically creates a ServletConfig object and passes it to the servlet’s init() method. This object contains initialization parameters and configuration settings specific to that servlet, allowing the servlet to access those parameters as needed.
+
+--------------------------------------------------Servlet Context-----------------------------------------------
+
+ServletContext is an interface that provides a global context for the entire web application.
+ServletContext is the object created by the Servlet Container to share initial parameters or configuration information to all servlets and other components. 
+The <context-param> element used to declare the parameters of ServletContext. 
+It present outside the <servlet> element and inside the <web-app> element. 
+This object is returned by the getServletContext() method of HttpServlet.
+The <param-name> and <param-value> used to declare the parameter name and its value.
+
+
+
+ServletContext is indeed an object created by the Servlet Container when the web application is deployed. It represents the application environment and is shared among all servlets within the same web application, providing a way to share resources and information across servlets. 
+ServletContext serves as a global configuration and information-sharing mechanism for the entire web application.
+
+This `ServletContext` object can be accessed by any servlet in the application via the `getServletContext()` method, either directly in the servlet or indirectly through `ServletConfig`.
+
+
+----------------------------------Filter-----------------------------------------------
+
+Servlet Filters are used to intercept a request and conduct pre-processing or post-processing on that request. 
+They can be used to perform tasks such as logging, authentication and authorization, encryption or decryption, and formatting the request header or body before sending it to the servlet.
+Filters are configured in the deployment descriptor of a web application and then map to either servlet names or URL patterns in your application's deployment descriptor. 
+Servlet filters are pluggable, i.e. Servlets and filters both are unaware of each other and we can add or remove a servlet filter just by editing web.xml.
+
+
+Work----------
+
+When the application starts up, the Servlet Container creates an instance of each filter that is declared in the deployment descriptor.
+When a request reaches the Servlet Container, it checks if any filter has the same URL pattern as a requested URL.
+If any filter has a matching URL pattern, then its code gets executed.
+If the filter executes successfully without any errors, then the filtered request passes to the target servlet.
+The servlet processes the filtered request and returns the response.
+The response also passes through the filter.
+At last, the filtered response passed to the Servlet Container which passes it to the client.
+
+
+Filter API:-
+
+Filter API is a part of servlet API and defined inside javax.servlet package.
+The Filter API has three Interfaces - Filter, FilterChain, and FilterConfig. 
+We create filters by implementing the Filter Interface, which provides the life cycle methods for a filter. 
+Filters perform filtering in the doFilter() method. 
+Every Filter has access to a FilterConfig object that contains its initialization parameters. 
+We can create multiple filters for a single resource, which is known as a Filter Chain. 
+The FilterChain object used to call the next filter or resource in the chain.
+
+
+Configure:-
+Filters are defined and then mapped to a URL or Servlet, in much the same way as Servlet is defined and then mapped to a URL pattern. 
+We use <filter> and <filter-mapping> elements in the web.xml to create a filter and map that to a URL or Servlet.
+
+
+--------------------------Request Dispatcher-----------------------------------
+
+
+The RequestDispatcher interface in Java Servlet API is used for forwarding a request from one servlet to another resource (such as another servlet, JSP, or HTML file) on the server, or for including the content of another resource in the response. 
+The Request Dispatcher interface defines an object that passes along the client's request to any other resources (servlet, JSP file, or HTML file) on the server.
+The servlet container creates the RequestDispatcher object. 
+The getRequestDispatcher(String) method of the ServletRequest interface returns the Request Dispatcher object.
+
+RequestDispatcher interface defined in the javax.servlet package provides two methods:
+forward(ServletRequest request, ServletResponse response):-forward() passes a request from one servlet to another resource on the server. 
+
+include(ServletRequest request, ServletResponse response):-include() does not entirely transfer control over the request and reponse object to the next resource.  
+Includes the content of another resource in the response. The response from the included resource is embedded in the main response.
+
+
+Ex:-
+RequestDispatcher dispatcher = request.getRequestDispatcher("/targetResource");
+dispatcher.forward(request, response);
+
+

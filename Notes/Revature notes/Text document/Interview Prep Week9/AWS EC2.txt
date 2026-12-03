@@ -1,0 +1,210 @@
+----------------------------------------AWS EC2-----------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+
+Amazon Elastic Compute Cloud, EC2 is a web service from Amazon that provides re-sizable compute services in the cloud.
+They are re-sizable because you can quickly scale up or scale down the number of server instances you are using if your computing requirements change.
+It is designed to make web-scale cloud computing easier for developers by offering flexible and scalable virtual servers (known as instances) on demand.
+
+AMAZON EC2 Provides:-
+
+1)Instances:-
+An EC2 instance is a virtual server that runs applications in the AWS cloud.
+An Amazon EC2 instance is a virtual server in Amazon's Elastic Compute Cloud (EC2) scalable compute platform for running applications on the Amazon Web Services (AWS) cloud. 
+
+
+Types of Instances:
+General Purpose (e.g., t2.micro, t3.medium): Balance of compute, memory, and network resources.
+General purpose instances provide a balance of compute, memory and networking resources, and can be used for a variety of diverse workloads. 
+
+Compute Optimized (e.g., c5.large): Ideal for compute-heavy tasks like batch processing.
+Compute Optimized instances are ideal for compute bound applications that benefit from high performance processors. 
+
+Memory Optimized (e.g., r5.large): Suited for memory-intensive workloads such as databases.
+Memory optimized instances are designed to deliver fast performance for workloads that process large data sets in memory.
+
+Storage Optimized (e.g., i3.large): Designed for high read/write workloads like NoSQL databases.
+Storage optimized instances are designed for workloads that require high, sequential read and write access to very large data sets on local storage. 
+
+HPC Instances (e.g.,hpc7g ) :-
+High performance computing (HPC) instances are purpose built to offer the best price performance for running HPC workloads at scale on AWS. 
+
+GPU Instances (e.g., p3.2xlarge): For high-performance GPU workloads like machine learning or 3D rendering.
+
+Lifecycle:
+Launch: Create and start an instance from an AMI.
+Running: The instance is operating and ready for use.
+Stop: Temporarily halt the instance (you can restart it later).
+Terminate: Permanently delete the instance and release resources.
+
+
+2)AMI(Amazon Machine Image):-
+An AMI is a pre-configured template that contains the information necessary to launch an EC2 instance. like OS, Application Stack.
+An Amazon Machine Image (AMI) is an image that provides the software that is required to set up and boot an Amazon EC2 instance. 
+Each AMI also contains a block device mapping that specifies the block devices to attach to the instances that you launch. 
+You must specify an AMI when you launch an instance. 
+The AMI must be compatible with the instance type that you chose for your instance. 
+it contains :- Region , Operating System, Process architecture , root device type , virtualization type.
+
+An Amazon Machine Image (AMI) provides the information required to launch an instance, which is a virtual server in the cloud. You must specify a source AMI when you launch an instance. You can launch multiple instances from a single AMI when you need multiple instances with the same configuration. You can use different AMIs to launch instances when you need instances with different configurations. 
+
+
+Types of AMIs:
+AWS-provided AMIs: Standard OS images such as Ubuntu, Windows Server, or Amazon Linux.
+Custom AMIs: AMIs created by users from existing instances to include specific configurations or applications.
+Marketplace AMIs: Pre-built images offered by third-party vendors, including software and support.
+
+
+3) Key Pairs:-
+Key pairs are used for secure SSH (Linux) or RDP (Windows) access to your EC2 instances.
+
+Components:
+Private Key: Kept by the user and used to securely log into an EC2 instance.
+Public Key: Stored in AWS and associated with the instance.
+
+4)Security  Group:-
+A security group acts as a virtual firewall that controls the inbound and outbound traffic to and from your EC2 instances.
+
+Rules:
+Inbound Rules: Define the traffic that is allowed to reach the instance (e.g., SSH access from a specific IP or HTTP traffic on port 80).
+Outbound Rules: Define the traffic that can leave the instance (e.g., allowing all outgoing traffic).
+
+
+------------------------------------------SSH-------------------------------------------------------------------
+
+SSH, also known as Secure Socket Shell, is a network protocol that provides administrators with a secure way to access a remote computer. SSH also refers to the suite of utilities that implement the protocol.
+To SSH into an EC2 instance 
+Linux : Open Terminal . Type ssh ec2-user@<Public IPV4> -i <PrivateKey>
+Windows : Use Putty and PuttyGen
+
+
+--------------------------------------AWS Pricing---------------------------------------------------------
+
+There are multiple ways to pay for EC2 instances: 
+On-Demand:-
+Pay for compute capacity by the hour or second (depending on instance type) with no long-term commitments.
+Users that prefer the low cost and flexibility of EC2 without any upfront payment or long-term commitment
+Applications with short-term, spiky, or unpredictable workloads that cannot be interrupted
+
+Savings Plans:-
+Savings Plans is a flexible pricing model that can help you reduce your bill by up to 72% compared to On-Demand prices, in exchange for a commitment to a consistent amount of usage (measured in $/hour) 
+for a 1- or 3-year term.
+AWS offers three types of Savings Plans: Compute Savings Plans, EC2 Instance Savings Plans, and Amazon SageMaker Savings Plans. 
+
+Reserved Instances:-
+Pay upfront or in installments for a 1- or 3-year commitment to use specific instance types in a specific region.
+Best for: Predictable, long-term workloads that run continuously.
+Significant discounts, up to 75% over On-Demand pricing.
+
+A Reserved Instance is a reservation of resources and capacity, for either one or three years, for a particular Availability Zone within a region. Unlike on-demand, when you purchase a reservation, you commit to paying for all of the hours of the 1- or 3-year term; in exchange, the hourly rate is lowered significantly.
+
+
+Amazon EC2 Spot Instances:-
+Purchase unused EC2 capacity at steep discounts (up to 90% off On-Demand prices).
+Best for: Flexible, fault-tolerant applications that can be interrupted (instances can be reclaimed by AWS with little notice).
+Pricing: Very low, but the availability of instances is not guaranteed.
+
+
+
+-------------------------------------------Dedicated Hosts-------------------------------------------------------
+
+A Dedicated Host is a physical EC2 server fully dedicated for your use. Dedicated Hosts can help you reduce costs by allowing you to use your existing server-bound software licenses, including Windows Server, SQL Server, and SUSE Linux Enterprise Server.
+
+Dedicated Hosts can be purchased On-Demand (hourly) or can be purchased as part of Savings Plans.
+Dedicated Hosts are recommended for:
+Users looking to save money on licensing costs.
+
+
+
+---------------------------------------------Amazon Elastic Block Store-----------------------------------------
+
+Amazon Elastic Block Store (Amazon EBS) provides scalable, high-performance block storage resources that can be used with Amazon Elastic Compute Cloud (Amazon EC2) instances.
+
+It provides persistent, high-performance storage for EC2 instances, meaning data remains even if the instance is stopped or terminated.
+
+With Amazon Elastic Block Store, you can create and manage the following block storage resources:-
+
+Amazon EBS volumes :-
+ These are storage volumes that you attach to Amazon EC2 instances. 
+After you attach a volume to an instance, you can use it in the same way you would use a local hard drive attached to a computer, for example to store files or to install applications.
+
+
+Amazon EBS snapshots :-
+These are point-in-time backups of Amazon EBS volumes that persist independently from the volume itself. You can create snapshots to back up the data on your Amazon EBS volumes. You can then restore new volumes from those snapshots at any time.
+
+
+Features:-
+Persistent Storage: Data is retained even if the associated EC2 instance is stopped or terminated.
+Scalability: EBS volumes can be resized dynamically without affecting running applications.
+High Availability: EBS volumes are automatically replicated within the same Availability Zone, ensuring data durability and reliability.
+Snapshots: EBS supports creating point-in-time snapshots of volumes for backup and recovery or replication across regions.
+Backup & Restore: Snapshots allow easy backup and restore processes, and can be stored in Amazon S3.
+
+
+
+------------------------------------------Amazon EBS Volume Types-------------------------------------------------
+
+Amazon EBS provides multiple volume types that allow you to optimize storage performance and cost for a broad range of applications. 
+
+Types:-
+
+General Purpose SSD (gp2) : It balances price performance for a wide variety of transactional workloads.
+Provisioned IOPS SSD (io1) : Highest performance SSD volume designed for latency-sensitive transactional workloads. 
+Throughput Optimized HDD (st1) : Low cost HDD volume designed for frequently accessed, throughput intensive workloads
+Cold HDD (sc1) : Lowest cost HDD volume designed for less frequently accessed workloads.
+
+
+
+
+----------------------------------------Amazon EC2 Auto Scaling---------------------------------------------------
+
+A service that automatically adjusts the number of EC2 instances in your application based on demand. It ensures that the right number of instances are running to handle the incoming traffic.
+
+Amazon EC2 Auto Scaling helps you ensure that you have the correct number of Amazon EC2 instances available to handle the load for your application. 
+You create collections of EC2 instances, called Auto Scaling groups. 
+You can specify the minimum number of instances in each Auto Scaling group, and Amazon EC2 Auto Scaling ensures that your group never goes below this size. 
+You can specify the maximum number of instances in each Auto Scaling group, and Amazon EC2 Auto Scaling ensures that your group never goes above this size. 
+If you specify the desired capacity, either when you create the group or at any time thereafter, Amazon EC2 Auto Scaling ensures that your group has this many instances. 
+If you specify scaling policies, then Amazon EC2 Auto Scaling can launch or terminate instances as demand on your application increases or decreases.
+
+
+Benefits:-
+Improve fault tolerance : Improve fault tolerance through automatic detection and replacement of unhealthy instances.
+Increase availability : Increase availability with predictive or dynamic scaling policies with the right amount of compute capacity.
+Optimize workload performance and cost : Optimize workload performance and cost by combining purchase options and instance types.
+Reduce complexity : Reduce the complexity of configuration changes and application deployments with instance refresh.
+
+
+
+------------------------------Amazon EC2 Security groups---------------------------------------------------------
+
+A security group controls the traffic that is allowed to reach and leave the resources that it is associated with
+
+A security group acts as a virtual firewall for your EC2 instances to control incoming and outgoing traffic. 
+Inbound rules control the incoming traffic to your instance, and outbound rules control the outgoing traffic from your instance. 
+When you launch an instance, you can specify one or more security groups. 
+If you don't specify a security group, Amazon EC2 uses the default security group for the VPC. 
+After you launch an instance, you can change its security groups.
+
+AWS provides security groups as one of the tools for securing your instances, and you need to configure them to meet your security needs. 
+
+
+A security group can be used only in the VPC for which it is created. 
+You can associate each instance with multiple security groups, and you can associate each security group with multiple instances. 
+You add rules to each security group that allow traffic to or from its associated instances. 
+You can modify the rules for a security group at any time. 
+New and modified rules are automatically applied to all instances that are associated with the security group. 
+
+
+
+------------------------------------------Amazon EC2 Key pairs-------------------------------------------------
+
+A key pair, consisting of a public key and a private key, is a set of security credentials that you use to prove your identity when connecting to an Amazon EC2 instance. 
+For Linux instances, the private key allows you to securely SSH into your instance. 
+For Windows instances, the private key is required to decrypt the administrator password, which you then use to connect to your instance.
+
+
+Amazon EC2 stores the public key on your instance, and you store the private key, 
+It's important that you store your private key in a secure place because anyone who possesses your private key can connect to your instances that use the key pair.
+
+When you launch an instance, you can specify a key pair, so that you can connect to your instance using a method that requires a key pair. 
+

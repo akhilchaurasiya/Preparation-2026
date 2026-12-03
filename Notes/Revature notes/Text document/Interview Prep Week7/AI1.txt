@@ -1,0 +1,116 @@
+Artificial Intelligence:
+
+Artificial intelligence (AI) is the simulation of human intelligence in machines that are programmed to think and act like humans. 
+It refers to the computer system that mimic the human intelligence, enabling them to solve problems and understand language. 
+Artificial Intelligence is a method of making a computer, a computer-controlled robot, or a software think intelligently like the human mind. 
+AI is accomplished by studying the patterns of the human brain and by analyzing the cognitive process. 
+The outcome of these studies develops intelligent software and systems.
+
+Difference btw Weak And Strong Ai:
+
+1) Weak AI (Narrow AI):
+
+Definition: Weak AI refers to systems designed and trained for a specific task. These systems do not possess general intelligence or consciousness. They excel at solving narrowly defined problems but cannot operate beyond their predefined scope.
+Examples: Virtual assistants like Siri or Alexa, recommendation algorithms, self-driving cars, image recognition systems, and spam filters.
+Key Point: Task-specific and can’t learn or perform tasks outside their training.
+
+2)Strong AI (General AI):
+
+Definition: Strong AI refers to a theoretical system with general intelligence comparable to human cognition. It can understand, learn, and apply intelligence across a wide range of tasks, just like a human being.
+Examples: We haven’t achieved strong AI yet, but the concept involves machines capable of reasoning, problem-solving, and adapting in ways similar to human thought processes.
+Key Point: Human-like intelligence with the ability to perform any intellectual task.
+------------------------------------------------------------------------------------------
+Machine Learning: 
+
+Machine Learning (ML) is a subset of artificial intelligence (AI) that allows computers to learn from data and improve their performance over time without being explicitly programmed.
+
+Example in Real Life:
+Recommendation Systems: When Netflix suggests shows based on your viewing history, or Amazon recommends products, those are examples of machine learning systems using patterns from past data to predict what might interest you next.
+
+* Key Concepts:
+
+Training: The system is fed with a large set of data to learn patterns.
+Testing: The trained model is then tested on new data to evaluate how well it performs.
+
+* Types of Machine Learning:
+
+Supervised Learning: The model is trained on labeled data, where both the input and the correct output are provided. The goal is to learn a mapping from inputs to outputs.
+Example: Email spam detection 
+	 Image Classification
+	 Medical Diagnosis
+	 Fraud Detection
+	 Natural Language Processing
+
+Unsupervised Learning: The model works on unlabeled data, identifying patterns or relationships in the data without explicit instructions about what the output should be.
+Example: Customer segmentation (grouping customers with similar behavior).
+	Market Segmentation
+	Anomaly Detection
+	Recommendation Systems
+	Image and Document Clustering
+
+Reinforcement Learning: The model learns through a system of rewards and punishments by interacting with an environment, improving its actions over time.
+Example: Training robots to navigate a space or AlphaGo winning against human players.
+-------------------------------------------------------------------------------------------
+* Deep Learning:
+
+Deep Learning is a subset of machine learning that focuses on training artificial neural networks inspired by the human brain's structure and functioning.
+ 
+Characteristics of Deep Learning:
+
+Automatic Feature Extraction: Deep learning algorithms have the ability to automatically extract relevant features from raw data, eliminating the need for explicit feature engineering.
+Deep Neural Networks: Deep learning employs neural networks with multiple layers of interconnected nodes (neurons), enabling the learning of complex hierarchical representations of data.
+High Performance: Deep learning has demonstrated exceptional performance in domains such as computer vision, natural language processing, and speech recognition, often surpassing traditional machine learning approaches
+
+* Application of AI:
+
+Natural Language Processing (NLP)
+Image and Video Analysis
+Robotics and Automation
+Recommendation Systems
+Financial Services
+Healthcare
+Virtual Assistants and Chatbots
+Gaming
+Smart Homes and IoT
+-------------------------------------------------------------------------------------------
+* Generative AI:
+
+Generative AI is a subset of artificial intelligence that focuses on creating or generating new content, such as images, text, music, or videos, based on patterns and examples from existing data. 
+It involves training algorithms to understand and analyze a large dataset and then using that knowledge to generate new, original content similar in style or structure to the training data.
+
+Working of Generative AI:
+
+Training Data:
+The model is trained on large datasets (e.g., text, images) to learn patterns and relationships within the data.
+
+Neural Networks:
+The model uses deep learning, especially neural networks, to process the data and recognize these patterns.
+
+Model Types:
+GANs: Two networks, a Generator (creates new content) and a Discriminator (evaluates if it’s real or fake), work together to improve content generation.
+Transformers: Models like GPT use attention mechanisms to understand context, generating coherent content like text or code.
+
+Generating Content:
+Once trained, the model can generate new, original content (e.g., text, images) based on what it learned from the training data.
+
+Iterative Refinement: 
+Generative AI models are often trained through an iterative process of training, evaluating the generated output, and adjusting the model's parameters to improve the quality and realism of the generated content. This process continues until the model produces satisfactory results.
+
+Application of GEN AI:
+
+Image Synthesis and Editing
+Text Generation and Natural Language Processing
+Music Composition
+Video Game Design
+Product Design and Prototyping
+Video Synthesis and Deepfakes
+Fashion and Style Generation
+Storytelling and Content Creation
+
+Disadvantages of GEN AI:
+
+Ethical Concerns
+Lack Of Control
+Quality issues
+Complexity
+-------------------------------------------------------------------------------------------

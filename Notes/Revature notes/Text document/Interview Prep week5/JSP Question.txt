@@ -1,0 +1,328 @@
+--------------------JSP----------------------------------
+Java server pages
+JSP is a server side technology that is used to create dynamic web application just like Servlet technology.
+
+It can be thought of as an extension to Servlet because it provides more functionality than servlet such as expression language, JSTL, etc.
+A JSP page consists of HTML tags and JSP tags. 
+The JSP pages are easier to maintain than Servlet because we can separate designing and development. 
+It provides some additional features such as Expression Language, Custom Tags, etc.
+
+Advantages :-
+Extension to Servlet : JSP technology is the extension to Servlet technology. We can use all the features of the Servlet in JSP. In addition to, we can use implicit objects, predefined tags, expression language and Custom tags in JSP, that makes JSP development easy.
+Easy to maintain : JSP can be easily managed because we can easily separate our business logic with presentation logic. In Servlet technology, we mix our business logic with the presentation logic.
+Fast Development: No need to recompile and redeploy. If JSP page is modified, we don't need to recompile and redeploy the project. The Servlet code needs to be updated and recompiled if we have to change the look and feel of the application.
+Less code than Servlet : In JSP, we can use many tags such as action tags, JSTL, custom tags, etc. that reduces the code. Moreover, we can use EL, implicit objects, etc.
+
+
+---------------------------JSP Life Cycle-----------------------------------------
+
+Translation of JSP Page
+Compilation of JSP Page
+Classloading (the classloader loads class file)
+Instantiation (Object of the Generated Servlet is created).
+Initialization ( the container invokes jspInit() method).
+Request processing ( the container invokes _jspService() method).
+Destroy ( the container invokes jspDestroy() method).
+
+1.Translation Phase:
+JSP to Servlet Conversion: When a JSP page is requested for the first time or when it’s modified, the container translates the JSP page into a Java servlet.
+This step converts the HTML and JSP code into Java code that can be executed by the server.
+Directives: <%@ page %>, <%@ include %>, etc., are processed.
+
+2.Compilation Phase:
+Servlet Compilation: The generated Java servlet code from the JSP page is compiled into a .class file (bytecode).
+This step makes the servlet ready for execution.
+
+3.Loading and Instantiation:
+Class Loading: The servlet container loads the compiled servlet class into memory.
+Instantiation: An instance of the servlet class is created to handle requests.
+
+4. Initialization (jspInit() Method):
+Initialization: The container calls the jspInit() method, which is equivalent to the init() method in a regular servlet. This method is executed once, when the JSP servlet instance is created, to perform any required initialization tasks.
+
+5.Request Handling (_jspService() Method):
+Service Method: For each client request, the container invokes the _jspService() method. This method handles the processing of HTTP requests (GET, POST, etc.), executing the main logic of the JSP page.
+
+6. Destruction (jspDestroy() Method):
+In the destruction phase, the container calls the jspDestroy() method to perform cleanup tasks before the JSP servlet is removed from memory. This method is executed when the servlet is no longer needed.
+The jspDestroy() method is called only once, ensuring that any necessary cleanup is done before the servlet instance is destroyed.
+
+
+---------------------------JSP Tags-----------------------------------------
+
+1. Directive Tag:
+Directive tags provide general information about the JSP page to the JSP engine. A directive tag always starts with <%@ and ends with %>.
+
+There are 3 types of directives: page, include, and taglib.
+
+The general syntax for the 3 directives is:
+
+<%@ page attribute-list %>
+<%@ include attribute-list %>
+<%@ taglib attribute-list %>
+
+A page directive informs the JSP engine about the overall properties of a JSP page.
+<%@ page language=”java” %>
+
+An include directive tells the JSP engine to include the contents of another file (HTML, JSP, etc) into the current file. For example:
+<%@ include file=”test.jsp” %> 
+
+A taglib directive is used to associate a prefix with a tag library. For example:
+<%@ taglib prefix=”test” uri=”taglib.tld” %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
+
+
+2. Declaration Tag:
+Declarations declare and define variables and methods that can be used in the JSP page.
+A declaration always starts with <%! and ends with %>.
+
+
+<%!
+     String name[] = {“biswa”, “amit”, “sreejan”};
+
+     String getName(int i) {
+        return name[i];
+     }
+%>
+
+
+
+3. Scriptlet Tag:
+Scriptlets are used to embed any Java code fragments in the JSP page.
+<%
+   out.print("");        
+   i++;
+   out.print("The value of i is now:  " + i);
+   out.print("");
+%>
+
+
+
+4. Expression Tag:
+Expression tags are used as a shortcut to print values in the output HTML in a JSP page. Syntax of Expression tag is:
+
+<%= variable %> 
+The expression is evaluated each time the page is accessed, and its value is then embedded in the output HTML.  
+
+
+
+
+5. Action Tag:
+Action tags are used to provide request–time instructions to the JSP container or JSP engine.
+ There are 7 types of action tags.
+
+<jsp:forward>:-Used to forward a request to a target page
+<jsp:include>:-Includes a file in the current JSP page
+<jsp:useBean> :-Invokes and searches for an existing bean.
+<jsp:getProperty>: Retrieves a property from a bean or creates a bean in a defined scope.
+<jsp:setProperty>: Sets the property for a bean.
+<jsp:param>: Defines a parameter to pass to an included or forwarded page.
+<jsp:plugin>: Embeds a Java applet or JavaBean.
+
+
+
+6. Comment Tag:
+Comments are used for documentation purposes but do not affect the output of the JSP page in any way. The syntax of a JSP comment is:
+
+<%-- Anything you want to be commented --%>
+
+
+
+---------------------------Java Scriptlet Elements------------------------------------
+
+The scripting elements provides the ability to insert java code inside the jsp. 
+
+There are three types of scripting elements:
+
+scriptlet tag :-A scriptlet tag is used to execute java source code in JSP. 
+<%  java source code %>
+
+expression tag :-It is mainly used to print the values of variable or method.
+<%=  statement %> 
+
+declaration tag:-The JSP declaration tag is used to declare fields and methods
+<%!  field or method declaration %> 
+
+
+
+
+------------------------JSP Implicit Objects---------------------------
+
+JSP implicit objects are pre-defined objects that the JSP container automatically creates and makes available to developers. These objects simplify the development process by providing direct access to various functionalities
+These objects are created by the web container that are available to all the jsp pages.
+
+There are 9 jsp implicit objects. 
+
+1. request
+Type: HttpServletRequest
+Description: Represents the client's request. It contains data about the request, such as parameters, headers, attributes, and the request method (GET, POST, etc.).
+Usage: Retrieve parameters, query strings, and request attributes.
+
+2. response
+Type: HttpServletResponse
+Description: Represents the server's response to the client. It allows setting response headers, status codes, and writing output to the client.
+Usage: Send data back to the client, redirect to another resource, or set content types.
+
+3. out
+Type: JspWriter
+Description: Used to send content directly to the client. It’s similar to a PrintWriter and allows outputting HTML, text, or other data.
+Usage: Write content to the response, such as HTML or plain text.
+
+4. session
+Type: HttpSession
+Description: Represents the session between the client and the server. It allows storing and retrieving user-specific data that persists across multiple requests.
+Usage: Store user data like login status, preferences, or shopping cart information.
+
+5. application
+Type: ServletContext
+Description: Represents the web application context. It allows sharing data across the entire application, accessible by all JSPs and servlets.
+Usage: Store global variables, access application-wide initialization parameters, or manage resources like databases.
+
+6. config
+Type: ServletConfig
+Description: Contains configuration information for the JSP page, including initialization parameters.
+Usage: Access initialization parameters or get the ServletContext object.
+
+7. pageContext
+Type: PageContext
+Description: Provides access to all the other implicit objects and gives methods to manage attributes at different scopes (page, request, session, application).
+Usage: Manage attributes, forward requests, or include content from other resources.
+
+8. page
+Type: Object
+Description: Refers to the current JSP page instance. It is similar to this in a Java class.
+Usage: Used internally by the JSP engine, rarely used explicitly in JSP code.
+
+9. exception
+Type: Throwable
+Description: Available in error pages. It represents the exception object that caused the error.
+Usage: Access details of the exception that triggered the error page and display relevant information to the user.
+
+
+
+
+-----------------------------------JSP Directives------------------------------------
+
+The jsp directives are messages that tells the web container how to translate a JSP page into the corresponding servlet.
+There are three types of directives:
+
+Include directive :
+The include directive is used to include the contents of any resource it may be jsp file, html file or text file. 
+The include directive includes the original content of the included resource at page translation time .
+<%@include file=""%>
+
+page directive :-
+The page directive defines attributes that apply to an entire JSP page.
+<%@ page attribute="value"%>
+
+taglib directive :-
+The JSP taglib directive is used to define a tag library that defines many tags. 
+We use the TLD (Tag Library Descriptor) file to define the tags. 
+<% @taglib uri="" prefix=""%>
+
+
+--------------------------Exception handling------------------------
+
+Exception Handling is the process to handle the runtime errors. 
+There may occur exception any time in your web application. 
+So handling exceptions is a safer side for the web developer. 
+
+There are three ways of handling exceptions in JSP —
+
+      1.  Using normal try..catch block
+<%
+try {
+   //Code which can throw can exception
+} 
+catch (Exception e) {
+   //Exception handler code here
+}
+%>
+
+
+      2.  Using errorPage and isErrorPage attributes of page directive
+<%@page errorPage = "error.jsp" %> 
+<%@ page isErrorPage="true" %> 
+
+
+      3.  Using <error-page> tag in deployment descriptor (i.e. web.xml)
+<web-app>
+   <error-page> 
+       <exception-type>java.lang.Exception</exception-type> 
+       <location>/error.jsp</location> 
+   </error-page>
+</web-app>
+
+
+----------------------------JSP Action Tags-------------------------
+
+The action tags are used to control the flow between pages and to use Java Bean. 
+Each JSP action tag is used to perform some specific tasks.
+
+jsp:forward:-forwards the request and response to another resource.
+
+jsp:include:-includes another resource.
+
+jsp:useBean -creates or locates bean object.
+
+jsp:setProperty :-sets the value of property in bean object.
+
+jsp:getProperty :-prints the value of property of the bean.
+
+jsp:plugin :-embeds another component such as applet.
+
+jsp:param:-sets the parameter value. It is used in forward and include mostly.
+
+jsp:fallback :-can be used to print the message if plugin is working. It is used in jsp:plugin
+
+
+
+----------------------------------Expression Langauage in JSP-----------------------
+
+The Expression Language (EL) simplifies the accessibility of data stored in the Java Bean component, and other objects like request, session, application etc.
+There are many implicit objects, operators and reserve words in EL.
+${ expression } 
+
+
+
+Expression Language (EL) in JSP is a powerful feature that simplifies the way dynamic content is accessed and displayed on a JSP page. EL allows developers to access data stored in JavaBeans, arrays, lists, maps, or even implicit objects in a simplified syntax, without needing to write complex Java code directly in the JSP.
+
+EL uses a ${...} syntax to access data, making it more concise and readable.
+ Instead of <%= user.getName() %>, you can use ${user.name} to access a property.
+
+
+
+
+-----------------------------------------JSP API------------------------------------------
+
+The JSP technology is based on the JSP API that consists of two packages: javax.servlet.jsp and javax.servlet.jsp.tagext. In addition to these two packages, JSP also needs the two Servlet packages—javax.servlet and javax.servlet.http. 
+
+
+
+The “javax.servlet.jsp” package has two interfaces and four classes. The interfaces are as follows:
+
+JspPage
+HttpJspPage
+The four classes are as follows:
+
+JspEngineInfo
+JspFactory
+JspWriter
+PageContext
+In addition, there are also two exception classes: JspException and JspError.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,254 @@
+------------------------Spring Day1----------------------------------------------
+
+----------------------------------Spring And SpringBoot Difference :----------------------------------------------------------------------------------
+
+Spring Framework
+
+Spring Framework is the most popular application development framework of Java. The main feature of the Spring Framework is dependency Injection or Inversion of Control (IoC). With the help of Spring Framework, we can develop a loosely coupled application.
+
+ 
+if i'm using spring with hibernate then
+I need to enable data source , session factory ,hibernate properties, transactionManager and all stuff and also mention the component to scan.
+
+• Spring is one of the most widely used java EE frameworks for building applications. For the java platform,
+• It aims to simplify the java EE development and helps developers be more productive at work
+• Unlike other frameworks, spring focuses on several areas of an application and provides a wide range of features.
+• One of the major features of the spring framework is the dependency injection. It helps make things simpler by allowing us to develop loosely coupled applications.
+
+Spring Boot
+
+Spring Boot is a Spring framework module which provides RAD (Rapid Application Development) feature to the Spring framework. 
+It is highly dependent on the starter templates feature which is very powerful and works flawlessly.
+
+• While the spring framework focuses on providing flexibility to you, spring boot aims to shorten the code length and provide you with the easiest way to develop a web application. With annotation configuration and default codes, spring boot shortens the time involved in developing an application.
+• It helps create a stand-alone application with less or almost zero-configuration.
+Autoconfiguration is a special feature in spring boot. It automatically configures a class based on that requirement.
+
+Diff :-
+For the spring we need to additionally add and configure it
+Springboot provided inbuilt functions and inbuilt annotations so as a developer only i need to focus on business logic .
+I do not need to bother about the additional configuration related stuffs that will be internally handled by the springboot
+
+
+Here are the benefits of Spring Boot over Spring in the mentioned areas:
+
+1.Dependency Resolution:
+Spring Boot: Automatically resolves dependencies via Starters (e.g., spring-boot-starter-web), reducing manual setup. It simplifies adding the necessary libraries.
+Spring: Requires manual dependency management, where you must specify each library in the configuration.
+
+2.Minimum Configuration:
+Spring Boot: Uses default configurations and auto-configuration to set up common components, minimizing XML or Java-based configuration.
+Spring: Requires extensive XML or Java-based configuration for components like database connections, view resolvers, etc.
+
+3.Embedded Server for Testing:
+Spring Boot: Comes with an embedded server (e.g., Tomcat, Jetty) for running and testing applications without needing external servers.
+Spring: Typically requires setting up an external web server like Tomcat for testing and deployment.
+
+4.Bean Auto Scan:
+Spring Boot: Automatically scans and configures beans via component scanning, without needing explicit bean declarations.
+Spring: Requires manual bean configuration in XML or using annotations.
+
+5.Health Metrics:
+Spring Boot: Offers Actuator to monitor application health, metrics, and performance out-of-the-box, with endpoints like /health and /metrics.
+Spring: No built-in health monitoring; developers need to implement custom solutions.
+
+
+
+---------------------------------Dependency Injection----------------------------------------------------------------------
+
+DI (Dependency Injection) is a design pattern used in software development, particularly in frameworks like Spring.
+In simple terms, it means that instead of a class creating its own dependencies (like other objects it needs to work), the dependencies are provided (or injected) from an external source.
+Instead of creating its own dependencies , DI injects the objects into that class when it required by using the @Autowired annotations.
+In Spring, you typically define your beans and their dependencies in a configuration file (XML or Java-based) or through annotations.
+ It allows the creation of dependent objects outside of a class and provides them to the class through constructors, setters, or fields. This promotes loose coupling and easier testing.
+It main task is to inject the dependencies which means to inject one object into another object.
+It is used to achieve the inversion of control(IOC).
+
+
+Types of Dependency  Injection:
+Constructor Injection: Dependencies are provided through the class constructor.
+Setter Injection: Dependencies are provided through setter methods.
+Field Injection: Dependencies are injected directly into fields (not recommended due to tight coupling).
+
+
+------------------------------Inversion of Control--------------------------------------------------
+
+Inversion of Control (IoC) is a design principle where the control of object creation and dependency management is transferred from the application code to a framework or container. In simpler terms, rather than a class creating its dependencies, they are provided or injected by an external entity (e.g., Spring IoC container).
+
+Traditionally, in a standard programming model, the application code is responsible for controlling the flow of the program, such as creating instances of objects and managing their dependencies. With IoC, this control is inverted, meaning that the framework or container takes over the responsibility for managing the flow of control and the creation of objects.
+
+Purpose: The main goal of IoC is to achieve loose coupling between components, making the application easier to manage, test, and maintain.
+
+
+
+
+--------------------------------Spring Architecture------------------------------------------
+
+The Spring Framework consists of features organized into about 20 modules. 
+
+These modules are grouped into :-
+
+1.Core Container :-The Core Container is the foundational layer of the Spring Framework, and it provides the essential functionality needed for the framework to operate.
+Spring Core: Provides the fundamental features like IoC (Inversion of Control) and DI (Dependency Injection).
+Spring Beans: Manages the lifecycle and configuration of application objects (beans).
+Spring Context: Provides the ApplicationContext interface for accessing beans and resources.
+Spring Expression Language (SpEL):It is used for querying and manipulating beans. Supports dynamic expressions for manipulating beans.
+
+2.Data Access/Integration:-This layer provides the necessary components to interact with databases and other data sources.
+JDBC: Simplifies database interactions using templates.
+ORM (Object-Relational Mapping): Integrates with frameworks like Hibernate, JPA, etc.
+Transaction Management: Provides programmatic and declarative transaction management.
+Messaging: Supports sending and receiving messages using JMS (Java Message Service).
+
+3. Web:-This module provides features for building web applications, including:
+Spring MVC: Model-View-Controller framework for building web applications.
+Spring WebFlux: Reactive programming model for asynchronous web applications.allows building non-blocking applications.
+Spring WebSocket: Real-time communication using WebSockets.
+ .
+4. AOP (Aspect-Oriented Programming):-
+Enables modularizing cross-cutting concerns like logging, transaction management, security, etc.
+The AOP module provides support for aspect-oriented programming, allowing developers to define cross-cutting concerns such as logging, security, and transaction management separately from the main business logic.
+
+Aspect: A module that encapsulates cross-cutting concerns.
+Join Point: A point during the execution of the program, such as a method call.
+Advice: The action taken by an aspect at a particular join point.
+Pointcut: An expression that selects join points and indicates where advice should be applied.
+
+5. Security:-
+Provides authentication, authorization, and other security features.
+
+6. Test:-
+Supports unit testing and integration testing for Spring applications.
+
+
+----------------Spring Container--------------------------------------------------
+
+The Spring Container is the core component of the Spring Framework that manages the complete lifecycle of beans (objects) and their dependencies. It handles the instantiation, configuration, and management of application objects.
+
+Primary functions
+Create and manage objects (Inversion of Control)
+Inject object’s dependencies (Dependency Injection)
+
+
+Spring IoC is a way for the Spring framework to take control of object creation and dependency management, allowing developers to focus on writing business logic without worrying about how objects are constructed or wired together
+
+How IoC Works
+In the context of a framework like Spring, IoC allows developers to define beans (objects) and their dependencies in a central configuration. The framework then takes care of instantiating these beans and injecting their dependencies when needed.
+
+
+Types of Spring Containers:-
+
+BeanFactory: The simplest container, providing basic DI functionality. It is used in scenarios where resources are limited.
+Example: XmlBeanFactory (deprecated in recent versions).
+
+ApplicationContext: A more advanced container with additional features like event propagation, declarative mechanisms to create a bean, and various means to look up. It is the most commonly used container.
+
+
+--------------------------------------Spring Configuration-------------------------------------------------
+
+3 ways to configure spring container:-
+1. XML Configuration:-
+Create XML Configuration File: Define beans in an XML file (e.g., applicationContext.xml).Initialize Application Context:
+
+2.Java-based Configuration:-
+Create Configuration Class: Use @Configuration to define beans.Initialize Application Context:
+
+3.Annotation-based Configuration:-
+Use @Component, @Service, @Repository, etc., on your classes. Initialize Application Context
+
+
+
+----------------------Spring development process--------------------------------
+
+Configure your Spring Beans
+Create a Spring Container
+Retrieve Beans from Spring Container
+
+
+---------------------------Spring bean Scope-------------------------------
+
+Singleton	One shared instance for the entire application.
+Prototype	A new instance for each request.
+Request	A new instance for each HTTP request.
+Session	A new instance for each HTTP session.
+Application	One shared instance for the entire web application.
+Websocket	A new instance for each WebSocket connection.
+
+
+Singleton:-
+	A single shared instance of the bean is created and reused throughout the entire application context, ensuring that all requests for this bean return the same instance.
+
+Prototype:-
+	A new instance of the bean is created each time it is requested from the application context, allowing for unique instances with potentially different states.
+
+Request:-
+	A new instance of the bean is created for each HTTP request in a web application, ensuring that the bean is short-lived and specific to the request lifecycle.
+
+Session:-	A new instance of the bean is created for each HTTP session, allowing the bean to maintain state and be shared across multiple requests within the same session.
+
+Application:-	A single shared instance of the bean is created for the entire lifecycle of the web application, making it available across all sessions and requests.
+
+WebSocket:-	A new instance of the bean is created for each WebSocket connection, allowing for stateful communication that is tied to the lifecycle of the WebSocket session.
+
+
+------------------------------Bean Life Cycle---------------------------------
+
+Container Started -> Bean Instantiated -> Dependency Injection -> Internal Spring Processing ->Custom Init() method -> Bean is ready for use ->Custom destroy method.
+
+Container Started:
+The Spring IoC container is initialized and ready to manage beans.
+
+Bean Instantiated:
+The container creates an instance of the bean using its default constructor.
+
+Dependency Injection:
+The container injects dependencies into the bean’s properties or constructor.
+
+Internal Spring Processing:
+Spring applies any configured BeanPostProcessors before initialization. This involves calling postProcessBeforeInitialization() methods.
+
+Custom Init() Method:
+The container calls the bean’s custom initialization method specified by init-method or @PostConstruct annotation.
+
+Bean is Ready for Use:
+The bean is fully initialized and available for use within the application.
+
+Custom Destroy Method:
+When the container is closed, or the bean is no longer needed, the container calls the custom destruction method specified by destroy-method or @PreDestroy annotation.
+
+
+--------------------------------Bean Creation Phase ------------------------------------------------------------
+
+Bean Creation Phases
+
+Instantiation
+This is where everything starts for a bean. Spring instantiates bean objects just like we would manually create a Java object instance.
+
+Populating Properties
+After instantiating objects, Spring scans the beans that implement Aware interfaces and starts setting relevant properties.
+
+Pre-Initialization
+Spring's BeanPostProcessors get into action in this phase. The postProcessBeforeInitialization() methods do their job. Also, @PostConstruct annotated methods run right after them.
+
+AfterPropertiesSet
+Spring executes the after PropertiesSet() methods of the beans which implement Initializing Bean.
+
+Custom Initialization
+Spring triggers the initialization methods that we defined in the initMethod attribute of our @Bean annotations.
+
+Post-Initialization
+Spring's BeanPostProcessors are in action for the second time.
+This phase triggers
+the postProcessAfterInitialization() methods.
+
+Pre-Destroy
+Spring triggers@PreDestroy annotated methods in this phase.
+
+Destroy
+Spring executes the destroy() methods of DisposableBean implementations.
+
+Custom Destruction
+We can define custom destruction hooks with the destroyMethod attribute in the @Bean annotation and Spring runs them in the last phase.
+
+
+--------------------------------------

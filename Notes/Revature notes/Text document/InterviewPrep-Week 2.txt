@@ -1,0 +1,380 @@
+Weeek -2
+
+
+1. Annotaion: An annotation is a tag representing metadata about classes, interfaces, variables, methods, or fields.
+
+
+1.Serialization :-----------------------------------------------
+Serialization is the process of writing the state of an object to a byte stream; the reverse is called deserialization. In order for an object to be serialized, it must implement the Serializable interface. Every Object must implement Serializable interface and Tq`he Serializable interface defines no members. 
+If the class is serializable the all of its subclasses are also serializable.
+
+Serializating an object :
+Wrap a FileOutputStream in an ObjectOutputStream ,Write the Object  , Always close resources after using them
+
+Deserializating an object :
+Wrap a FIleInputStream in an ObjectInputStream .Read the Object , Cast the Object back into its original type , Always close resources after using them
+
+Serializing an object
+To serialize an Object, you need a FileOutputStream instance inside the constructor of an ObjectOutputStream, passing in the file path of where you want the Object to be serialized
+Call the ObjectOutputStream.writeObject(yourObject) method
+
+Deserializing an object
+To deserialize an Object, you need a FileInputStream instance inside the constructor of an ObjectInputStream, passing in the file path of where the serialized object is
+Call the ObjectInputStream.readObject() method, casting it to a bean of your type
+
+
+2. Marker Interface------------------------------------------
+Serializable is a marker interface, which is an interface with no methods. The point of such an interface is to provide metadata to the compiler - in this case, it tells the compiler that this class can be serialized.
+
+
+LOGGING--------------------------------------------------------
+
+3.Log: A log is a record of events that happen in a software system, used for monitoring, debugging, and auditing.
+
+4.Logging : Logging is an important component of the software development. Logging is an important feature that helps developers to trace out the errors . A well-written logging code offers quick debugging, easy maintenance, and structured storage of an application's runtime information.
+It can slow down an application that's the drawback of logging.
+
+Logging Levels : Logging levels indicate the severity or importance of the log messages.
+TRACE: It captures every small detail, useful for tracking the exact flow of execution.
+DEBUG: Shows detailed steps in the program, helpful for finding issues.
+INFO: Shares general updates about what the program is doing.
+WARN: Alerts you that something unusual happened, but it’s not a big problem.
+ERROR: Tells you something went wrong, but the program can still keep going.
+
+TRACE captures every small detail, useful for tracking the exact flow of execution. DEBUG provides detailed diagnostic information, essential during development to understand how the program operates. INFO offers general operational messages to confirm that the program is functioning as expected. WARNING signals potential issues or important events that need attention but don't stop the program. ERROR indicates that something has gone wrong, causing part of the program to fail, while CRITICAL points to severe problems that might stop the program entirely and require immediate action. These levels allow developers to filter and manage logs efficiently, focusing on the most relevant information.
+
+Logging activity refers to the process of recording events, errors, and other significant actions in a software application. This involves:
+Generating log messages: Creating records of events or issues.
+Storing log messages: Writing these records to files, databases, or other storage.
+Monitoring and analyzing: Reviewing logs to track application performance, troubleshoot problems, and ensure system health.
+
+----------------------------------------------------------------
+5.LogBack : Logback is one of the most widely used logging frameworks in the Java Community.Logback offers a faster implementation, provides more options for configuration, and more flexibility in archiving old log files.
+
+Logback's architecture consists of three key components:
+
+Logger: It is a context for log message . The part you use to create and manage log messages.
+Appender: Sends/place the log messages to their final destinations, like files, databases, or consoles. A Logger can have multiple Appenders.
+Layout: Formats the log messages before they are outputted. You can customize how messages look or use built-in formatting options.
+These elements work together to control where and how your log messages are displayed.
+
+
+File handling :----------------------------------------
+File Handling is an integral part of any programming language as file handling enables us to store the output of any particular program in a file and allows us to perform certain operations on it.
+
+In Java, a stream is a sequence of data used to perform I/O operations on files. Based on the functional aspects, streams can be categorized into two types, namely:
+
+Input Stream: The superclass of every input stream is known as the InputStream Class in Java. It helps in reading the data received from input devices.
+Output Stream: The output stream is used to write data or add files to the output devices. The OutStream Class abstractly forms a superclass that represents the output stream
+
+ 
+-----------------------AWS_---------------------------
+AWS : A comprehensive cloud computing platform provided by Amazon, offering services like computing power, storage, databases, and machine learning on a pay-as-you-go basis.
+
+Cloud computing platform that provide the services to the developers.
+Application :
+Web Hosting: Host websites with scalable infrastructure.
+Data Storage: Store and manage large amounts of data using S3.
+Machine Learning: Build, train, and deploy ML models with SageMaker.
+Big Data Analytics: Process and analyze big data using tools like EMR.
+Backup and Recovery: Securely back up and restore data.
+DevOps: Automate software development and deployment.
+
+AMAZON RDS----------------------------------------------------
+Amazon RDS (Relational Database Service) is a cloud service that makes it easy to manage and scale relational databases without the hassle of setting them up manually. It handles tasks like backups, software patching, and scaling automatically. You can choose from popular database engines like MySQL, PostgreSQL, and others. With RDS, your database is secure, reliable, and can be easily expanded as your needs grow, letting you focus more on developing your applications rather than managing the database.
+
+AMAZON EC2-----------------------------------------------------------
+Amazon EC2 (Elastic Compute Cloud) is a web service that provides resizable virtual servers in the cloud. It allows you to run applications on a scalable and flexible computing environment. You can choose the operating system, configure the CPU, memory, and storage, and pay only for the resources you use. EC2 is ideal for hosting websites, running big data applications, or deploying any other type of workload that requires computing power. It offers easy scalability, high availability, and security, making it a core service for building cloud-based applications.
+
+Models are :
+Amazon EC2 Spot Instances 
+Amazon EC2 Reserved Instances
+Amazon EC2 Dedicated Hosts
+Amazon EC2 On-Demand Instances
+
+
+-----Cloud Computing:---------------------------------------------------------------------------
+the delivery of different services through the internet which includes tools and applications like data storage ,   servers , databases  , networking , and software.
+Cloud computing is the on-demand delivery of compute power, database storage, applications and other IT resources through a cloud services platform via the Internet with 
+pay-as-you-go pricing.
+
+3 Models of Cloud Computing :
+Infrastructure as a Service (IaaS)
+Infrastructure as a Service (IaaS) is a self-service model for managing remote data center infrastructures. AWS offers IaaS in the form of data centers.
+
+Platform as a Service (PaaS)
+Platform as a Service (PaaS) allows organizations to build, run and manage applications without the IT infrastructure. This makes it easier and faster to develop, test and deploy applications.
+
+Software as a Service (SaaS)
+Software as a service (SaaS) replaces the traditional on-device software with software that is licensed on a subscription basis. It is centrally hosted in the cloud. A good example is Salesforce.com.
+
+
+
+SSH, also known as Secure Socket Shell, is a network protocol that provides administrators with a secure way to access a remote computer. SSH also refers to the suite of utilities that implement the protocol.
+
+
+
+
+
+-----------------UNIT TESTING : -----------------------------------------------------------------------------
+
+
+6. Unit Testing : Unit Testing is a software testing process where individual units of code, such as methods, classes and modules are tested individually in order to ckeck that they perform as i expected.
+It is the first step in the software testing life cycle. 
+Unit testing in Java is generally done with JUnit. 
+The purpose of unit tests is to isolate and verify the correctness of individual units of your code. 
+Unit testing is a software testing technique where individual components or units of a software application are tested in isolation to ensure they perform as expected.
+The life cycle of a unit test is:
+ plan
+ implement
+ review
+ maintain.
+
+Benefits :
+Ensures Code Quality: Catches bugs early.
+Enhances Design: Promotes modular, clean code.
+Speeds Up Development: Detects issues quickly, reducing debugging time.
+
+When software developers write source code, someone needs to validate that this code performs as expected.
+ In order to do so, a team of software testers usually runs the source code.
+
+) Unit testing-arrange/act/assert?
+
+The Arrange-Act-Assert (AAA) pattern structures unit tests as follows:
+
+Arrange: Set up the test conditions and inputs.
+
+Act: Execute the method or action being tested.
+
+Assert: Verify the outcome against expected results.
+
+
+7. Integration Testing : -------------------------------------------------------------------
+Integration testing is an approach to software testing where different modules are coupled together and tested. 
+It’s generally performed after unit testing and before system testing.
+There are different approaches of for conducting Integration System which are Big Bang approach , top down approach and bottom up approach.
+
+diference from google
+
+7.Test Driven Development:------------------------------------------------------------------------------------
+
+Test-driven development (TDD) is an approach to software development in which each line of code is "written in response to a test that a programmer writes just before coding". 
+In other words, test-driven development emphasizes a "test-first" approach in which programmers create test cases first and then write source code which passes these tests.
+
+
+8.JUNIT 5 :-------------------------------------------------------------------------
+JUnit 5 is most widely used testing framework for java applications. JUnit 5 aims to adapt java 8 style of coding and several other features as well
+JUnit is composed of three different modules which are :
+
+JUnit Platform :It defines the TestEngine API for developing new testing frameworks that runs on the platform.
+JUnit Jupiter :It includes new programming and extension models for writing tests. It has all new junit annotations and TestEngine implementation to run tests 
+JUnit Vintage :It primary purpose is to support running JUnit 3 and JUnit 4 written tests on the JUnit 5 platform.
+
+In JUnit 5, test lifecycle is driven by 4 primary annotations i.e. @BeforeAll, @BeforeEach, @AfterEach and @AfterAll. 
+
+
+Junit Annotations :  An annotation is a tag representing metadata about classes, interfaces, variables, methods, or fields.
+
+@BeforeEach : The annotated method will be run before each test method in the test class.
+
+@AfterEach : The annotated method will be run after each test method in the test class.
+
+@BeforeAll : The annotated method will be run before all test methods in the test class. This method must be static.
+
+@AfterAll : The annotated method will be run after all test methods in the test class. This method must be static.
+
+@Test : It is used to mark a method as junit test
+
+
+Assertions : Assertions help in validating the expected output with actual output of a testcase. 
+
+Assertions.assertEquals()
+Assertions.assertNotEquals()
+Assertions.assertTrue()
+ Assertions.assertFalse()
+Assertions.assertThrows()
+Assertions.fail()
+
+
+
+Data Integrity :----------------------------------------------------------------------------
+The term data integrity refers to the accuracy and consistency of data through various rules and constraint .
+In the database world, data integrity is often placed into the following types:
+Entity integrity : Entity integrity defines each row to be unique within its table. No two rows can be the same.
+Referential integrity : Referential integrity is concerned with relationships.
+Domain integrity : Domain integrity concerns the validity of entries for a given column. 
+User-defined integrity : User-defined integrity allows the user to apply business rules to the database that aren’t covered by any of the other three data integrity types.
+
+-----------------------------------------------------------------------------------
+Referential Integrity : Referential integrity refers to the accuracy and consistency of data within a relationship.
+In relationships, data is linked between two or more tables. 
+This is achieved by having the foreign key (in the associated table) that reference a existing and valid primary key in the parent table.
+
+
+
+Referential integrity will prevent users from:
+Adding rows to a related table if there is no associated row in the primary table.
+Changing values in a primary table that result in orphaned records in a related table.
+Deleting rows from a primary table if there are matching related rows.
+
+
+Referential integrity ensures that relationships between tables remain accurate and consistent. When a foreign key in one table references a primary key in another table, it must always point to a valid, existing primary key in the parent table. This maintains the integrity of the data relationship.
+
+
+MySQL Aliases :---------------------------------------------------------------------------------
+MySQL uses aliases to assign temporary names to columns or tables in a query.
+MySQL supports two kinds of aliases: column aliases and table aliases.
+
+
+Constraint : -------------------------------------------------------------------------------
+SQL constraints are used to specify rules for the data in a table. Constraints are used to limit the type of data that can go into a table.
+
+
+
+Multiplicity : --------------------------------------------------------------------------------
+Cardinality, also known as multiplicity, refers to the numerical relationship between objects in a data model or a software system.
+There are four types of multiplicities: one-to-one, one-to-many, many-to-one, and many-to-many.
+
+CasCade :------------------------------------------------------------------------------------------
+CASCADE in SQL is used to simultaneously delete or update an entry from both the child and parent table.
+The keyword CASCADE is used as a conjunction while writing the query of ON DELETE or ON UPDATE or ON INSERT
+
+ON DELETE CASCADE:
+When a row in the parent table (the table with the primary key) is deleted, all related rows in the child table (the table with the foreign key) are automatically deleted as well.
+
+ON UPDATE CASCADE:
+When a primary key value in the parent table is updated, the corresponding foreign key values in the child table are automatically updated to reflect the change.
+
+
+Alter and Update : -------------------------------------------------------------------------------------
+The Alter statement is is used when we needs to change something in table or modify the table whereas the Update statement is used when user wants to modify something in data which is stored in the table. We can say that Alter works with table structure of the table and Update works with data within the table.
+
+Transaction : -----------------------------------------------------------------------------------------
+Transaction:A transaction is a set of logical operations performed to access and modify the contents of the database as per the user’s request. A transaction is a sequence of operations performed as a single, logical unit of work, typically in a database. It ensures data integrity by adhering to the ACID properties. For example, transferring money between bank accounts should either fully succeed or have no effect at all.
+
+ACID properties in transactions ensure reliability in database operations:
+
+Atomicity: A transaction is a single unit of operation.  Either all operations in the transaction are completed, or none are.There is no partial transaction.
+Consistency: Once the transaction is executed, This property of a transaction keeps the database consistent before and after a transaction is completed.
+Isolation: Multiple transaction can occur concurrently without leading to the inconsistency of data .Using a banking application so at a particular time multiple transaction occur concurrently.if i am withdrawal money it shouldn't reflect on someone else.
+Durability: Once a transaction is committed, the changes are permanent, even if the system crashes.This property ensures that the changes made to the database after a transaction is completely executed, are durable. It indicates that permanent changes are made by the successful execution of a transaction.
+
+Once a transaction is committed, the updtaaes and modifications to the DB are stored in and written to disk.
+
+
+Isolation Levels :------------------------------------------------------------------------------------
+defines four isolation levels:
+Read uncommitted (0)
+Read committed (1)
+Repeatable read (2)
+Serializable (3)
+In ascending order (0–3), these isolation levels provide an increasing amount of data consistency to the transaction. 
+At the lowest level, all three behaviors can occur. At the highest level, none can occur
+
+
+
+JOIN :----------------------------------------------------------------------------------
+
+MySQL supports the following types of joins:
+Inner join
+Left join
+Right join
+Full Join
+Cross join :The cross join combines each row from the first table with every row from the right table to make the result set.
+
+
+
+MYSQL VIEW :---------------------------------------------------------
+A view is a virtual table based on the result-set of an SQL statement.
+A view contains rows and columns, just like a real table.
+To create a new view you use the CREATE VIEW statement.
+
+Create view viewname
+as 
+select curstomername , address
+from 
+customers.
+
+
+MYSQL Index :--------------------------------------------------------
+MySQL uses indexes to rapidly locate rows with specific column values. IT is more helpful for the faster data retrieval process
+Without an index, MySQL must scan the entire table to find the relevant rows. 
+Syntex :-
+crate index indexname 
+on tablename(columnname)
+
+
+
+Stored Procedure:----------------------------------------------------------------------------
+A stored procedure is a prepared SQL code that we can  easily create and  save it, so the code can be reused over and over again.
+After saving the stored procedure, we can call it by using the CALL statement.
+
+Delimiter$$
+create procedure procedureName()
+begin
+   Select * from customers order by city asc;
+end $$
+delimiter$$;
+
+call procedureName();
+
+ ------------------Paraameters _-----------------------------------
+
+In stored procedure there are three types of parameters that we used :-
+IN :- IN is the defulat mode , and it is Used to pass values into the procedure. The procedure can use these values, but cannot modify them.
+
+OUT :- value of an OUT parameter can be modified within the stored procedure, and its updated value is then passed back to the calling program.
+ Used to return values from the procedure to the caller. The procedure can modify these values.
+
+INOUT :- An INOUT  parameter is a combination of IN and OUT parameters. 
+Used to pass values into the Stored procedure and return modified values and pass the new value back to the calling program.. The procedure can both read and modify the value.
+
+
+TRiGGER :----------------------------------------------------------------------------------------
+In MySQL, a trigger is a stored program invoked automatically in response to an event such as insert, update, or delete that occurs in the associated table.
+MySQL supports triggers that are invoked in response to the INSERT, UPDATE or DELETE event.
+The SQL standard defines two types of triggers: row-level triggers and statement-level triggers.
+
+Create trigger trigger_name
+ before update 
+on tableName 
+for each row
+TriggerBody; 3
+
+Create trigger trigger_name
+ before insert 
+on tableName 
+for each row
+set new.marks = new.marks +6;
+
+
+
+Sequence :-------------------------------------------------------------------------------
+In SQL, a sequence is an object used to generate a sequence of unique numeric values, typically for primary keys or other unique identifiers. Sequences are independent of tables and can be used across multiple tables.
+
+CREATE SEQUENCE seq_name
+START WITH 1
+INCREMENT BY 1;
+
+
+
+
+
+
+
+
+
+
+TEst Mock : A test mock is a mock object that mimics the behavior of a real object. 
+The primary goal of using a test mock is to verify the behavior of an object under test. 
+
+
+Test Stub:A test stub is a piece of code or a program that simulates the behavior of a portion of software that is under test. The goal is to instead verify state as a part of the testing process. 
+
+
+
+
+
+
+
+

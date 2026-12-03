@@ -1,0 +1,238 @@
+-----------------------------------Cloud Computing ------------------------------------------------
+
+Cloud computing refers to the delivery of computing services like servers, storage, databases, networking, software, and more over the internet ("the cloud") with pay-as-you-go pricing. It enables businesses and individuals to access scalable and flexible computing resources on-demand, without owning or managing physical hardware.
+
+Advantage:-
+Cost savings: Pay only for what you use, reducing upfront infrastructure costs.
+Scalability: Easily scale resources up or down based on demand.
+Flexibility: Access services from anywhere with an internet connection.
+Disaster recovery: Cloud providers offer robust backup and recovery options.
+Security: Enhanced security measures with encryption and compliance standards.
+
+Models of Cloud Computing:-
+
+IaaS (Infrastructure as a Service):
+
+Provides virtualized computing resources over the internet, including servers, storage, and networking. Users can rent and configure these resources as needed.
+Real-life example: Amazon Web Services (AWS EC2) allows businesses to rent virtual servers for hosting websites, running apps, or storing data. Users can scale resources based on demand.
+
+
+PaaS (Platform as a Service):
+
+Offers a platform with a development environment for building, testing, and deploying applications without managing the underlying hardware or software infrastructure.
+Real-life example: Google App Engine provides a fully managed platform where developers can build and deploy apps without worrying about server management.
+
+SaaS (Software as a Service):
+
+Delivers software applications over the internet, accessible via a web browser. Users don’t need to install, maintain, or update the software themselves.
+Real-life example: Microsoft Office 365 provides access to apps like Word and Excel through the cloud, accessible on any device.
+
+---------------------------------Deployment Models of CC----------------------------------------
+
+Public Cloud:
+Definition: A cloud infrastructure offered to the general public by a third-party provider, such as AWS, Google Cloud, or Microsoft Azure. The infrastructure is owned, managed, and operated by the provider, and resources (like storage, servers) are shared between multiple customers.
+
+Private Cloud:
+Definition: A cloud infrastructure that is used exclusively by one organization. It can be hosted on-premises (within the company’s own data center) or by a third-party provider but is not shared with other organizations.
+
+Hybrid Cloud:
+Definition: A combination of both public and private clouds, allowing data and applications to move between them. This enables greater flexibility, as businesses can use the private cloud for sensitive data and the public cloud for less-critical workloads.
+
+
+
+
+----------------------------------------AWS------------------------------------------------
+
+Amazon Web Services (AWS) is a comprehensive cloud computing platform that offers a wide range of cloud services, including computing power, storage options, and networking capabilities
+AWS follows pay per use model means you only pay for what you use.
+You can get started with AWS for free, AWS runs a free usage tier in which you can use the AWS services in a very basic manner for free.
+AWS now spans 77 Availability Zones within 24 geographic regions around the world,
+
+AWS Regions:-
+A region is a geographically distinct area where AWS has multiple data centers.
+Each region consists of multiple Availability Zones, offering high availability and fault tolerance.
+Each AWS Region is designed to be isolated from the other AWS Regions.
+
+Availability Zones (AZs):
+An Availability Zone is a discrete data center with its own power, cooling, and networking within a region.
+Each region typically has multiple AZs (e.g., 2-6 AZs per region) to provide redundancy.
+An Availability Zone is represented by an AWS Region code followed by a letter identifier (for example, us-east-1a).
+
+
+
+Services in AWS:-
+
+Game Development
+Artificial Intelligence
+Messaging (C)
+Business Productivity
+Internet Of Things
+Desktop and App Streaming (C)
+Application Services
+Database (C)
+Compute (C)
+Dev Tools
+Mobile Services
+
+
+-------------------------------------AWS Services-----------------------------------------------
+
+1. Compute---------------------
+
+AWS EC2  : It is a web service which provides re-sizable compute capacity in the cloud. It is designed to make the web-scale computing easier for developers. 
+
+ AWS Elastic Beanstalk : Elastic Beanstalk lets you quickly deploy and manage applications in AWS without worrying about the underlying infrastructure.
+
+AWS Elastic Load Balancing : ELB automatically manages the workload on your instances and distributes them to other instances in case of an instance failure.
+
+AWS Lambda : AWS Lambda is used to execute backend code without worrying about the underlying architecture, you just upload the code and it runs, it’s that simple!
+
+AWS Autoscaling : The Autoscaling feature is used to scale up and down automatically as and when required.
+
+
+2. Storage and Content Delivery---------------
+
+Amazon S3 : S3 stands for simple storage service, it is used for storing data in the form of objects in the AWS Cloud.
+
+Amazon CloudFront : CloudFront is a content delivery network which is used to cache data to an edge location which reduces latency.
+
+Amazon EBS : Amazon Elastic Block Storage is a storage service wherein each block of storage acts like a separate hard drive.
+
+Amazon Glacier :Glacier is an archiving service offered by Amazon, which offers low-cost data archiving.
+
+AWS Import/Export Snowball : It offers physical transfer of data between user’s location and AWS data centers, the device which is used to transfer the data is called Snowball.
+
+
+3. Database-----------------------------
+
+Amazon Aurora : It is a relational database engine that combines the speed and reliability of high-end commercial databases and the cost-effectiveness and simplicity of open-source databases.
+
+Amazon RDS : Amazon RDS is a managed relational database service which does routine database tasks in 6 familiar databases like Amazon Aurora, MySQL, MariaDB, Oracle, Microsoft SQL Server, and PostgreSQL.
+
+Amazon DynamoDB : It is a fully managed No-SQL database service. It is known for extremely low latencies and scalability.
+
+Amazon ElastiCache : It is a web service that makes it easy to set up, manage and scale a distributed cache-in environment in the cloud.
+
+Amazon Redshift : Amazon Redshift is a fully managed petabyte-scale data warehouse service in the cloud.
+
+
+4. Networking--------------------------------
+
+VPC AWS : Amazon VPC lets you launch AWS resources in a virtual network that you define. It closely resembles a traditional network that you’d operate in your data center.
+
+AWS Direct Connect : It helps you establish a private connection between your premises and AWS, therefore giving better network performance and throughput than an Internet-based connection.
+
+Amazon Route 53 : Route 53 is a highly scalable and highly available Domain Name System by Amazon AWS. The name is in reference to the TCP and UDP’s port 53 where DNS requests are addressed.
+
+
+5. Management Tool------------------------------
+
+Amazon CloudWatch : It is a monitoring tool by AWS which is used to keep a track on the AWS resources and the applications you run on Amazon AWS.
+
+AWS CloudFormation : It is a service which helps you set up and model your Amazon AWS resources so that you can spend less time managing these resources and more time focusing on the development.
+
+AWS CloudTrail : AWS CloudTrail is a logging service which records the API calls to your Amazon AWS account and delivers them to you.
+
+AWS Command Line Tool : It is an all in one tool to manage all your AWS services, by downloading and configuring only one tool you can manage all the AWS services through the command line.
+
+Trusted Advisor : Trusted Advisor is a customized cloud monitoring tool, that analyzes your AWS environment and gives insights on the expense, performance improvement, security gaps, and reliability.
+
+
+6. Security and Identity---------------------------=
+
+AWS Identity and Access Management(IAM) : It is an AWS service that helps you control access to your AWS resources for your users.
+
+AWS Key Management Service : It is a managed service that helps you create and control encryption keys which are used to encrypt your data, and uses Hardware Security Modules to protect the security of your keys.
+
+
+7. Messaging Services------------------------------
+
+Amazon SES : It is a cost-effective emailing service which is built on the scalable and reliable infrastructure of Amazon.com
+
+ Amazon SNS : It is a web service offered by AWS that manages the delivery of messages to subscribed endpoints or clients.
+
+Amazon SQS : It is a fast, reliable and scalable message queuing service, it can be used to transmit any volume of data at any level of throughput, without losing any messages or without the use of any other service.
+
+
+
+
+
+----------------------------------------------Amazon S3--------------------------------------------------------
+
+Amazon Simple Storage Service (Amazon S3) is an object storage service that offers industry-leading scalability, data availability, security, and performance. 
+
+Customers of all sizes and industries can use Amazon S3 to store and protect any amount of data for a range of use cases, such as data lakes, websites, mobile applications, backup and restore, archive, enterprise applications, IoT devices, and big data analytics. 
+Amazon S3 provides management features so that you can optimize, organize, and configure access to your data to meet your specific business, organizational, and compliance requirements.
+
+how it works:-
+To store your data in Amazon S3, you first create a bucket and specify a bucket name and AWS Region. 
+Then, you upload your data to that bucket as objects in Amazon S3. 
+Each object has a key (or key name), which is the unique identifier for the object within the bucket.
+S3 provides features that you can configure to support your specific use case. 
+For example, you can use S3 Versioning to keep multiple versions of an object in the same bucket, which allows you to restore objects that are accidentally deleted or overwritten.
+
+
+Key Components:-
+
+Buckets:-
+It is a Container for storing objects (files) in S3.
+You can store any number of objects in a bucket and can have up to 100 buckets in your account.
+Every object is contained in a bucket. 
+Each bucket is uniquely named and can store an unlimited number of objects.
+Buckets can be created in specific regions to reduce latency and comply with regulatory requirements.
+
+Objects:-
+Objects are the fundamental entities stored in Amazon S3. 
+Objects consist of object data and metadata. 
+The metadata is a set of name-value pairs that describe the object. 
+The files stored in S3, which can be any type of data (e.g., images, videos, backups).
+Each object consists of data (the file itself), metadata (information about the file), and a unique identifier (the object key).
+
+Regions and Availability Zones:-
+S3 is hosted in multiple geographic regions, each containing multiple Availability Zones (AZs).
+Data can be stored in a specific region for lower latency and compliance.
+
+
+Keys:-
+An object key (or key name) is the unique identifier for an object within a bucket. 
+Every object in a bucket has exactly one key. 
+The combination of a bucket, object key, and optionally, version ID (if S3 Versioning is enabled for the bucket) uniquely identify each object. 
+So you can think of Amazon S3 as a basic data map between "bucket + key + version" and the object itself.
+
+
+-----------------------------------------------S3 Versioning----------------------------------------------------
+
+You can use S3 Versioning to keep multiple variants of an object in the same bucket. 
+With S3 Versioning, you can preserve, retrieve, and restore every version of every object stored in your buckets. 
+You can easily recover from both unintended user actions and application failures.
+
+
+
+-------------------------------------------------Version ID----------------------------------------------------
+
+When you enable S3 Versioning in a bucket, Amazon S3 generates a unique version ID for each object added to the bucket. 
+Objects that already existed in the bucket at the time that you enable versioning have a version ID of null. 
+If you modify these (or any other) objects with other operations, such as CopyObject and PutObject, the new objects get a unique version ID.
+
+
+--------------------------------------------Bucket Policy---------------------------------------------------------
+
+A bucket policy is a resource-based AWS Identity and Access Management (IAM) policy that you can use to grant access permissions to your bucket and the objects in it. 
+
+
+
+---------------------------------------S3 Storage classes--------------------------------------------------------
+
+The S3 storage classes include 
+S3 Intelligent-Tiering for automatic cost savings for data with unknown or changing access patterns, 
+S3 Standard for frequently accessed data, 
+S3 Express One Zone for your most frequently accessed data, 
+S3 Standard-Infrequent Access (S3 Standard-IA) and S3 One Zone-Infrequent Access (S3 One Zone-IA) for less frequently accessed data, 
+S3 Glacier Instant Retrieval for archive data that needs immediate access, 
+S3 Glacier Flexible Retrieval (formerly S3 Glacier) for rarely accessed long-term data that does not require immediate access, 
+Amazon S3 Glacier Deep Archive (S3 Glacier Deep Archive) for long-term archive and digital preservation with retrieval in hours at the lowest cost storage in the cloud.
+
+
+
+
+

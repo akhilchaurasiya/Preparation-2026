@@ -1,0 +1,77 @@
+Jenkins:
+
+-Jenkins is an open-source automation server that facilitates software projects’ continuous integration and delivery (CI/CD). 
+
+-It provides a framework for automating applications’ building, testing, and deployment, enabling teams to streamline their software development processes.
+
+-With Jenkins, developers can set up a pipeline defining the steps required to build, test, and deploy their applications. 
+
+-These steps can include tasks like compiling source code, running unit tests, packaging the application, 
+
+*******************************************************************************
+
+why to use Jenkins:
+
+1)CI
+2)Automated testing.
+3)CD/CD
+4)build and release management.
+
+Jenkins workflow:
+
+-Developers modify the source code, committing changes to the repository, and Jenkins creates a new build in order to handle the new Git commit.
+-Jenkins can work in “push” or “pull” mode. The Jenkins CI server is either triggered by an event such as a code commit, or it can regularly check the repository for changes.
+-The build server builds the code and generates an artifact. If the build fails, the developer receives an alert.
+-Jenkins deploys the built application/executable to the test server, which can execute continuous, automated tests. Developers receive alerts if their changes impact functionality.
+-Jenkins optionally deploys the changes to the production server if the code has no issues.
+
+working of CI:
+
+- developer merges the code to repo
+-Jenkin automatically triggers pipeline when new code committed. the pipeline typically starts with build where the source code is complied and automated tests are run.
+-if test pass, pipeline continues. if not developer gets an alert.
+
+working of CD:
+
+-after ci, Jenkins ensures code is always in a deployable state.
+-after code has passed, Jenkins passes final build to production like env for manual approval.
+
+
+********************************************************************************
+
+Jenkins jobs:
+
+-it is a significant part of the build process, it is given set of tasks that Jenkins perform 
+-Any automation implemented in Jenkins is a Jenkins Job. 
+-With a Jenkins Job, you can clone source code from version control like Git, compile the code, and run unit tests based on your requirements.
+
+types of jobs:
+
+1)freestyle projects: basic  jobs that perform simple tasks like running scripts or shell commands.
+
+2)pipeline jobs: more advance jobs which involves multiple stages and processes.
+__________________________________________________________________
+
+pipeline:
+
+-the pipeline is a set of instructions for continuous delivery that are provided as code and contains all the instructions required for the complete procedure. 
+-pipelines are divided into stages like build, test and deploy. they automate the process so every time a developer pushes new code, Jenkins run the pipeline to verify and deploy code.
+
+types of pipelines :
+
+1)declarative : A straightforward method, It has a preconfigured hierarchy that is used to build Jenkins pipelines. easy to read and write the code in simple and structured format.
+
+2)scripted : more complex but offers more flexibility and control.
+
+______________________________________________________________________
+
+stage:
+
+-An assembly of pipeline steps is called a stage block. 
+-In other words, a stage is where the procedures for build, test, and deployment are all together. 
+-In most cases, the Jenkins pipeline process is represented by a stage block. 
+
+JenkinsFile:
+
+ simple text file that contains pipeline config.
+defines stages and steps that Jenkins will follow when running the pipeline.

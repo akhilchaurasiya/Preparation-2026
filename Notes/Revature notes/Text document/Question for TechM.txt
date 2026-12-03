@@ -1,0 +1,186 @@
+-----------------JEE Architecture---------------------------------------------
+
+Java Platform, Enterprise Edition (JEE) is an architecture for building robust, scalable, and multi-tiered enterprise applications in Java. JEE architecture is designed to handle large-scale, distributed, and complex business applications, supporting everything from web-based applications to backend enterprise systems.
+
+Key Components of JEE Architecture:-
+
+1.Client Tier :-
+The client tier consists of the end-user interface components that interact with the application.
+Types of clients: Web browsers (via HTML/CSS/JavaScript), mobile applications, desktop applications, and others.
+
+2.Web Tier:
+The web tier is responsible for handling client requests, managing sessions, and controlling the user interface.
+This tier contains servlets and JavaServer Pages (JSP) or newer frameworks like JavaServer Faces (JSF), which are used to generate dynamic web content.
+
+3.Business Tier:-
+The business tier contains the core business logic of the application, where data processing, calculations, and business rules are handled.
+Enterprise JavaBeans (EJB) or other frameworks (like Spring) are commonly used to encapsulate the business logic.
+
+4.Enterprise Information System (EIS) Tier:-
+The EIS tier includes all the backend systems that support data storage and other enterprise services, such as databases and legacy systems.
+Technologies: Relational databases (like MySQL, Oracle, PostgreSQL), NoSQL databases (MongoDB), and JPA (Java Persistence API) or Hibernate for object-relational mapping (ORM).
+
+
+
+---------------------------------------Session---------------------------------------
+
+Session:
+A session is a way to keep track of a user's interactions with a web application across multiple requests and pages.
+HTTP is stateless by default, meaning each request is independent, so the server cannot identify if two requests come from the same user. A session solves this by maintaining a unique session identifier for each user.
+In servlets, sessions are managed using the HttpSession object, which stores user-specific data on the server side for the duration of the user's interaction or until the session times out.
+
+
+-----------------------------Cookies---------------------------------------
+
+Cookies are small pieces of data that the server sends to the client’s browser, which the browser stores and sends back with each request to the same server.
+Cookies are often used to store user preferences, login information, or session identifiers.
+Session cookies (also known as temporary cookies) are automatically deleted when the browser is closed, while persistent cookies have an expiration date and are stored for a defined period on the user's device.
+
+
+
+------------------------------Cache Memory-------------------------------------
+
+Cache memory is a high-speed, small-sized type of volatile computer memory that provides faster data access for frequently used information. It is typically built directly into the processor or located nearby and is faster than main memory (RAM) but smaller in capacity. The primary purpose of cache memory is to improve the speed and performance of the system by reducing the time it takes for the processor to access frequently used data and instructions.
+
+
+
+
+
+-------------------------------Equal comparison----------------------------------------
+
+
+In JavaScript, == and === are comparison operators that are used to compare values, but they behave differently in terms of type coercion.
+
+== (Equality Operator)
+The == operator compares two values for equality after performing type conversion if necessary (type coercion).
+This means that if the two values are of different types, JavaScript will attempt to convert one or both of them to a common type before making the comparison.
+Example:
+
+javascript
+Copy code
+console.log(5 == '5'); // Output: true (string '5' is converted to number)
+console.log(null == undefined); // Output: true (both are considered equal)
+console.log(0 == false); // Output: true (false is converted to number 0)
+=== (Strict Equality Operator)
+The === operator compares both the value and the type without performing type conversion.
+If the types of the two values are different, it returns false.
+Example:
+
+javascript
+Copy code
+console.log(5 === '5'); // Output: false (different types: number vs string)
+console.log(null === undefined); // Output: false (different types: null vs undefined)
+console.log(0 === false); // Output: false (different types: number vs boolean)
+Summary of Differences between == and ===
+== checks for equality after type coercion (loose equality).
+=== checks for both value and type without type coercion (strict equality).
+
+
+
+
+In Java, == and .equals() are both used for comparison, but they work differently, especially with Strings
+
+1. == Operator
+Purpose: Compares references (memory addresses) of objects, not the content.
+
+When to Use: Use == to check if two variables reference the same object in memory.
+
+Example:
+
+java
+Copy code
+String str1 = new String("Hello");
+String str2 = new String("Hello");
+
+System.out.println(str1 == str2); // Output: false
+
+
+
+2. .equals() Method
+Purpose: Compares the actual content (values) of two strings.
+When to Use: Use .equals() to check if two strings have the same characters in the same sequence, regardless of their memory locations.
+Example:
+java
+Copy code
+String str1 = new String("Hello");
+String str2 = new String("Hello");
+
+System.out.println(str1.equals(str2)); // Output: true
+
+
+--------------------------------Asynchronous and Synchronous---------------------------------
+
+Synchronous operations are executed sequentially, meaning that each operation must complete before the next one begins. The code runs in a single thread, and if one operation takes a long time to complete, it blocks the execution of subsequent operations.
+
+
+ Asynchronous operations allow the execution of code to continue without waiting for the previous operation to complete. This is particularly useful for I/O operations, such as fetching data from a server, which may take an indeterminate amount of time.
+
+
+------------------------------------------------------------------------------------------------
+
+Sure! Here’s a short definition of **Internationalization** and **Localization**:
+
+### Internationalization (i18n)
+The process of designing an application so it can be easily adapted to multiple languages and regions without requiring changes to the underlying code.
+
+### Localization (l10n)
+The process of adapting an internationalized application for a specific locale by translating text and modifying content to meet local cultural and linguistic preferences.
+
+
+---------------------------------------JAVA BEANS-----------------------------------------------------
+
+JavaBeans are classes that encapsulate many objects into a single object (the bean). It is a Java class that should follow the following conventions:
+
+Must implement Serializable.
+It should have a public no-arg constructor.
+All properties in java bean must be private
+public getters and setter methods.
+
+
+
+
+
+
+
+
+
+
+
+
+
+-------------------------Spring beans----------------------------
+
+Definition: Spring beans are objects that are instantiated, configured, and managed by the Spring IoC (Inversion of Control) container. They are the building blocks of a Spring application.
+
+Spring beans can be defined in XML, Java annotations, or Java configuration classes.
+They support dependency injection, which allows for automatic wiring of dependencies.
+
+
+
+
+Key Differences: RESTful Services vs. RESTful APIs
+Feature	                     RESTful Service					RESTful API
+Definition	A service that implements the REST architectural style	An interface that allows interaction with a 												RESTful service
+Role	Defines how a server processes requests and manages resources	Defines the set of endpoints through which 									clients interact with a RESTful service
+Focus	On the server-side service that provides resources	On the interface for client communication with the 												server
+Implementation	Can be implemented using various technologies (Spring, Node.js, etc.)	Typically, an 												implementation of RESTful services exposed via HTTP
+Example	A server providing resources like users, orders, etc.	The endpoints like /users, /orders that expose 											RESTful services to clients
+
+
+
+
+
+
+-----------------------------------------JAVA EDITIONS------------------------------------------
+
+1. Java SE (Standard Edition)
+Description: This is the core Java platform that provides the basic functionality for developing and running Java applications. It includes the Java Development Kit (JDK) and the Java Runtime Environment (JRE).
+Use Cases: Primarily used for desktop applications, utilities, and small-scale applications. It provides the basic libraries, Java language, and APIs necessary for general-purpose programming.
+
+2. Java EE (Enterprise Edition)
+Description: Now known as Jakarta EE, this edition builds on Java SE and provides additional libraries and specifications for developing large-scale, multi-tiered, and distributed applications. It includes APIs for web services, servlets, JSP, EJB, JPA, and more.
+Use Cases: Suitable for enterprise-level applications, such as web applications, large distributed systems, and microservices.
+
+3. Java ME (Micro Edition)
+Description: This edition is designed for developing applications on resource-constrained devices such as mobile phones, embedded systems, and Internet of Things (IoT) devices. It provides a subset of Java SE with additional APIs for small devices.
+Use Cases: Used in mobile applications, embedded systems, and other small devices where resources are limited.

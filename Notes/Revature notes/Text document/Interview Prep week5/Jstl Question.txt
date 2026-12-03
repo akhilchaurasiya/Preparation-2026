@@ -1,0 +1,85 @@
+
+--------------------------JSTL-----------------------------------------------
+
+JSTL (JavaServer Pages Standard Tag Library) is a collection of JSP tags that simplifies the development of JSP pages by providing a standard set of tags for common tasks.
+The JSP Standard Tag Library (JSTL) represents a set of tags to simplify the JSP development.
+It helps reduce the need for Java code in JSP pages, making the pages easier to read and maintain.
+
+
+Advantage of JSTL
+Fast Development JSTL provides many tags that simplify the JSP.
+Code Reusability We can use the JSTL tags on various pages.
+No need to use scriptlet tag It avoids the use of scriptlet tag.
+
+ JSTL mainly provides five types of tags :-
+
+1. Core Tags(c prefix):-
+Purpose: Provides basic functionalities like conditional statements, looping, and variable manipulation.
+Example Tags:
+<c:out>: Displays the content of an expression, escaping XML if needed.
+<c:if>: Executes body content if a condition is met.
+<c:choose>, <c:when>, <c:otherwise>: Conditional statements similar to switch-case.
+<c:forEach>: Iterates over a collection or array
+
+Example:
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %> 
+
+
+2. Function Tags(fn prefix)
+Purpose: Provides utility functions for string manipulation and other operations.
+Example Functions:
+fn:contains, fn:startsWith, fn:endsWith: Checks string patterns.
+fn:length: Returns the length of a collection or a string.
+fn:replace: Replaces substrings.
+
+3. Formatting Tags(fmt prefix)
+Purpose: For internationalization (i18n) and formatting tasks, like formatting dates and numbers based on locale.
+Example Tags:
+<fmt:formatNumber>: Formats numbers, currencies, and percentages.
+<fmt:parseDate>: Parses a string into a date object.
+<fmt:setLocale>: Sets the locale for the page.
+
+4. XML Tags(x prefix):-
+Purpose: Used for parsing and manipulating XML data.
+Example Tags:
+<x:parse>: Parses XML data from a URL or a string.
+<x:forEach>: Iterates over XML nodes.
+<x:set> and <x:out>: Sets and displays XML data.
+
+5. Sql Tags(sql prefix):-
+Purpose: Allows execution of SQL queries and updates directly from a JSP page (primarily for prototyping).
+Example Tags:
+<sql:query>: Executes a SQL query and retrieves results.
+<sql:update>: Executes a SQL update operation.
+
+
+
+
+----------------------------------Custom Tags-------------------------------
+
+Custom tags are user-defined tags. 
+They eliminates the possibility of scriptlet tag and separates the business logic from the JSP page.
+The same business logic can be used many times by the use of custom tag.
+
+
+------------------------------JSP TAg Interface----------------------------
+
+The JspTag is the root interface for all the interfaces and classes used in custom tag. It is a marker interface.
+
+
+---------------------------------TAG INTERFACE----------------------------------
+
+The Tag interface is the sub interface of JspTag interface. 
+It provides methods to perform action at the start and end of the tag.
+
+Fields :- skip_page , skip_body, eval_page, eval_body_include
+
+---------------------TAg Support Class-----------------------
+
+The TagSupport class implements the IterationTag interface. 
+It acts as the base class for new Tag Handlers. 
+It provides some additional methods also.
+
+
+
+

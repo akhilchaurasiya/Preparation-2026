@@ -1,0 +1,339 @@
+
+--------------------------Microservices-----------------------------
+
+Microservices is a software development architecture that breaks large applications into smaller, independent services. Each service has its own business logic, database, and responsibility, and communicates with other services through APIs.
+Every services running on different ports and on different database. So we can easily manage and maintain the application if any issue persist in the application.
+Netflix also had to switch to a microservice architecture that facilitates receiving content from various sources, getting it into its systems, processing it, and distributing it to users seamlessly.
+Independent Deployment: Each service can be deployed independently without requiring the entire application to be redeployed. This enables faster updates and fixes.
+
+
+two ways to interact with microservices:-
+synchronous communication-
+Every individual microservices interact with another microservices by using the standard http request and it send the standard http response to that service.
+
+asynchronous communication:-
+by using massage broker like kafka , apache kafka
+one service send the message to message broker then it forward the message to the desired microservice.
+
+Features:-
+Independent Deployment
+Seperate Codebase
+Independent development
+
+Scalability:
+Services can be scaled individually based on demand, optimizing resource usage
+
+disadvantage :-
+it s very complext
+cost is high
+
+
+Challeneges :-
+Finding the root cause problem
+
+------------------------------------------TOOL--------------------------------------------------------------
+
+Prometheus:
+it is a core technology for monitoring and observability of systems.
+-it is simple and scalable platform stores the data as time-series metrics which collects data points over time.
+
+metrics:
+-these are the quantitative measurements that represents the performance and health of the system. they track things like cpu usage, memory usage and error rates. 
+
+
+Grafana:
+-Grafana is an open-source analytics and interactive visualization web application used for monitoring application performance. 
+-It allows users to ingest data from a wide range of sources, query and display it in customizable charts, set alerts for abnormal behavior, and visualize data on dashboards.
+
+Dashboard:
+-A Grafana dashboard consists of panels displaying data in beautiful graphs, charts, and other visualizations. 
+-These panels are created using components that transform raw data from a data source into visualizations. 
+-The process involves passing data through three gates: a plugin, a query, and an optional transformation.
+
+
+
+----------------Monolithic application------------------------------------------
+
+A traditional software development architecture where an application is built as a single, unified unit. All the components (UI, business logic, database access, etc.) are interconnected and deployed together as one large application.
+
+Single Codebase: All functionalities are part of a single codebase and are tightly coupled.
+Shared Resources: Components within the monolithic architecture share resources like memory, databases, and I/O, making internal communication faster and simpler.
+Deployment: The entire application is deployed as a single unit, making updates or scaling an all-or-nothing process.
+
+Ex :- even the Netflix also uses the monolithic architecture but it face some issue so that after 2009 it adapt the microservices.
+advantages:-
+easier to manage 
+easier to develop
+
+disadvantages:-
+Redeploy
+scaling limitations
+
+
+------------------------------------------SOA------------------------------------------
+
+Service-Oriented Architecture (SOA) is a software design pattern and architectural style that allows different services to communicate with each other over a network. It enables the creation of software applications as a collection of loosely coupled services, each providing specific functionality.
+
+
+---------------------------Scaling---------------------------------------------------
+
+Scalability is the ability of a system, network, or process to handle an increasing amount of work or its potential to grow in response to higher demands.
+
+
+Horizontal Scaling (Scaling Out): Adding more machines or instances to distribute the load.
+ex :- An e-commerce website experiences high traffic during sales. To handle the traffic, the company adds more servers to distribute the load, ensuring the website runs smoothly without crashing.
+
+Vertical Scaling (Scaling Up): Increasing the capacity of existing machines (e.g., adding more CPU, RAM).
+example:- A company upgrades its server's hardware (e.g., increasing CPU and memory) to handle more transactions on a financial platform.
+
+
+--------------------------12 factor App-------------------------------------------------
+
+The twelve-factor methodology is a set of twelve best practices to develop applications developed to run as a service.
+The 12-Factor App is a set of best practices for building modern, scalable, and maintainable applications, especially suited for cloud-native and microservices architectures. It provides guidelines for creating apps that are easy to deploy, scale, and maintain.
+This was originally drafted by Heroku for applications deployed as services on their cloud platform, back in 2011. 
+
+The twelve-factor app is a methodology for building software-as-a-service apps.
+The twelve-factor methodology can be applied to apps written in any programming language, and which use any combination of backing services (database, queue, memory cache, etc).
+
+
+1. Codebase (One codebase tracked in revision control, many deploys)
+Microservices: Each microservice should have its own codebase, which is tracked in version control (e.g., Git). Multiple services may be deployed independently from this codebase.
+
+2. Dependencies (Explicitly declare and isolate dependencies)
+Microservices: Dependencies for each service should be explicitly declared (e.g., in pom.xml for Maven or requirements.txt for Python) and isolated, ensuring that services do not rely on global packages or system-level dependencies.
+
+3. Config (Store config in the environment)
+Microservices: Configuration, such as database URLs or API keys, should be stored in the environment, not in the codebase. This allows the same code to be deployed in different environments (dev, test, prod) without modification.
+
+4. Backing Services (Treat backing services as attached resources)
+Microservices: Treat databases, message brokers, caches, and other backing services as attached resources. They should be configurable and swappable without requiring code changes, enabling flexibility and scalability.
+
+5. Build, Release, Run (Strictly separate build and run stages)
+Microservices: The build stage compiles the code, the release stage combines the build with configuration, and the run stage executes the application. This separation ensures consistency and repeatability across deployments.
+
+6. Processes (Execute the app as one or more stateless processes)
+Microservices: Each service should be stateless and share nothing. Any required state should be stored in a database or an external service like a cache, making scaling out as simple as adding more instances.
+
+7. Port Binding (Export services via port binding)
+Microservices: Services should be self-contained, with each service exposing its functionality via port binding. For example, an HTTP service would listen on a specific port, allowing it to be consumed by other services or external clients.
+
+8. Concurrency (Scale out via the process model)
+Microservices: Services should scale by running multiple instances across multiple servers or containers. This allows for horizontal scaling and better handling of increased loads.
+
+9. Disposability (Maximize robustness with fast startup and graceful shutdown)
+Microservices: Services should start and stop quickly, allowing for rapid scaling and deployment. They should handle termination signals gracefully, completing ongoing requests and freeing resources before shutting down.
+
+10. Dev/Prod Parity (Keep development, staging, and production as similar as possible)
+Microservices: Development, staging, and production environments should be as similar as possible to avoid environment-specific issues. This consistency helps in catching bugs early and ensures smooth deployments.
+
+11. Logs (Treat logs as event streams)
+Microservices: Logs should be treated as continuous event streams, with each service emitting logs to stdout or a central logging system. This allows for easy aggregation, monitoring, and analysis.
+
+12. Admin Processes (Run admin/management tasks as one-off processes)
+Microservices: Admin tasks like database migrations, backups, or maintenance should be executed as one-off processes, separate from the service's regular operation. This ensures that these tasks don’t interfere with the service’s primary functions.
+
+
+
+
+------------------------------------------SPRING CLOUD-------------------------------------------------
+
+Spring Cloud is a set of tools built on top of the Spring framework, designed to develop, deploy, and manage microservices in a cloud environment. It simplifies common patterns in distributed systems like service discovery, configuration management, circuit breakers, and load balancing.
+
+
+------------------------------Service Discovery------------------------
+
+Service Discovery:
+
+What: In a microservices architecture, each service runs on different machines or containers. Service discovery allows services to find each other dynamically.
+
+Tool: Netflix Eureka
+
+How: A service registers itself with Eureka (Discovery Server), and other services query Eureka to find its location (Discovery Client).
+
+Example: The Product Service registers with Eureka. The Order Service asks Eureka where the Product Service is located.
+
+
+There are two main service discovery patterns:
+
+Client-side discovery pattern:-
+The client contacts a service registry, receives details for available services, and contacts one of them using a load balancing algorithm.
+Netflix OSS provides a great example of the client-side discovery pattern.
+
+Server-side discovery pattern:-
+The client contacts a load balancer, making a request that indicates which type of service it needs. 
+The load balancer consults the service registry, selects the optimal service (for example, the least loaded one) and routes the request to it.
+An example of a server-side discovery mechanism is AWS Elastic Load Balancing (ELB). 
+
+
+
+
+---------------------------------Service Registry------------------------------------------
+
+What it is: A service registry is a centralized database where all available services register themselves. It acts as a directory that stores the location (host, port, metadata) of each service instance. Other services use this registry to look up the service they want to communicate with.
+
+How it works:
+A service registry stores information about available service instances.
+When a microservice starts, it registers itself with the service registry (like Eureka).
+Other services query the registry to get the address of the service they want to communicate with.
+
+Spring Tool: Netflix Eureka is commonly used as a service registry in Spring-based microservices.
+
+There are two primary microservice registration patterns method:-
+
+Self-Registration Pattern :-
+When using the self-registration pattern, a service instance is responsible for registering and deregistering itself with the service registry. 
+Also, service instances send heartbeat requests to prevent their registration from expiring.
+
+Third-party registration Pattern:-
+When using the third-party registration pattern, service instances aren’t responsible for registering themselves with the service registry. 
+Instead, another system component known as the service registrar handles the registration and deregistration. 
+A service registrar is responsible for identifying that a service has started, registering the service, and unregistering the service when it shuts down or crashes
+
+
+
+--------------------------------------Load Balancing-----------------------------------------------
+
+What: When multiple instances of a service are running, requests need to be distributed among them to balance the load.
+A load balancer acts as the traffic cop sitting in front of our servers, and routs client requests across all servers capable of fulfilling those requests. 
+It does so in a manner that maximizes speed and capacity utilization, and ensures that no one server is overworked, which could degrade performance. 
+If a single server goes down, the load balancer redirects traffic to the remaining online servers. 
+When a new server is added to the server group, the load balancer automatically starts sending requests to it.
+
+
+load balancing mechanism to ensure that the all the incoming requests are spread across all the available instances and not overloading some instances.
+
+-a load balancer routs client requests across all the servers 
+-If a single server goes down, the load balancer redirects traffic to the remaining online servers. 
+-When a new server is added to the server group, the load balancer automatically starts sending requests to it.
+
+
+
+Tool: Spring Cloud LoadBalancer or Netflix Ribbon (Deprecated but used in older projects).
+
+How: Clients call the Eureka server to get the service instances and distribute requests among those instances.
+
+Example: When Order Service makes a request to Product Service, the load balancer will automatically distribute requests among multiple instances.
+
+
+
+------------------------------------Centralized Configuration-----------------------------------
+
+What: Instead of managing configuration files individually for each microservice, Spring Cloud Config lets you manage them centrally.
+
+cloud configs:
+-spring cloud provides centralized config mgmt externally for apps in various envs.
+-instead of hardcoding the configs params within service, they are managed externally.
+-Spring Cloud Config is designed to ease these burdens and offers integration with version control systems like Git to help you keep our configuration safe.
+
+externalized configuration in a distributed system. 
+With Spring Cloud Config Server, we have a central place to manage external properties for applications across all environments. 
+-Services can consume their application properties from the Config Server rather than loading them locally from the file system or classpath. 
+-Configuration is not stored in the Config Server itself but pulled from a Git repository. 
+-This allows us to manage our application configuration with all the benefits of version control.
+
+
+Tool: Spring Cloud Config
+
+How: All configurations (such as database URLs, API keys) are stored in a centralized config server, which microservices fetch dynamically at runtime.
+
+Example: Both Product Service and Order Service can pull their configuration from a single config server.
+
+
+
+------------------------------------Circuit Breakers (Fault Tolerance)---------------------------------------
+
+What: In microservices, if a service is down or not responding, it can cause failures in other services. A circuit breaker prevents cascading failures by stopping requests to failing services.
+
+A circuit breaker wraps a function call with a monitor where the monitor will be tracking potential failures. 
+If the service is in the failed stage, the circuit will send the error message without making a call. If the service is up, then breaker forwards the call to the needed service
+
+Tool: Resilience4j (replaces Hystrix)
+
+How: It monitors requests to a service and, if a service becomes unresponsive, the circuit "opens" and halts further requests for a predefined period.
+
+used to prevent the cascading failure by opening the circuit breaker which stops the further requests to the failing service until the issue is resolved.
+-A circuit breaker wraps a function call with a monitor where the monitor will be tracking potential failures. 
+-If the service is in the failed stage, the circuit will send the error message without making a call. If the service is up, then breaker forwards the call to the needed service.
+
+The circuit breaker has 3 distinct states –
+
+1) Closed State - When service is up and running, the circuit breaker remains in the closed state and all calls pass through to the services.
+
+2) Open State - When the number of failures exceeds it goes into the Open state. In the OPEN state the circuit breaker returns an error for all calls to the service without making the calls to the Supplier Microservice.
+
+3) Half-Open State - The circuit breaker makes a trial call to the failed service periodically to check if it has recovered. If the call to the service times out, the circuit breaker remains in the Open state. If the call returns successfully, then the circuit switches to the closed state.
+
+
+
+
+
+--------------------------------API Gateway:-----------------------------------------------------
+
+An API gateway sits between a client and a collection of backend services. 
+The API gateway takes all API requests from a client, determines which services are needed, and combines them into a synchronous experience for the user.
+
+
+user, instead of calling multiple services directly, client communicates with gateway which routs requests to appropriate service. 
+-spring cloud provides spring cloud gateway which is powerful api gateway that handles the routing.
+
+What: An API Gateway sits in front of the microservices, handling requests, routing them to the appropriate service, and performing tasks like authentication, logging, and rate-limiting.
+
+Tool: Spring Cloud Gateway or Netflix Zuul (Deprecated)
+
+How: The gateway routes incoming client requests to the respective microservice.
+
+Example: Requests like /orders, /products, /users go through the API Gateway, which routes them to the respective services.
+
+
+
+----------------------------------Distributed Tracing:-------------------------------------------------------
+
+What: Helps track requests as they travel through various microservices.
+
+Tool: Spring Cloud Sleuth and Zipkin
+
+How: Sleuth adds tracing information (like trace ID and span ID) to each request, which can be aggregated and visualized in Zipkin.
+
+Example: When an API call spans multiple services (Order, Payment, Shipping), Sleuth traces that flow, making it easier to troubleshoot.
+
+
+this helps track the requests as they propagate through multiple microservices which allows us to understand the flow of the request and find where the failure is occurred.
+-By using end-to-end distributed tracing, developers can visualize the full journey of a request—from frontend to backend—and pinpoint any performance failures or bottlenecks that occurred along the way.
+
+working:
+-starts by collecting the data from the point when request is initiated like when user submits a form.
+-it triggers the creation of unique trace id and an initial span—called the parent span—in the tracing platform. 
+-A trace represents the entire execution path of the request, and each span in the trace represents a single unit of work during that journey, such as an API call or database query. 
+
+
+
+------------------------consul---------------------------------------------------------
+
+Consul is a popular open-source tool developed by HashiCorp that provides service discovery, configuration management, and health checking in distributed systems or microservices architecture. It is often used as an alternative to Eureka for managing microservices.
+
+consul agent:-
+The Consul agent is the core process of Consul. 
+The agent maintains membership information, registers services, runs checks, responds to queries, and more. 
+The agent must run on every node that is part of a Consul cluster.
+
+
+consul service mesh:
+-it is dedicated infra layer which handles service to service communication in micros arch.
+-it provides features like load balancing, failure recovery so that app code does not need to handle these concerns.
+
+service segmentation:
+-it is a process of controlling which services in microservices arch are allowed to talk to each other.
+-this is crucial in securing the internal communication within service.
+-it is done using consul connect which provides service-to-service connection authorization using mutual Transport Layer Security (TLS).  
+
+
+
+
+
+Observability:
+-the ability to understand the internal state of a system based on data it produces like logs and tracing.
+-it helps for diagnosing the issues, improving the performance of system.
+real-time monitoring and alerts 
+
+

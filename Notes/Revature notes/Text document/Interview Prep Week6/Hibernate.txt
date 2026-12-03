@@ -1,0 +1,204 @@
+--------------Hibernate----------------------
+
+"Hibernate," is a lightweight, open-source object-relational mapping tool for the Java programming language. It provides a framework for mapping object-oriented domain models to relational databases.
+It provides a way to map Java objects to database tables, making it easier to interact with relational databases.
+Hibernate makes it easier to create objects independent of database software and develop persistence logic.
+
+------------ORM-----------------
+
+ORM is a programming technique for converting data between incompatible type systems in object oriented programming languages. It helps in implementing data persistence by storing the values of class properties in a database table. 
+The tool for ORM is Hibernate.
+
+---Difference btw JDBC and Hibernate?---
+
+1) In JDBC, one needs to write code to map the object model’s data representation to the schema of the relational model. 
+Hibernate maps the object model’s data to the schema of the database itself with the help of annotations.
+
+2) JDBC enables developers to create queries and update data to a relational database using the Structured Query Language (SQL).
+Hibernate uses HQL (Hibernate Query Language) which is similar to SQL but understands object-oriented concepts like inheritance, association etc.
+
+3) JDBC code needs to be written in a try-catch databases block as it throws checked exceptions (SQLexception).	
+Hibernate manages the exceptions itself by marking them as unchecked.
+
+4) It is a database connectivity tool. It is a Java framework.
+
+5) Lazy Loading is not supported. Lazy Loading is supported.
+
+6) It has low performance than Hibernate. It has high performance.
+
+------Hibernate Architecture------
+
+1) Configuration:
+The Configuration class is the first step in setting up Hibernate. It loads the configuration details such as database connection settings and Hibernate properties, typically from a file like hibernate.cfg.xml. It also handles mappings between Java classes and database tables, either via XML or annotations.
+This object helps set up the SessionFactory.
+
+2) SessionFactory:
+The SessionFactory is a thread-safe, heavyweight object that should be created once per application. It reads the configuration and mappings, and is responsible for creating Session instances.
+It also holds the optional second-level cache, which helps reduce database hits by caching data that can be shared across sessions.
+
+3) Session:
+A Session is a lightweight, single-threaded object used to interact with the database. It represents a conversation between the application and the database.
+It provides methods to perform CRUD operations (Create, Read, Update, Delete). A key point is that Session is not thread-safe and is typically short-lived, usually created per transaction or per request.
+
+4) Transaction:
+The Transaction object is used to manage ACID properties (Atomicity, Consistency, Isolation, Durability) of a unit of work.
+It ensures that a series of database operations either fully commit or roll back in case of failure, maintaining data integrity.
+
+5) Query LAnguage/Criteria API:
+Hibernate offers two primary ways to query the database:
+HQL (Hibernate Query Language): An object-oriented query language similar to SQL, but it works with persistent objects rather than tables.
+
+6) Criteria API: 
+A programmatic, type-safe way to build dynamic queries.
+Both approaches allow for advanced operations like joins, filters, and projections, which are useful for retrieving complex datasets.
+The Criteria API is another querying option provided by Hibernate, allowing for more dynamic and flexible queries by creating query criteria programmatically.
+
+7) Persistent Objects (Entities):
+These are POJOs (Plain Old Java Objects) that represent database entities. Hibernate maps these Java classes to corresponding database tables.
+Hibernate manages the lifecycle of these objects, from transient (not associated with the session) to persistent (synchronized with the database) and eventually to detached or removed.
+
+---------------Working of Hibernate----------------
+
+1) Load Configuration:
+Hibernate starts by loading configuration parameters from a file (like hibernate.cfg.xml) or from the Configuration class programmatically.
+
+2) Create SessionFactory:
+Based on the configuration and mapping files, Hibernate creates a SessionFactory. This factory is initialized once and is typically shared across the entire application.
+
+3) Open Session:
+A Session is created from the SessionFactory. Each session provides an interface for interacting with the database. It opens a connection with the database.
+
+4) Transaction Management:
+Once a Session is opened, a Transaction object is used to ensure that a series of operations are either committed or rolled back together, maintaining data integrity.
+
+5) Perform CRUD Operations:
+Using the Session object, CRUD operations are performed on persistent entities. Hibernate handles the SQL generation and execution behind the scenes.
+Queries can be executed using HQL or the Criteria API.
+
+6) Cache Management:
+Hibernate first checks the first-level (session) cache, and if enabled, second-level caches before hitting the database for performance optimization.
+
+7) Close Session:
+After the operation is done, the session is closed, and the connection with the database is released.
+
+8) Closing the SessionFactory:
+When the application shuts down, the SessionFactory is closed, freeing up all the resources.
+
+----------------Hibernate Configuration------------------
+
+1) Using XML file
+2) Using Java Class
+3) Using Annotation
+
+1. XML-based Configuration (hibernate.cfg.xml)
+The most common way to configure Hibernate is through the hibernate.cfg.xml file, which contains details like database connection settings, Hibernate properties, and class mappings.
+
+Database Configuration: You specify the database URL, username, password, and dialect (which defines the SQL variant for your database).
+Hibernate Properties: Includes settings such as whether to show SQL, format SQL, and cache configuration.
+Mapping Resources: This is where you define the entity classes that Hibernate needs to map to database tables.
+
+2. Java Class Configuration
+You can also configure Hibernate programmatically using the Configuration class.
+
+Configuration configuration = new Configuration();
+configuration.setProperty("hibernate.connection.driver_class", "com.mysql.cj.jdbc.Driver");
+configuration.setProperty("hibernate.connection.url", "jdbc:mysql://localhost:3306/your_database");
+configuration.setProperty("hibernate.connection.username", "root");
+configuration.setProperty("hibernate.connection.password", "password");
+configuration.setProperty("hibernate.dialect", "org.hibernate.dialect.MySQL8Dialect");
+configuration.setProperty("hibernate.show_sql", "true");
+configuration.setProperty("hibernate.hbm2ddl.auto", "update");
+
+// Add annotated class
+configuration.addAnnotatedClass(YourEntityClass.class);
+
+// Build SessionFactory
+SessionFactory sessionFactory = configuration.buildSessionFactory();
+
+-----------------------HQL & SQL Difference-------------------
+
+1) HQL (Hibernate Query Language) and SQL (Structured Query Language) are both query languages used in database operations, with HQL being specific to Hibernate ORM (Object Relational Mapping) framework and SQL being a standard query language for relational databases.
+2) HQL is an object oriented query language that operates on classes and properties of persistent objects, whereas SQL is a declarative query language that operates on tables and columns in a relational database.
+4) HQL queries are database independent as Hibernate translates them into corresponding SQL queries based on the configured database dialect, whereas SQL queries are specific to the database management system being used.
+5) HQL supports features like object fetching strategies, lazy loading, and caching mechanisms provided by Hibernate, which are not available in SQL directly.
+
+--------------------Diff btw class and schema----------------------
+
+1. Domain:
+Class (OOP): A class is a blueprint in object-oriented programming that defines attributes and methods for objects. For example, a Person class may have properties like name and age.
+Schema (Database): A schema is the structure of a database, outlining tables, columns, and relationships. It defines how data is organized and stored.
+2. Scope:
+Class: Belongs to the application layer and is instantiated into objects with specific data.
+Schema: Part of the database layer that organizes the storage of data, but doesn’t have instances.
+3. Example:
+Class: In Java, a Person class defines the blueprint for a person object.
+Schema: In a database, a schema defines tables like Employees and relationships between them.
+
+--------------------Diff btw Eager and lazy loading----------------------
+
+Definition: Lazy loading means that related entities are loaded only when they are accessed for the first time. The entity is not loaded immediately when the parent entity is fetched; instead, a proxy object is created and the related data is fetched when you access the relation (e.g., a collection or associated entity).
+Lazy loading is a fetching strategy where associated data is loaded only when it is accessed for the first time, not immediately upon querying the main entity.
+
+Definition: Eager loading means that related entities are loaded immediately when the parent entity is fetched. The associated entities are loaded with a single SQL query (via a JOIN or multiple queries depending on how it's configured).
+Eager loading is a fetching strategy where related data is loaded immediately along with the main entity, typically using a single SQL query (with JOIN statements).
+
+When Data is Loaded:
+Eager Loading: Loads all associated entities immediately when the parent entity is fetched.
+Lazy Loading: Loads associated entities only when accessed for the first time.
+
+Performance:
+Eager Loading: Can lead to higher memory usage and more data loading than necessary.
+Lazy Loading: Optimizes performance by fetching data only when needed, reducing initial load.
+
+Database Queries:
+Eager Loading: Fetches all related data in one database query (joins the data).
+Lazy Loading: Multiple database queries are executed as related entities are accessed.
+
+Use Case:
+Eager Loading: Useful when you know you’ll need the associated data immediately.
+Lazy Loading: Ideal when associated data might not always be needed, to avoid unnecessary loading.
+
+
+
+
+--------------------------------------Concurrency Strategy----------------------------
+
+A concurrency strategy is a mediator, which is responsible for storing items of data in the cache and retrieving them from the cache. If you are going to enable a second-level cache, you will have to decide, for each persistent class and collection, which cache concurrency strategy to use.
+
+Transactional − Use this strategy for read-mostly data where it is critical to prevent stale data in concurrent transactions, in the rare case of an update.
+Read-write − Again use this strategy for read-mostly data where it is critical to prevent stale data in concurrent transactions, in the rare case of an update.
+Nonstrict-read-write − This strategy makes no guarantee of consistency between the cache and the database. Use this strategy if data hardly ever changes and a small likelihood of stale data is not of critical concern.
+Read-only − A concurrency strategy suitable for data, which never changes. Use it for reference data only.
+
+
+
+OR
+
+READ_ONLY: Suitable for data that never changes. Best for static reference data like country codes.
+NONSTRICT_READ_WRITE: Allows occasional updates but doesn’t guarantee consistency. It may be used if data is rarely updated.
+READ_WRITE: Ensures consistency by using versioning. Suitable for data that may change, but not frequently.
+TRANSACTIONAL: Provides the highest consistency and is typically used with JTA transactions.
+
+-----------------------------------Caching-------------------------------------------
+
+In Hibernate, caching is used to improve performance by reducing the number of interactions with the database.
+caching is a mechanism that stores frequently accessed data in memory to reduce the need for repetitive database queries, making data retrieval faster 
+Hibernate supports two levels of caching: First-Level Cache and Second-Level Cache.
+
+
+1. First-Level Cache
+Scope: First-level cache is session-specific and is enabled by default in Hibernate.
+Behavior: Each Session in Hibernate has its own cache. During a session, if the same entity is requested multiple times, Hibernate retrieves it from the cache rather than querying the database again.
+Behavior: When you load an entity within a session, Hibernate stores it in the first-level cache. If you request the same entity again within the same session, Hibernate retrieves it from the cache instead of hitting the database again.
+
+2. Second-Level Cache
+Scope: Second-level cache is shared across sessions within a SessionFactory and is optional (not enabled by default).
+Behavior: This cache allows entities to be stored beyond a single session’s lifecycle, so they can be reused in other sessions as well.
+
+3. Query Cache
+Scope: The Query Cache works in conjunction with the second-level cache to store the results of specific queries.
+Configuration: It must be enabled separately with hibernate.cache.use_query_cache set to true.
+
+Scope: The Query Cache is an extension of the second-level cache, designed specifically to store the results of specific queries.
+Behavior: When enabled, it caches the results of queries (not just entities). This can be useful for repeated queries with the same parameters.
+

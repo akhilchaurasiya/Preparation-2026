@@ -1,0 +1,158 @@
+---------------------------------Java Annotations-------------------------------------------
+
+Java annotations are metadata that provide additional information about the code to the Java compiler or runtime environment.
+Java annotations are metadata that provide information about the code but do not directly affect its execution. They are used to give instructions to the compiler or runtime environments, and they are widely used in modern Java development, especially in frameworks like Spring, Hibernate, and JPA.
+
+Special labels/markers added to Java classes
+Provide meta-data about the class
+Processed at compile time or run-time for special processing.
+
+
+Configure your Spring beans with Annotations
+Annotations minimizes the XML configuration
+
+
+------------------------------Stereotype annotations--------------------------------------------
+
+stereotype annotations are used to define and mark classes as Spring-managed components. These annotations help in automatically detecting and registering beans in the Spring container during classpath scanning
+
+stereotype annotations are a set of annotations that are used to define the roles of various Spring beans within an application. These annotations are specialized forms of @Component, which is the most generic annotation for defining beans in the Spring context.
+
+@Component
+Role: General-purpose Spring-managed bean.
+Purpose: Serves as a base stereotype for any Spring-managed component.It is the most generic of the stereotype annotations.
+
+@Service: We specify a class with @Service to indicate that they’re holding the business logic. Besides being used in the service layer, there isn’t any other special use for this annotation. The utility classes can be marked as Service classes.
+
+@Repository: We specify a class with @Repository to indicate that they’re dealing with CRUD operations, usually, it’s used with DAO (Data Access Object) or Repository implementations that deal with database tables.
+
+@Controller: We specify a class with @Controller to and responsible to indicate that a class serves as a controller, handle user requests and return the appropriate response. It is mostly used with REST Web Services.
+
+@RestController
+Role: RESTful web service controller.
+Purpose: Combines @Controller and @ResponseBody to simplify the creation of REST APIs.
+Usage: Use this to create controllers that return data (usually JSON or XML) directly rather than views. It automatically serializes the return values into JSON or XML.
+
+
+
+--------------------------------------Spring AutoWiring--------------------------------------------------------
+
+Spring Autowiring is a feature that allows Spring to automatically inject dependencies into beans, reducing the need for explicit configuration. It simplifies the setup of bean relationships and promotes loose coupling.
+
+@Autowired:
+Purpose: Automatically injects a bean’s dependency by type.
+Usage: Applied to fields, setter methods, or constructors.
+
+
+------------------------------------Spring MVC---------------------------------------------------
+
+Spring MVC (Model-View-Controller) is a web framework within the Spring Framework that provides a structured way to build web applications. It follows the MVC design pattern, separating application logic into three interconnected components: Model, View, and Controller. This separation helps manage complex applications and improves maintainability and scalability.
+
+Based on Model-View-Controller and Front Controller design pattern 
+
+
+Model:
+Purpose: Represents the data and business logic of the application. It is responsible for retrieving, processing, and storing data.
+Components: Typically includes JavaBeans or POJOs (Plain Old Java Objects) that encapsulate data. Also, it may involve service classes and repository classes.
+
+View:
+Purpose: Responsible for rendering the model data to the user. It represents the UI part of the application.
+Components: JSP (JavaServer Pages), Thymeleaf, or other template engines.
+
+Controller:
+Code created by developer
+Contains your business logic
+Handle the request
+Store/retrieve data (db, web service…)
+Place data in model
+Send to appropriate view template
+
+Purpose: Handles user requests, processes input, and returns the appropriate view. It acts as an intermediary between the Model and the View.
+Components: Controller classes annotated with @Controller or @RestController, which contain methods mapped to specific URL patterns.
+
+
+
+-------------------------------MVC Workflow-----------------------------------------------
+
+Client Request:
+The user performs an action, such as clicking a link or submitting a form, which sends an HTTP request to the server.
+
+DispatcherServlet:
+Acts as the front controller for all incoming requests. It intercepts the request and delegates it to the appropriate components for further processing.
+
+HandlerMapping:
+Determines which controller should handle the request based on the request URL and method. It maps the request to a specific controller.
+
+Controller:
+Receives the request and executes the necessary business logic. It interacts with services and prepares data (model) to be displayed to the user. It then returns a view name or 
+ModelAndView.
+
+ModelAndView (Optional):
+A wrapper that holds both the model data (business data) and the view name. It is used if the controller returns an object containing both model data and view information.
+
+ViewResolver:
+Resolves the logical view name (e.g., "userView") returned by the controller into an actual view file (e.g., userView.jsp). It helps in locating the correct view to render.
+
+View Rendering:
+The view (e.g., JSP) processes the model data and generates the final HTML response. This involves combining the template with the model data to produce the content that will be sent to the client.
+
+Response:
+The server sends the generated HTML back to the client’s browser, where it is displayed to the user.
+
+
+
+----------------------------------------Spring Starter template-----------------------------------------------
+
+A starter template is a collection of pre-configured dependencies and settings designed to quickly set up a specific type of application or module.
+Purpose: Simplify project setup and avoid manual configuration of commonly used libraries and frameworks.
+
+Spring Starter templates are a part of the Spring Boot framework and are designed to simplify the setup and configuration of Spring applications. They provide a set of pre-configured dependencies and boilerplate code for common use cases, 
+
+Work-
+Starter templates streamline project setup by bundling necessary dependencies and configurations.
+Automatic Configuration: Simplifies the setup of commonly used components.
+Reduced Boilerplate: Minimizes the need for manual configuration and boilerplate code.
+Easy Integration: Added to the project via build tool configuration files like pom.xml or build.gradle.
+
+
+-------------------------------------SpringBoot Application------------------------------------------
+
+@SpringBootApplication annotation enable all able things in one step. It enables the three features:
+@EnableAutoConfiguration : enable auto-configuration mechanism
+@ComponentScan : enable @Component scan
+@SpringBootConfiguration : register extra beans in the context
+
+
+
+------------------------------Diff Request Parameter and path variables
+
+@RequestParam
+Request parameters are key-value pairs sent in the URL of an HTTP request. They are typically used in query strings and can be retrieved from the request.
+Purpose: Extracts query parameters or form data from the URL of an HTTP request.
+Usage: Used to get parameters from the query string of a URL or from form data submitted with a POST request.
+
+@PathVariable
+Purpose: Extracts values from the URI path of the request.
+Usage: Used to extract values from the URI path segments, useful for RESTful URLs that include variables in the path.
+
+
+---------------------------------RESt Template-------------------------------------------
+
+In Spring RestTemplate acts as a web client to make requests to web services. 
+RestTemplate offers 3 types of methods for exchanging data with web service
+
+For Entity
+for object
+exchange
+
+
+------------------------------ORM------------------------------------
+
+ORM (Object-Relational Mapping) is a programming technique used to map objects in an object-oriented language (like Java, Python) to tables in a relational database. It allows developers to interact with the database using objects instead of writing SQL queries directly.
+
+--------------------------JPA-----------------------------------
+
+The Java Persistence API(JPA) is a standard API for accessing, persisting and managing data between Java objects/classes and a relational database.
+It is defined in the javax.persistence package. 
+It uses Java Persistence Query Language (JPQL), which is an object-oriented query language to perform database operations. 
+It uses the EntityManager interface to create, read, and delete operations for instances of mapped entity classes.

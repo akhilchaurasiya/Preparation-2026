@@ -1,0 +1,162 @@
+----------------------------------Event Listener--------------------------------------------
+
+An event listener is a procedure or function in a computer program that waits for an event to occur; that event may be a user clicking or moving the mouse, pressing a key on the keyboard, or an internal timer or interrupt.
+ 
+Event Listener are implemented by two methods
+The addEventListener() method
+The removeEventListener() method
+
+1) The addEventListener() method: Add an event listener that fires when a user clicks a button.
+
+Syntax
+   element.addEventListener(event, function, useCapture);
+
+Example (Event Listener applied to function)
+element.addEventListener("click", myFunction);
+function myFunction() {
+    alert ("Hello World!");
+}
+
+2) The removeEventListener() method: The removeEventListener() method removes event handlers that have been attached with the addEventListener() method.
+
+Example
+     element.removeEventListener("mousemove", myFunction);
+
+
+
+--------------------------BUBBLING/CAPTURING--------------------------------------------------
+
+Bubbling Phase: In bubbling the inner most element's event is handled first and then the outer: the <p> element's click event is handled first, then the <div> element's click event.The event starts from the target element and bubbles up to the root of the DOM.
+
+Capturing Phase (Trickling Phase): In capturing the outer most element's event is handled first and then the inner: the <div> element's click event will be handled first, then the <p> element's click event.The event starts from the root of the DOM and travels down to the target element.
+
+The default value is false, which will use the bubbling propagation, when the value is set to true, the event uses the capturing propagation.
+
+
+
+---------------------------FETCH API------------------------------------------------------------------
+
+The Fetch API is a powerful tool/modern way for making network requests in JavaScript.
+This method used to send requests and returns a Promise that retrieved from the response. It allows us to write asynchronous code.
+A Promise object represents a value that may not be available now but, will be resolved in the future. 
+
+The syntax for fetch() method: let promise = fetch(url, [options])
+
+Working:
+The browser requests the server and returns a promise as a response. 
+When the request unable to make HTTP-request due to network problems or response has failure HTTP-status code is 404 or 500, then the Fetch API rejects the Promise object. 
+When we get a response successfully form the server, the promise object returned in the Response Body.
+
+The methods to access the response body in various formats:
+response.text() – read the response and return as text.
+response.json() – parse the response as JSON.
+response.formData() – return the response as FormData object .
+response.blob() – return the response as Blob (binary data with type).
+response.arrayBuffer() – return the response as ArrayBuffer(low-level representation of binary data).
+
+
+---------------------------------PROMISES----------------------------------------------------------------------------
+
+
+Promises are objects representing the eventual completion (or failure) of an asynchronous operation and its resulting value, allowing you to handle asynchronous code more effectively without callback hell.
+THe code is either executes or fails in both the cases .
+
+let promise = new promise(function(resolve,reject){
+		  //Statements
+	      });
+
+Benefits:
+Improves Code Readability
+Better handling of asynchronous operations
+Better flow of control definition in asynchronous logic
+Better Error Handling
+
+-----Promise States:-----
+fulfilled: Action related to the promise succeeded
+rejected: Action related to the promise failed
+pending: Promise is still pending i.e not fulfilled or rejected yet
+
+Pending: The initial state; the operation is ongoing and hasn't completed yet.
+Fulfilled: The operation completed successfully, and the Promise has a resolved value.
+Rejected: The operation failed, and the Promise has a reason for the failure (an error).
+
+-----Promise Consumers:-----
+
+
+.then(), .catch(), and .finally() are methods associated with Promises. They are used to handle the results of asynchronous operations and to define what should happen when a Promise is fulfilled, rejected, or settled (in either state
+
+
+1) then(): then() is invoked when a promise is either resolved or rejected.
+Parameters:
+then() method takes two functions as parameters.
+First function is executed if promise is resolved and a result is received.
+Second function is executed if promise is rejected and an error is received. 
+
+Syntax:
+then(function(result){
+        //handle success
+    }, function(error){
+        //handle error
+    })
+
+2) catch: catch() is invoked when a promise is either rejected or some error has occured in execution.
+Parameters:
+catch() method takes one function as parameter.
+Function to handle errors or promise rejections
+
+Syntax:
+catch(function(error){
+        //handle error
+    })
+
+3) finally(): runs code after the Promise is settled, regardless of its outcome.
+
+
+
+--------------------Async/Await   & sync and Async function-------------------------------------------------------------------
+
+Synchronous function:-
+Synchronous functions execute tasks in a sequential manner, one after the other. Each task must complete before the next one begins.
+The code runs line by line.
+
+Asynchronous functions :-
+Asynchronous functions allow tasks to execute independently of the main code flow. This means that tasks can start, and the program can continue running other code while waiting for the task to complete.
+Utilizes callbacks, promises, or async/await to handle operations that take time
+
+Async :-
+Aysnc allows us to write promises-based code as if it was synchronous and it checks that we are not breaking the execution thread. 
+Async functions will always return a value. 
+It makes sure that a promise is returned and if it is not returned then javascript automatically wraps it in a promise which is resolved with its value.
+
+
+The async keyword is used to declare an asynchronous function. An asynchronous function always returns a Promise, even if you explicitly return a non-Promise value. If a non-Promise value is returned, it is implicitly wrapped in a Promise that resolves to that value.
+
+Await :-
+Await function is used to wait for the promise. It could be used within the async block only. It makes the code wait until the promise returns a result. It only makes the async block wait
+
+The await keyword can only be used inside an async function. It pauses the execution of the async function and waits for the Promise to resolve or reject. Once the Promise resolves, it returns the resolved value. If the Promise is rejected, it throws an error that can be caught with a try...catch block.
+
+
+--------------------------------JSON--------------------------------------------------------------------------
+
+JSON stands for JavaScript Object Notation
+JSON is a lightweight data-interchange format
+JSON is "self-describing" and easy to understand
+JSON is language independent *
+
+Why JSON?
+
+JSON is a syntax for storing and exchanging data.
+When exchanging data between a browser and a server, the data can only be text.
+JSON is text, and we can convert any JavaScript object into JSON, and send JSON to the server.
+
+Syntax:
+
+JSON syntax is derived from JavaScript object notation syntax:
+JSON data is written as name/value pairs.
+Data is separated by commas
+Curly braces hold objects
+Square brackets hold arrays
+Eg :
+         "name":"John"
+

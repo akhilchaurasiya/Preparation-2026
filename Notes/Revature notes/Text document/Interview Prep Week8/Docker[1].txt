@@ -1,0 +1,108 @@
+Docker
+-it is an open source tool designed to make it easier to create, deploy and run the applications by using the containers.
+-using containers we can package the app with all the libraries and dependencies into one standardized package.
+
+Virtual Machines simulate a physical server so that multiple "servers" can run on a single machine.
+They virtualize the entire supporting OS. 
+
+docker vs virtual machines:
+
+* Virtual Machines (VMs) emulate a whole operating system (like Windows or Linux), meaning they are much heavier because they use more system resources.
+
+* Docker containers, on the other hand, share the host system's operating system but still allow your app to be isolated. They are faster and use fewer resources compared to VMs.
+
+****************************************************************************
+
+Docker architecture : 
+
+- Docker client : The Docker Client is the user interface that allows you to interact with Docker. It sends commands like docker run or docker build to the Docker Daemon (server).
+
+-Docker daemons : 
+-is the core service that runs on the host machine
+-it listens for the commands from the docker client and perform container related tasks like building, running, and managing containers. It manages all Docker objects such as images, containers, networks, and volumes.
+
+-Docker Image :
+-This is a blueprint or template for creating containers. This is templates that define how a container should behave. 
+-They contain everything needed to run an application, such as the code, system libraries, and dependencies.
+
+Docker Container : 
+-it is the lightweight executable package that includes all the things needed to run the application.
+-states of containers:
+created 
+restarting 
+running 
+paused 
+exited 
+dead
+
+Docker Registries :
+-A Docker Registry is a storage system where Docker images are stored and distributed. 
+-Docker Hub is a public repository where developers can upload and share their Docker images. You can also pull images of common software like databases (e.g., MySQL, PostgreSQL) from here.
+
+Dockerfile :
+- A Dockerfile is a simple text file that contains commands that are used to build an image. You define how your application and environment should be set up.
+
+Docker Volumes :
+-Docker Volumes are used to store data that needs to persist beyond the life cycle of a container. 
+-Since containers are stateless by default, data stored inside them is lost once the container stops or is deleted. 
+-Volumes provide a way to keep data on the host system and share it between containers.
+
+Docker Compose
+-Docker Compose is a tool that allows you to define and manage multiple containers that work together as part of an application. 
+-It uses a docker- compose.yml file to describe services, networks, and volumes needed for a multi-container application.
+
+A docker-compose.yml file is a YAML configuration file used by Docker Compose to define and manage multi-container Docker applications. Instead of running multiple docker run commands for each container, the docker-compose.yml allows you to define services, networks, and volumes in a single file, making it easier to deploy and manage the whole application.
+
+*****************************************************************************
+
+working of docker:
+
+1)Docker Client: You use the client (CLI) to send a command like docker run or docker build.
+2)Docker Daemon: The client sends this command to the Docker Daemon, which handles the request (building an image, running a container, etc.).
+3)Docker Image: The Daemon pulls the required image from a registry (like Docker Hub) if it doesn’t exist locally.
+4)Docker Container: The Daemon starts a new container from the image, isolating your application.
+5)Networking and Volumes: Containers communicate over networks, and volumes store persistent data.
+
+docker commands :
+
+docker start [CONTAINER_ID/NAME] : Starts a stopped container.
+docker stop [CONTAINER_ID/NAME] : Stops a running container.
+
+docker exec [OPTIONS] CONTAINER [COMMAND] [ARG...] : Runs a command in a running container
+docker pull [image]: Downloads a Docker image from the Docker repository.
+docker run [image]: Runs a container from the specified image.
+docker ps: Lists all running containers.
+docker ps -a : Lists all containers (running, stopped, or exited).
+
+docker rm [CONTAINER_ID/NAME] : Removes a stopped container.
+docker rmi [IMAGE_ID/NAME] : Removes a locally stored image.
+
+docker build .: Builds a new Docker image from a Dockerfile in your directory.
+docker build [OPTIONS] PATH : Builds a Docker image from a Dockerfile located in a specified directory.
+
+docker logs [CONTAINER_ID/NAME] : Shows logs of a container.
+docker inspect [CONTAINER_ID/NAME] : Displays detailed information about a container or image.
+docker top [CONTAINER_ID/NAME] : Shows running processes in a container.
+docker attach [CONTAINER_ID/NAME] : Attaches your terminal to a running container.
+
+docker volume create [VOLUME_NAME] : Creates a new volume for persistent data storage.
+
+*************************************************************************************
+
+Docker directives : 
+
+from: The FROM directive in a Dockerfile is used to specify the base image that your Docker image will be built upon. 
+
+workdir : Sets the working directory for any RUN, CMD, ENTRYPOINT, COPY, or ADD instructions that follow.
+
+ENTRYPOINT:
+Similar to CMD, but this cannot be overridden by the user. It’s used when you want the container to act like a particular program or script.
+
+EXPOSE:
+Informs Docker that the container listens on the specified network port(s) at runtime
+
+ENV:
+Sets environment variables in the container.
+
+VOLUME:
+Creates a mount point with a volume, allowing persistent data storage.

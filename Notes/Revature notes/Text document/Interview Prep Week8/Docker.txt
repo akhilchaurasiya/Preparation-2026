@@ -1,0 +1,55 @@
+------------------------------Docker----------------------------------------------
+
+-it is an open source tool designed to make it easier to create, deploy and run the applications by using the containers.
+-using containers we can package the app with all the libraries and dependencies into one standardized package.
+Docker is a platform that helps developers build , share , and run applications with container.
+Docker is an open-source platform that automates the deployment of software applications inside containers by providing an additional layer of abstraction and automation of 
+OS-level virtualization on Linux.
+Docker is a tool that allows developers, sys-admins etc. to easily deploy their applications in a sandbox (called containers) to run on the host operating system i.e. Linux. 
+
+The key benefit of Docker is that it allows users to package an application with all of its dependencies and configuration into a standardized unit for software development.
+
+
+Docker is ideal for modern, cloud-native applications and microservices, focusing on speed, efficiency, and portability
+
+---------------------------------docker & Virtual Machines-----------------------------
+
+virtual machines have their own kernels so it virtualize the application layer as well as host OS kernel
+but docker only vitualize the application layer so that it size is very less 
+but it is too fast 
+
+Virtual Machines (VMs) emulate a whole operating system (like Windows or Linux), meaning they are much heavier because they use more system resources.
+
+* Docker containers, on the other hand, share the host system's operating system but still allow your app to be isolated. They are faster and use fewer resources compared to VMs.
+
+VMs are better suited for applications that require strong isolation, legacy software, or different operating systems.
+
+virtual machines (VMs) provide virtualization of an entire machine (server). A virtual machine emulates the hardware components of a physical machine, such as the CPU, memory, network interface card, USB controllers, and sound cards. You can run a guest operating system and multiple applications in the virtual environment. 
+
+A VM lets you run a virtual machine on any hardware. Docker lets you run an application on any operating system. It uses isolated user-space instances known as containers.
+Docker containers have their own file system, dependency structure, processes, and network capabilities. The application has everything it requires inside the container and can run anywhere. Docker container technology uses the underlying host operating system kernel resources directly. 
+
+
+
+-------------------------docker Container------------------------------------------------------------
+
+Docker Container:
+
+A container is a mechanism for packaging an application(or limited number of processes) with its dependencies so that it runs in its own isolated sandbox.
+A container is a lightweight, standalone, executable software package that includes everything needed to run an application.
+Containerization helps to ensure the application or set of processes can run reliably regardless of the host environment. 
+
+It contains the application code, libraries, dependencies, configuration files, and OS-level components.
+Containers share the host system's kernel but are isolated from other containers.
+Example: Running a Python web application inside a container. The container has Python, dependencies, and the application.
+
+-----------------------------------Docker Image-----------------------------------------------------
+
+This is a blueprint or template for creating containers. This is templates that define how a container should behave. 
+-They contain everything needed to run an application, such as the code, system libraries, and dependencies.
+
+docker image is a executable file and by using one docker image every team member  can make their own  container with the help of docker image.
+It's a static snapshot of dependecises , code and what the local environment look like.
+A Docker image is a read-only template used to create containers.
+It contains the application, libraries, and dependencies, and it can be built from a Dockerfile.
+Images are stored in Docker Hub or private registries and can be pulled to any machine to run containers.

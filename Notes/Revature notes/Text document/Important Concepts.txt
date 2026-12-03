@@ -1,0 +1,14 @@
+In CSS, box-sizing: border-box means that the total width and height of an element include:
+
+Content
+Padding
+Border
+This ensures that the specified width and height of the element are not exceeded, regardless of the padding or border size.
+
+Default Behavior (Content-Box):
+Without border-box, padding and borders are added to the content's width and height, which increases the total size of the element.
+
+
+
+------------------------------------------------------------------------------------------------------------
+

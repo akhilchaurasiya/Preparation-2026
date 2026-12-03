@@ -1,0 +1,198 @@
+-------------------------------JPQL--------------------------------------------
+
+The JPQL (Java Persistence Query Language) is an object-oriented query language which is used to perform database operations on persistent entities. Instead of database table, JPQL uses entity object model to operate the SQL queries. Here, the role of JPA is to transform JPQL into SQL. Thus, it provides an easy platform for developers to handle SQL tasks.
+
+It can perform join operations.
+It can update and delete data in a bulk.
+It can perform aggregate function with sorting and grouping clauses.
+Single and multiple value result types
+
+Example:-
+The SELECT statement in JPQL retrieves entity objects or specific fields.
+SELECT e FROM Employee e
+SELECT e.name, e.salary FROM Employee e.
+
+is and oops query language and use to find the query to find the sql syntax.
+
+
+
+--------------------------------Transaction----------------------------------
+
+A transaction in a database is a sequence of one or more SQL operations that are executed as a single, atomic unit.
+Transactions ensure that a group of operations are either fully completed or fully rolled back if something goes wrong.
+
+
+Transactional Management refers to controlling and handling transactions in a program to ensure data consistency and integrity.
+It ensures that transactions are committed (saved to the database) or rolled back (reverted) in case of errors.
+In Spring, transactions can be managed programmatically or using declarative (annotation-based) approaches.
+
+@Transactional Annotation
+The @Transactional annotation in Spring is used to define the scope of a transaction. It ensures that methods execute within a transaction boundary.
+
+The @Transactional annotation in Spring is used to manage transactions declaratively in a Spring application. When applied to a method or class, it ensures that a database transaction is started and committed automatically, or rolled back in case of an error, without requiring explicit transaction management code.
+
+
+
+Attributes:-
+Propagation: Defines how existing and new transactions interact (explained in detail below).
+Isolation: Specifies the isolation level for the transaction (e.g., READ_COMMITTED, SERIALIZABLE).
+Timeout: Defines the maximum time (in seconds) the transaction is allowed to run before timing out.
+Read-only: Marks the transaction as read-only, allowing optimizations for queries.
+Rollback Rules: Specifies which exceptions trigger a rollback of the transaction.
+
+
+Transaction Propagation Strategies:-
+Propagation defines how a method with @Transactional behaves in relation to the existing transaction. There are several propagation strategies in Spring:
+
+Strategy:-
+
+Mandatory :-Support a current transaction, throw an exception if none exists.
+Nested :- Execute within a nested transaction if a current transaction exists, behave like REQUIRED otherwise.
+Never:- Execute non-transactionally, throw an exception if a transaction exists
+Not Supported :- Execute non-transactionally, suspend the current transaction if one exists.
+Required :- Support a current transaction, create a new one if none exists.
+Requires New :- Create a new transaction, and suspend the current transaction if one exists
+Supports:- Support a cument transactions, execute noo-transactionally, if none exists
+
+
+     ACID Properties :-
+
+ACID stands for Atomicity, Consistency, Isolation, and Durability.
+
+Atomicity:- Ensures that a transaction is treated as a single unit of work. Either all operations within the transaction are completed successfully, or none of them are.
+Consistency:- Ensures that the database remains in a consistent state before and after a transaction.
+Isolation:- Isolation ensures that even when multiple transactions are executed simultaneously, they don’t affect each other’s execution or data.
+Durability:- Ensures that once a transaction is committed, its changes are permanent, even in the event of a system failure.
+
+-----------------------Spring JPA---------------------------------------------------
+
+
+Spring Data JPA is a powerful framework that allows users to easily interact with their database 
+It significantly reduces the need for boilerplate code for data access, making it easier to implement CRUD (Create, Read, Update, Delete) operations on relational databases using JPA.
+Spring Data JPA extends the repository , curd repository as well as paging and Sorting repository.
+We cannot use JPA by itself , we need to use a JPA Provider that implements the JPA framework like Eclipse Link , TopLink and Hibernate are some frameworks that implement s the JPA  specification.
+By using the framework that implements the JPA specification we can easily switch the framework to eclipse link or hibernate.
+
+
+Repository Types:-
+1. CrudRepository:
+Provides CRUD functionalities for the entity.
+Common methods:
+save(S entity): Saves an entity.
+findById(ID id): Finds an entity by its ID.
+findAll(): Retrieves all entities.
+deleteById(ID id): Deletes an entity by its ID.
+
+2. JpaRepository:
+Extends CrudRepository and provides more features like batch operations, pagination, and flushing.
+Common methods:
+saveAll(Iterable<S> entities): Saves multiple entities.
+findAll(Sort sort): Finds all entities with sorting.
+findAll(Pageable pageable): Finds entities with pagination.
+flush(): Flushes the changes to the database.
+
+3. PagingAndSortingRepository:
+Extends CrudRepository and adds support for pagination and sorting.
+Common methods:
+findAll(Pageable pageable): Returns entities in a paginated format.
+findAll(Sort sort): Returns sorted entities.
+
+
+
+
+-----------------------------------Spring AOP----------------------------------------------------------
+
+Aspect-Oriented Programming (AOP) in Spring is a programming paradigm that provides the ability to modularize the cross-cutting concerns. It adds the additional behaviour to existing code without modification of the code.
+
+AOP breaks down the program into distinct parts that called concerns.
+There are various common examples of aspects such as logging,profiles,transaction management , security , caching,etc.
+
+Spring AOP Proxy:-
+A proxy is a well-used design pattern. 
+A proxy is an object that looks like another object, but adds special functionality behind the scene.
+Spring AOP is proxy-based. AOP proxy is an object created by the AOP framework in order to implement the aspect contracts in runtime.
+A Proxy is a dynamically generated object created by the Spring AOP framework to apply advice around method calls.
+
+Key Concepts of AOP:-
+
+Aspect:
+An Aspect is a module that encapsulates a cross-cutting concern (e.g., logging, security).
+It is a class that contains advice and pointcut definitions.
+
+Advice:
+Advice is the action taken by an aspect at a particular join point. It is the actual piece of code that gets executed.
+Types of Advice:-
+Before Advice: Runs before the method execution.
+After (Finally) Advice: Runs after the method execution, regardless of its outcome (success or failure).
+After Returning Advice: Runs after the method execution only if it completes successfully.
+After Throwing Advice: Runs if the method throws an exception.
+Around Advice: Runs before and after the method execution, providing the most control.
+
+
+Pointcut:
+A Pointcut is an expression that matches join points. It defines where the advice should be applied.
+Pointcuts can be specified using annotations, method names, or patterns.
+
+Join Point:
+A Join Point is a point during the execution of a program, such as a method execution or exception handling, where an aspect can be applied.
+
+
+--------------------------------ResponseBody and RequestMapping-----------------------------------
+
+@RequestMapping :-
+
+Purpose:
+@RequestMapping is used to map HTTP requests to specific handler methods or controller classes in Spring.
+It defines the URL path, the HTTP method (e.g., GET, POST), and the media types that the method can handle.
+
+
+@ResponseBody :-
+
+Purpose:
+@ResponseBody is used to serialize the returned object from a controller method to HTTP response body in a specific format (e.g., JSON, XML).
+It eliminates the need to map the returned object to a view template (like JSP), directly sending data back to the client.
+
+
+
+------------------------------------------------NAtive Queries and Criteria API-----------------------------------
+
+Native queries allow you to execute raw SQL queries directly on the database within JPA or Hibernate. These are ideal when you want to perform complex operations that might be difficult or inefficient with JPQL (Java Persistence Query Language) or Criteria API.
+
+When using native queries:
+
+You write SQL statements directly (like SELECT, INSERT, UPDATE, etc.) in your Java code, not HQL (Hibernate Query Language) or JPQL (Java Persistence Query Language).
+These raw SQL queries interact with the database tables directly instead of relying on Hibernate’s entity mappings to generate the queries.
+  // Native query with raw SQL
+    @Query(value = "SELECT * FROM users WHERE email = :email", nativeQuery = true)
+    User findByEmail(@Param("email") String email);
+
+
+The Criteria API is a more programmatic and type-safe way of constructing queries in JPA. It allows you to dynamically build queries using Java objects rather than strings.
+Both approaches allow for advanced operations like joins, filters, and projections, which are useful for retrieving complex datasets.
+The Criteria API is another querying option provided by Hibernate, allowing for more dynamic and flexible queries by creating query criteria programmatically.
+
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+
+    // Constructors, Getters, and Setters
+}
+
+Native Queries:
+
+Direct SQL, no object-oriented abstraction.
+Useful for complex, optimized, or database-specific queries.
+Not portable across databases.
+
+Criteria API:
+
+Uses a Java-based, object-oriented approach.
+Type-safe and easier to maintain.build the dynamic queries.
+Portable across different databases.

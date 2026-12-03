@@ -1,0 +1,104 @@
+
+----------------------------Session Management Servlets----------------------------------------------
+
+Session tracking is a mechanism that servlets use to maintain state about a series of requests from the same user across a period of time.
+A session stores the unique identification information about the client that we can get for all requests that client makes. 
+There are four different techniques used by the Servlet application for session management.
+
+1.Cookies :-
+A cookie is a key-value pair of information sent by the server to the client, which the client will store.  
+The client (usually a web browser) can send this cookie in the HTTP request header for all subsequent requests until the cookie becomes invalid.
+The Servlet container checks the request header for cookies, most commonly to get the session information from the cookie, which it uses it to retrieve the associated session data stored in the server.
+
+We can classify the cookies into two types based on their expiry time:
+Non-persistent cookie - Cookie becomes expired when the user closes the browser.
+Persistent Cookies - Cookie expires only if the user logs out of the website.  The cookie is stored on the browser even the user closes the browser each time.
+
+
+2.Hidden form fields :-
+Hidden fields can be inserted into webpages by the server for session tracking. 
+Hidden fields can be used in HTML forms to store and pass session identifiers or other data.
+These fields are not visible directly to the user but can still be viewed using the view source option from the browser.
+
+A web server can send a hidden HTML form field along with a unique session ID:
+This hidden field is not displayed on the browser but the value is sent to the server when the parent <form> element is submitted.
+The server retrieves this hidden form field value using the request.getParameter("session_id")  method in a servlet.
+
+
+3.URL Rewriting :-
+When cookies are disabled, URL rewriting is an alternative way to manage sessions. The session ID is appended to the URL for every link on the page.
+URL Rewriting is a process by which a unique session ID gets appended to each request URL, so the server can identify the user session.
+URL Rewriting maintains the session and works even the user's browser doesn't support cookies.  
+This makes it one of the ways in which we can provide a unique id in request and response, alongside implementing the Session Interface and Cookies Management.
+
+
+4.The HttpSession API :-
+To create or retrieve a session, servlets use the HttpSession object provided by the HttpServletRequest interface.
+The getSession() method creates a new session if one doesn’t already exist or retrieves the current session if one exists.
+The Servlet API provides HttpSession Interface, which provides a way to identify a user and to store information about that user. 
+For the client's first request, the Servlet Container generates a unique session ID and gives it back to the client with a response. 
+Thereafter, the client sends the session ID with each request to the server.
+The getSession() method of the HttpServletRequest object returns a user's session. 
+
+The commonly used HttpSession Interface methods are listed below
+setAttribute(key,object) - used to bind an object to the session, using the key specified.
+getAttribute(String)  - used to retrieve a specific saved object from the session object, using its key.
+removeAttribute(key)  - used to remove the object bound with the specified key from the session.
+invalidate() - destorys the session.
+getId()  - returns the unique ID assigned to the session
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------MVC Design Pattern----------------------------------------------------------
+
+The Model View Controller Design pattern is an architectural pattern, used to design and create user interfaces and the structure of an application.
+This pattern divides the application into three parts that are dependent and connected.
+Model, View, and Controller
+
+In the MVC , the browser firstly send the request to the controller layer then it group  and update the data from the model layer then it render these data into the view layer then the view layer sent the results back to the browser.
+
+MODEL :-
+The Model represents the data and the business logic of the application.
+ It directly manages the data, logic, and rules of the application.
+Data Handling: It retrieves, stores, and updates the data, often interacting with a database.
+
+VIEW :-
+The view presents the model’s data to the user. 
+The view is a presentation layer that represents the user interface. 
+It displays the data fetched from the model layer by the controller and presents the data to the user whenever requests.
+
+CONTROLLER :-
+A controller is an intermediary between the model & a view. 
+It receives the user requests from the view layer and processes them. 
+The requests are then sent to model for data processing. 
+Once they are processed, the data is again sent back to the controller and then displayed on the view.
+
+
+Advantages - Multiple developers can simultaneously work on the model, controller and views.
+
+
+
+---------------------------Front Controller Design Pattern----------------------------------
+
+The front controller design pattern provides a single handler for all the incoming requests for a resource in an application, and then dispatches the requests to the appropriate secondary handler for that type of request.
+
+Key Components of Front Controller Design Pattern:-
+
+1. Front Controller:-
+The Front Controller is a single, centralized controller that handles all incoming client requests in a web application. It acts as the first point of contact for users when they interact with the application, receiving and processing all requests before any other component is involved.
+
+2.Dispatcher :-
+The Dispatcher is a helper component used by the Front Controller to forward or redirect requests to different parts of the application, such as views (JSPs, HTML pages) or other controllers. It ensures that after processing the request, the appropriate response is generated and returned to the client.
+
+3.Helper or Command :-
+Helpers or Commands are the components that perform the actual business logic needed to process the request. These components are invoked by the Front Controller to handle specific tasks associated with the request.
+
+4.View :-
+The View component is responsible for presenting the data to the user in a format they can understand. It represents the user interface (UI) and is responsible for rendering the output generated by the application, which could be HTML, JSON, XML, etc.
+
+
+BEnefits:-
+It provides centralized control for all requests, which helps for user tracking and security.
+It improves manageability, reusability, and role separation.
+

@@ -1,0 +1,133 @@
+---------------------CSS--------------------------
+
+CSS stands for Cascading Style Sheet. It used to style the webpages by setting 
+background-color, font color, font size, font family, etc.
+
+A CSS consists of a set of rules that defines the styles for a web page. 
+A CSS style rule composed of selectors and declarations. 
+
+----------CSS BOX MODEL-------------
+
+The CSS box model is a fundamental concept in web design that describes how the elements on a webpage are structured and displayed
+The CSS box model used to determine how our web page is rendered by browser. 
+Every box has 4 parts - margin, border, padding and content. 
+The margin is an outermost box, inside that the border, then padding, then the content is innermost.
+
+Margin - The margin is the outermost layer that creates space between the box and other elements. Margin property is used to set the space .It is a space between border and margin. It is useful to separate the element from its neighbors. The dimensions are given by the margin-box width and the margin-box height.
+Border - It is the area between the box’s padding and margin. Its dimensions are given by the width and height of the border.
+Padding - It is a space around the content area and within the border-box. Its dimensions are given by the width of the padding-box and the height of the padding-box.
+Content - It consists of content like text, image, or other media content. It is bounded by the content edge and its dimensions are given by content-box width and height.
+
+-------------CSS TYPES----------------
+
+There are three types of CSS which are given below:
+Inline CSS
+Internal or Embedded CSS
+External CSS
+
+--------------CSS PROPERTIES---------------
+
+1)CSS Border Properties
+2)CSS Padding Properties
+3)CSS Margin Properties
+4)CSS Display Properties
+5)CSS Position Properties
+6)CSS Color Properties
+7)CSS text-align properties
+
+-------------CSS Selectors------------------------------
+
+CSS selectors are used for selecting the content/text you want to style in our site. 
+CSS selectors select the HTML elements according to its id, class, type, attribute, etc. 
+
+There are several different types of selectors in CSS, some of them are listed below:
+
+1) Element Selector- The element selector selects HTML elements by their name / tag name like a, h1, div, p etc.
+
+2) Id Selector- the ID selector is a name preceded by a hash character (“#”). 
+It uses the id attribute of an HTML element to match the specific HTML element. 
+  
+3) Class Selector- In the CSS, the class selector is a name preceded by a period (“.”). 
+It uses the class attribute of an HTML element to match the specific HTML element.
+ 
+4) Universal Selector- The universal selector denoted by an asterisk (*), matches all the elements on the page. 
+
+5) Attribute selectors- An attribute selector selects the HTML elements that has a specific attribute or attribute with a specified value. 
+You can create an attribute selector by having the attribute in a pair of square brackets [attribute]. 
+
+6) Grouping Selector- The CSS grouping selector is used to apply a common style for the number of elements on the page.  
+It allows you to specify the same properties and rules for more than one element at the same time. 
+This reduces the code and extra effort to declare common styles for each element.
+ 
+7) Child selectors- Child Selector selects all the elements that are the children of a specified element. 
+The Syntax of Child Selector is 
+element > element { property: value;} 
+which selects those elements which are the children of specific parent. 
+
+8) Pseuodo Class Selectors :- Pseudo Class Selector is used to specify the state of an element. 
+like hover , link , visited , focus
+
+
+---------------------------------Specificity In CSS-----------------------------------------
+
+
+When we have more than one CSS style rule for an element, the browser selects one style rule for that element based upon a specificity as a score/rank/priority
+
+The specificity level of a selector has 4 categories listed below:
+Inline CSS - Example: <h1 style="color: #ffffff;"> 
+ID Selector
+Class Attribute and Pseudo-Classes Selectors.
+Element and Pseudo-Elements Selector.
+Inline CSS have higher priority and Element and Pseudo-Elements Selector have lowest priority. 
+
+
+-----------------Responsive Web Design----------------
+
+
+Responsive Web design is the approach that allows websites and pages to render (or display) on all devices and screen sizes by automatically adapting to the screen, whether it’s a desktop, laptop, tablet, or smartphone. 
+It is a website that can adapt to any screen size, including desktops, laptops, tablets, smartphones.
+It is about creating web pages that look good on all devices
+
+It is a combination of flexible grids, flex boxes, flexible images, and media queries.
+
+
+---------------------FLEXBOX-------------------------------------
+
+Flexbox, short for "Flexible Box Layout," is a CSS layout module that provides a flexible and efficient way to arrange and align elements within a container. 
+Flexbox introduces a one-dimensional layout model, allowing you to align items along a single axis (either horizontally or vertically). 
+The main idea behind Flexbox is to distribute available space within the container and control the alignment and positioning of its child elements, also known as flex items.
+
+1) Flex Container and Flex items
+
+In any flexbox layout, the first step is to create a flex container. 
+The flex container is an area of document laid out using flexbox. 
+We can define the flex container by setting the display property to flex or inline-flex. 
+The direct children of the flex container are called flex items.
+
+2) Grid
+
+CSS Grid Layout brings a two-dimensional grid system to CSS unlike Flexbox, which is one-dimensional. 
+A grid is comprised of columns and rows in which we can place our items. 
+It can be displayed using display property.
+
+------------------CSS Variables----------------------------------------
+
+The var() function is used to insert the value of a CSS variable.
+CSS variables have access to the DOM, which means that you can create variables with local or global scope, change the variables with JavaScript, and change the variables based on media queries.
+
+Syntax: var(--name, value)
+
+name: Required (The variable must start with two dashes)
+value: Optional (It is the fallback value)
+
+-----Working Of var()-----
+
+CSS variables can have a global or local scope.
+Global variables can be accessed/used through the entire document, while local variables can be used only inside the selector where it is declared.
+To create a variable with global scope, declare it inside the :root selector. The :root selector matches the document's root element.
+To create a variable with local scope, declare it inside the selector that is going to use it.
+The following example is equal to the example above, but here we use the var() function.
+First, we declare two global variables (--blue and --white). 
+Then, we use the var() function to insert the value of the variables later in the style sheet:
+
+ 

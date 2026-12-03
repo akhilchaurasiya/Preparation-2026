@@ -1,0 +1,56 @@
+DevOps
+
+-set of practices that combines the s/w development and IT operation to shorten the development lifecycle of an application and deliver high quality product continuously.
+
+continuous Integration:
+
+-it is the practice of frequently merging the code changes from multiple developers into a shared repository. 
+-each change triggers an automated test to check if everything still works.
+
+benefits:
+early bug detection
+faster development
+higher code quality.
+______________________________________________________________________________
+
+continuous delivery:
+
+-it is the practice of keeping the code ready to be released at any point.
+-after the code passes the automation tests, it is automatically prepared for deployment.
+-however the deployment is done manually when team decides the correct time.
+
+benefits:
+faster release
+higher quality
+less risk(smaller frequent updates ensures to fix the problems).
+__________________________________________________________________________________
+
+continuous deployment:
+
+-cd takes continuous delivery further by automatically deploying every change that passes the tests into production without manual approval.
+-it ensures that s/w is always up to date and available for users.
+
+benefits:
+faster time to market(new features reaches to user quickly)
+automation(reduces the need of manual intervention)
+more frequent updates.
+
+______________________________________________________________________________
+
+devops and agile:
+
+-agile focuses on short , iterative cycles where dev team quickly builds ,tests and releases small functional parts of s/w.
+the goal is to be adaptive to changing requirements and deliver features to users frequently.
+
+-devops extends agile beyond the development by focusing on automating the deployment of s/w.
+-it bridges the gap between dev and ops teams, ensuring code moves quickly from development to production.
+
+1)shared goal:
+-both agile and devops aim for frequent releases and rapid delivery of high quality s/w
+-agile handles the process of building s/w in smaller increments and devops automates testing and deployment of s/w.
+
+2)collaboration:
+-agile promotes collaboration within dev team and devops extends this collaboration to include operations team.
+
+
+

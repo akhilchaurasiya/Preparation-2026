@@ -1,0 +1,103 @@
+* LARGE LANGUAGE MODEL (LLM):
+
+Large Language Models (LLMs) are advanced AI models trained on massive amounts of text data to understand and generate human-like language. They use transformer architectures with an attention mechanism to focus on relevant parts of text, allowing them to perform tasks like text generation, translation, summarization, and question-answering.
+
+KEY POINTS:
+
+Training on Massive Data: 
+LLMs are trained on enormous datasets (like books, articles, websites) to learn grammar, facts, reasoning, and context.
+
+Deep Learning and Transformers:
+LLMs use deep learning, particularly transformer architectures. The transformer model uses an attention mechanism, which allows the model to focus on relevant parts of the text while processing it.
+Example: GPT (Generative Pre-trained Transformer) is a well-known LLM model.
+
+Pre-training and Fine-tuning:
+
+Pre-training: The model is first trained in an unsupervised way on massive text datasets to learn general language patterns.
+Fine-tuning: After pre-training, the model can be fine-tuned on specific tasks or datasets to specialize in areas like customer service or medical assistance.
+-------------------------------------------------------------------------------------------
+* BERT:
+
+BERT stands for Bidirectional Encoder Representations from Transformers, which means that it uses a bidirectional encoder to encode the input text, and a transformer to learn the relationships between the tokens. 
+
+It is a neural network architecture that can learn from both left and right context of a given word, sentence, or document. 
+
+BERT can be used for pretraining and fine-tuning language models on various natural language processing (NLP) tasks, such as text classification, question answering, sentiment analysis, named entity recognition, and more. 
+
+BERT Components:
+
+the BERT encoder and the BERT model.
+ 
+The BERT encoder is a stack of transformer encoder layers that takes a sequence of tokens as input and outputs a sequence of hidden states, which are vector representations of the tokens. 
+
+The BERT model is a combination of the BERT encoder and a task-specific layer, such as a classifier or a span predictor, that takes the hidden states as input and outputs the predictions for the task.
+-------------------------------------------------------------------------------------------
+Other LLMs:
+
+GPT (Generative Pre-trained Transformer):
+
+Developed by OpenAI, GPT is a large language model that excels in generating human-like text based on input prompts. It's used in applications like ChatGPT for text generation, summarization, and answering questions.
+Claude AI:
+
+Developed by Anthropic, Claude is a conversational AI model similar to GPT. It is designed to prioritize safety and interpretability, focusing on providing helpful and harmless interactions.
+LLaMA (Large Language Model Meta AI):
+
+Created by Meta, LLaMA is a family of open-source LLMs optimized for efficiency. It's designed to perform well with smaller parameters compared to other models, making it accessible for academic and research use.
+Microsoft Copilot:
+
+Integrated into Microsoft Office products, Copilot uses AI to assist with tasks like writing, summarizing documents, creating presentations, and automating workflows. It leverages OpenAI’s models to enhance productivity.
+Codeium:
+
+A free AI-powered code generation tool that helps developers by offering code suggestions, autocompletions, and snippets. It supports multiple programming languages, boosting coding efficiency.
+-------------------------------------------------------------------------------------------
+AI Hallucination:
+
+AI Hallucination refers to a phenomenon where an AI model, especially large language models like GPT, generates information that is incorrect, fabricated, or nonsensical, despite sounding plausible. These models may produce statements, facts, or even sources that do not exist because they rely on patterns in the data rather than real-world understanding.
+
+* Reasons For LLM Hallucination:
+
+1) Training data issues
+
+Insufficient training data
+Low-quality training data
+Outdated training data
+
+2) Prompting mistakes
+Confusing prompts
+Inconsistent or contradictory prompts
+Adversarial attacks
+
+3) Model errors
+Errors in encoding-decoding
+Bias in previous generations
+
+* Types Of AI Hallucination:
+
+1) Factual Errors: A common type of LLM hallucination is generating the wrong content.
+2) Fabricated Information: Fabricated details in AI refer to situations where the AI 				   generates information that is not based on real data or facts
+3) Harmful Information: Harmful information from AI can have significant negative impacts, 			especially when it involves misinformation, harmful advice, or 				offensive content.
+
+* Prevention For AI Hallu:
+
+1) Prompt Engineering
+2) Model Redinement
+-------------------------------------------------------------------------------------------
+Prompt Engineering:
+
+Prompt engineering is the process of designing and refining prompts to guide AI models in generating desired responses. 
+It is important because the way a prompt is structured can significantly influence the quality, relevance, and accuracy of the model's output. 
+Effective prompt engineering ensures that the AI provides responses that are useful and aligned with user needs.
+
+Elements of Prompt:
+
+Instruction - a specific task or instruction you want the model to perform
+Context - external information or additional context that can steer the model to better responses
+Input Data - the input or question that we are interested to find a response for
+Output Indicator - the type or format of the output
+
+Zero-shot prompting:
+Zero-shot prompting involves asking an AI to perform a task without providing specific examples or instructions in the prompt. It relies on the model’s ability to generalize from its training data. This method is useful when you want the model to tackle tasks it hasn't been specifically trained on, or when you want to see how the model handles tasks in its default state.
+
+Few-shot prompting:
+Few-shot prompting involves providing the AI with a few examples or demonstrations of the desired task within the prompt. Unlike zero-shot prompting, which requires the model to generalize without examples, few-shot prompting helps the model understand the expected format or style by showing it specific instances of the task.
+-------------------------------------------------------------------------------------------

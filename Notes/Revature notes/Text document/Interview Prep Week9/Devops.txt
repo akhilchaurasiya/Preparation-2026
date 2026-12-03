@@ -1,0 +1,12 @@
+Question :-
+Code smell
+Red/black and Blue/green deployments
+
+
+hibernate 
+spring data
+deiifernet testing tools
+spring springboot
+caching
+jdbc setup
+

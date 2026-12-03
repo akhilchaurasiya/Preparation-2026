@@ -1,0 +1,67 @@
+---------------------------------Java Annotations-------------------------------------------
+
+Java annotations are metadata that provide additional information about the code to the Java compiler or runtime environment
+Special labels/markers added to Java classes
+Provide meta-data about the class
+Processed at compile time or run-time for special processing.
+
+
+Configure your Spring beans with Annotations
+Annotations minimizes the XML configuration
+
+
+------------------------------Stereotype annotations--------------------------------------------
+
+stereotype annotations are used to define and mark classes as Spring-managed components. These annotations help in automatically detecting and registering beans in the Spring container during classpath scanning
+
+@Component
+Role: General-purpose Spring-managed bean.
+Purpose: Serves as a base stereotype for any Spring-managed component.It is the most generic of the stereotype annotations.
+
+@Service: We specify a class with @Service to indicate that they’re holding the business logic. Besides being used in the service layer, there isn’t any other special use for this annotation. The utility classes can be marked as Service classes.
+
+@Repository: We specify a class with @Repository to indicate that they’re dealing with CRUD operations, usually, it’s used with DAO (Data Access Object) or Repository implementations that deal with database tables.
+
+@Controller: We specify a class with @Controller to and responsible to indicate that a class serves as a controller, handle user requests and return the appropriate response. It is mostly used with REST Web Services.
+
+@RestController
+Role: RESTful web service controller.
+Purpose: Combines @Controller and @ResponseBody to simplify the creation of REST APIs.
+Usage: Use this to create controllers that return data (usually JSON or XML) directly rather than views. It automatically serializes the return values into JSON or XML.
+
+
+
+--------------------------------------Spring AutoWiring--------------------------------------------------------
+
+Spring Autowiring is a feature that allows Spring to automatically inject dependencies into beans, reducing the need for explicit configuration. It simplifies the setup of bean relationships and promotes loose coupling.
+
+@Autowired:
+Purpose: Automatically injects a bean’s dependency by type.
+Usage: Applied to fields, setter methods, or constructors.
+
+
+------------------------------------Spring MVC---------------------------------------------------
+
+Spring MVC (Model-View-Controller) is a web framework within the Spring Framework that provides a structured way to build web applications. It follows the MVC design pattern, separating application logic into three interconnected components: Model, View, and Controller. This separation helps manage complex applications and improves maintainability and scalability.
+
+Based on Model-View-Controller and Front Controller design pattern 
+
+
+Model:
+Purpose: Represents the data and business logic of the application. It is responsible for retrieving, processing, and storing data.
+Components: Typically includes JavaBeans or POJOs (Plain Old Java Objects) that encapsulate data. Also, it may involve service classes and repository classes.
+
+View:
+Purpose: Responsible for rendering the model data to the user. It represents the UI part of the application.
+Components: JSP (JavaServer Pages), Thymeleaf, or other template engines.
+
+Controller:
+Code created by developer
+Contains your business logic
+Handle the request
+Store/retrieve data (db, web service…)
+Place data in model
+Send to appropriate view template
+
+Purpose: Handles user requests, processes input, and returns the appropriate view. It acts as an intermediary between the Model and the View.
+Components: Controller classes annotated with @Controller or @RestController, which contain methods mapped to specific URL patterns.

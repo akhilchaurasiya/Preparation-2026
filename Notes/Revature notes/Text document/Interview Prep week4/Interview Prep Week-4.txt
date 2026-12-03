@@ -1,0 +1,257 @@
+Multithreading in Java is the process of executing multiple threads simultaneously to maximize CPU utilization. Each thread can have its own task.
+Threads are lightweight processes within a program, and Java provides built-in support for multithreading, allowing developers to perform multiple tasks concurrently.
+
+
+Thread :-
+A thread is a lightweight subprocess, the smallest unit of processing. It is a separate path of execution.
+Threads are independent. If there occurs exception in one thread, it doesn't affect other threads. It uses a shared memory area.
+
+There are two ways to create a thread:
+By extending Thread class
+By implementing Runnable interface.
+
+
+Threads can be configured with a priority number which signifies which order threads are to be run in (Range is 1 – 10).
+MIN_PRIORITY (typically a 1)
+NORM_PRIORITY (defaults to 5)
+MAX_PRIORITY (typically a 10)
+
+Thread Methods :-
+Object methods that threads can use
+notify()
+notifyAll()
+wait()
+
+
+
+Life Cycle of Thread--
+
+New: The thread is created but hasn't started yet. It's like preparing a car to start the journey, but the engine isn't on yet.
+
+Runnable: The thread has started and is ready to run. It's like the car engine is on, and it's waiting for the green light to go.
+
+Waiting: The thread is paused, waiting for another thread to finish a task. It's like the car is stopped at a red light, waiting for the light to turn green.
+For example, a thread (let's say its name is A) may want to print some data from the printer. However, at the same time, the other thread (let's say its name is B) is using the printer to print some data. Therefore, thread A has to wait for thread B to use the printer. Thus, thread A is in the blocked state.
+
+Timed Waiting: The thread is paused for a specific amount of time. It goes back to the runnable state after the time has expired.
+It's like setting a timer while the car waits at a traffic light that changes based on time.
+For example, a thread (its name is A) has entered the critical section of a code and is not willing to leave that critical section. In such a scenario, another thread (its name is B) has to wait forever, which leads to starvation. To avoid such scenario, a timed waiting state is given to thread B. Thus, thread lies in the waiting state for a specific span of time, and not forever.
+
+Terminated: The thread has finished its work then it is terminated. It's like the car has reached its destination and turned off the engine.
+
+
+Thread Class:-
+Thread class provide constructors and methods to create and perform operations on a thread.Thread class extends Object class and implements Runnable interface.
+
+Runnable Interface :-
+The Runnable interface should be implemented by any class whose instances are intended to be executed by a thread. Runnable interface have only one method named run().
+public void run(): is used to perform action for a thread.
+
+
+The start() method of Thread class is used to start a newly created thread. It performs the following tasks:
+
+A new thread starts(with new callstack).
+The thread moves from New state to the Runnable state.
+When the thread gets a chance to execute, its target run() method will run.
+
+
+
+------------------------------Synchronization :----------------------------------------
+
+
+Synchronization in Java is a mechanism that ensures that only one thread can access a resource at a time, providing thread safety in multithreaded programs.
+Synchronization in Java is a mechanism to control the access of multiple threads to a shared resource.
+ It ensures that only one thread can access the resource at a time, preventing thread interference and memory consistency errors.
+Java Synchronization is better option where we want to allow only one thread to access the shared resource.
+
+Synchronized keyword:-
+synchronized keyword is used to implement the synchronization, ensuring that only one thread can execute a synchronized block or method at a time. This helps prevent issues like race conditions and data inconsistency when multiple threads access shared resources
+
+Java provides a way of creating threads and synchronizing their tasks using synchronized blocks. 
+
+A synchronized block in Java is synchronized on some object. All synchronized blocks synchronize on the same object and can only have one thread executed inside them at a time. All other threads attempting to enter the synchronized block are blocked until the thread inside the synchronized block exits the block.
+synchronized blocks in Java are marked with the synchronized keyword. 
+
+If you declare any method as synchronized, it is known as synchronized method.
+Synchronized method is used to lock an object for any shared resource.
+When a thread invokes a synchronized method, it automatically acquires the lock for that object and releases it when the thread completes its task.
+
+The synchronization is mainly used to :-
+To prevent thread interference.
+To prevent consistency problem.
+
+
+In Java, synchronization can be achieved in two ways:
+
+Synchronized Method: Only one thread can access a synchronized method of an object at a time.
+Synchronized Block: A smaller section of code within a method is synchronized, which can improve efficiency by allowing other threads to execute unsynchronized parts of the method.
+
+
+Types of synchronization :-
+Process Synchronization :-Process Synchronization is a technique used to coordinate the execution of multiple processes. It ensures that the shared resources are safe and in order.
+Synchronizes multiple processes to work efficiently.
+
+Thread Synchronization :-Thread Synchronization is used to coordinate and ordering of the execution of the threads in a multi-threaded program. 
+
+There are two types of thread synchronization are mentioned below:
+Mutual Exclusive :-Mutual Exclusive helps keep threads from interfering with one another while sharing data
+Cooperation  :-
+
+
+-----------------------------------------Deadlock----------------------------------------------
+
+Deadlock in Java is a part of multithreading. Deadlock can occur in a situation when a thread is waiting for an object lock, that is acquired by another thread and second thread is waiting for an object lock that is acquired by first thread. Since, both threads are waiting for each other to release the lock, the condition is called deadlock.
+
+
+Four conditions must hold simultaneously for a deadlock to occur:
+
+Mutual Exclusion: At least one resource must be held in a non-shareable mode. Only one thread can use the resource at any time.Only one process can use the resource at any given instant of time.
+Hold and Wait: A thread holding at least one resource is waiting to acquire additional resources that are currently held by other threads. if one process holding a resource and waiting for another resource that is held by another resource then it leads to a deadlock.
+No Preemption: Resources cannot be forcibly taken away from a thread. They must be released voluntarily.
+If we have set no priority for all the resource then every process demand that it will execute first and utilise the resources.
+Circular Wait: A set of threads is waiting for each other in a circular chain. Each thread holds a resource the next thread needs.If process are waiting for resources in circle.
+
+
+Deadlocks cannot be completely resolved. But we can avoid them by following basic rules mentioned below:
+
+Avoid Nested Locks: We must avoid giving locks to multiple threads, this is the main reason for a deadlock condition. It normally happens when you give locks to multiple threads.
+Avoid Unnecessary Locks: The locks should be given to the important threads. Giving locks to the unnecessary threads that cause the deadlock condition.
+Using Thread Join: A deadlock usually happens when one thread is waiting for the other to finish. In this case, we can use join with a maximum time that a thread will take.
+
+
+
+LiveLock :-
+
+Live lock is the situation where two or more processes continuously changing their state in response to each other without making any real progress.
+
+Example:
+suppose there are two processes p1 and p2 and two resources r1 and r2.
+Now, p1 acquired r1 and need r2 & p2 acquired r2 and need r1.
+so according to above method- Both p1 and p2 detect that they can’t acquire second resource, so they release resource that they are holding and then try again.
+continuous cycle- p1 again acquired r1 and requesting to r2 p2 again acquired r2 and requesting to r1 so there is no overall progress still process are changing there state as they preempt resources and then again holding them. This the situation of Live Lock.
+
+
+--------------------------Producer  Consumer Problem--------------------------------------------------------
+
+The Producer-Consumer problem is a classical multi-process synchronization problem, that is we are trying to achieve synchronization between more than one process. 
+There is one Producer in the producer-consumer problem, Producer is producing some items, whereas there is one Consumer that is consuming the items produced by the Producer. The same memory buffer is shared by both producers and consumers which is of fixed-size.
+The task of the Producer is to produce the item, put it into the memory buffer, and again start producing items. Whereas the task of the Consumer is to consume the item from the memory buffer.
+
+
+-----------------------------------------Time and Space Complexity--------------------------------------------
+
+Definition: Time complexity measures the amount of time an algorithm takes to complete as a function of the size of the input.
+Definition: Space complexity measures the amount of memory an algorithm uses as a function of the size of the input.
+
+
+-----------------------------Big Oh Notation --------------------------------------------------------
+
+Big O Notation is a mathematical concept used in computer science to describe the performance or complexity of an algorithm in terms of time and space. It gives an upper bound on the growth rate of the algorithm's runtime or space requirements as the input size increases.
+
+
+-----------------------------------Greedy Algorithm ------------------------------------------------------
+A greedy algorithm is a method used to solve problems by making the best choice available at each step, without worrying about the consequences for later steps. The idea is to pick the option that looks best at the moment, hoping that it will lead to an overall good solution.
+
+
+-------------------------------------HTML-------------------------------------------------------------
+
+
+HTML stands for HyperText Markup Language.
+HTML is used to create web pages and web applications.
+HTML is widely used language on the web.
+We can create a static website by HTML only.
+HTML contains a particular syntax - namely elements and attributes - that web browsers parse in order to render the content of the webpage. 
+
+Attributes :- HTML elements can also have attributes defined within the tag - these are key/value pairs that give metadata about the tag that are important for the browser to know. 
+
+
+Inline Elements :-
+An inline element does not start on a new line.
+An inline element only takes up as much width as necessary.
+Example :- span , label , a , br , button ,img , input , strong , sub, sup , textarea.
+
+Block elements :-
+Block-level elements are those that will render on new lines in blocks
+A block-level element always takes up the full width of the screen.
+Two commonly used block elements are: <p> and <div>.
+example :- article ,section , p , div , footer , li , ul , ol , table , form.
+
+
+Html Form :-
+An HTML form is a section of a document that contains controls such as text fields, password fields, checkboxes, radio buttons, submit button
+Using these elements the page can collect information from a user which is typically submitted to a web server. 
+To create a form, you would use the <form> tag.
+
+
+Select and Multiselect:-
+In HTML, the <select> element is used to create a dropdown list, and it can be configured to allow single or multiple selections
+In multiselect it Allows users to select multiple options
+
+------------------------------------------------HTTP--------------------------------------------------
+
+HTTP stands for Hypertext Transfer Protocol.
+Hypertext Transfer Protocol is a set of rule which is used for transferring the files like, audio, video, graphic image, text and other multimedia files on the WWW (World Wide Web).
+HTTP is an application-level protocol. The communication usually takes place through TCP/IP sockets, but any reliable transport can also be used.
+The standard (default) port for HTTP connection is 80, but other port can also be used.
+
+
+Http Request :-
+
+A message sent by a client (usually a web browser) to a server to request data or resources.
+Verb: The HTTP method being used (like GET, POST, etc.). It tells the server what action to perform.
+URL: The specific address or path where the resource or data is located on the server.
+HTTP Version: Indicates the version of the HTTP protocol being used (like HTTP/1.1 or HTTP/2).
+Request Header: Contains additional information about the request in the form of key-value pairs. This can include details like the types of data the client can accept, the browser being used, and other preferences.
+Request Body: The actual data or content being sent to the server, like form submissions or JSON data.
+
+
+Http Response :-
+
+Response Code :- A number indicating the result of the request. 200 (OK), 403 (Forbidden), 404 (Not Found), 500 (Internal Error), etc.
+HTTP Version:-Shows which version of the HTTP protocol was used to send the response (like HTTP/1.1 or HTTP/2).
+Response Header:-META-DATA for the Response such as: content length, content type, date, etc.
+Response Body :-The actual content or data sent back by the server.
+
+
+Html Verbs :-
+
+These define the type of action to be performed on a resource.
+GET:-It Retrieve data from the server.
+Post :-Send data to the server to create or update a resource.
+Put :-Update an existing resource or create a resource if it doesn't exist.
+Delete :- Remove a resource from the server.
+Head :- Similar to GET, but only retrieves the headers, not the body.
+Connect :-Establishes a tunnel to the server, usually for secure connections via SSL/TLS.
+Options :-Describe the communication options for the target resource or server.
+Trace :-message loop-back test between client and resource, useful for debugging, no request body or response body.
+Patch :-similar to update , changes partial aspects of a resource
+
+
+Http Headers :-
+
+HTTP Headers are pieces of information sent in both HTTP requests and responses. They provide metadata about the request or response, like the type of content being sent, encoding, and more.
+Types of HTTP Headers:
+Request Headers: Include information about the client's request to the server.
+Response Headers: Include information about the server’s response to the client.
+
+Http Cookies:-
+A cookie (also known as a web cookie or browser cookie) is a small piece of data stored on a client’s browser by a web server. The browser may store cookies, create new cookies, modify existing ones, and send them back to the same server with later requests. Cookies enable web applications to store limited amounts of data and remember state information; by default the HTTP protocol is stateless.
+Purpose :-
+Session Management: Track user sessions, login status, and user-specific settings.
+
+Life cycle :-
+Client Request: The client sends an HTTP request to the server.
+Server Processing: The server processes the request, performs necessary actions (e.g., database queries).
+Server Response: The server sends an HTTP response back to the client, including the status code and content.
+Client Receives: The client receives and processes the response (e.g., rendering a webpage).
+Connection: Depending on HTTP version, the connection may be kept open for further requests or closed.
+
+
+HTTP response status codes indicate whether a specific HTTP request has been successfully completed. 
+
+Responses are grouped in five classes :-
+1xx informational response (100–199) –  the request was received, continuing process
+2xx successful (200–299) – the request was successfully received, understood, and accepted 
+3xx redirection (300–399)  – further action needs to be taken in order to complete the request
+4xx client error (400–499) – the request contains bad syntax or cannot be fulfilled
+5xx server error (500–599)  – the server failed to fulfil an apparently valid request

@@ -1,0 +1,453 @@
+1. What is Linux
+Linux is a widely-used open-source operating system, similar to Windows, Mac as well as Unix, and it is built upon the Linux Kernel. 
+The Linux Kernel is like the brain of the operating system because it manages how the computer interacts with its hardware and resources. 
+
+2. Architechture of Linux :
+there are several layers : 
+a)Hardware : The physical components of the system (CPU, memory, I/O devices).
+b)Kernel : the kernel is the core component of an operating system, responsible for managing system resources and enabling communication between hardware and software.The kernel is also responsible for preventing and mitigating conflicts between different processes. 
+
+c)Shell : A shell in an operating system is a user interface that allows users to interact with the system, typically through a command-line interface (CLI).
+d)Applications :applications (or user applications) are software programs designed to perform specific tasks for the end-users.
+e)Utilities : Basic tools and commands for system management and maintenance.
+Examples: ls, cp, mv, rm, ps, top.
+
+3. Types of Kernels in OS 
+main types of kernels in operating systems:
+
+Monolithic Kernel: All OS services run in kernel space (e.g., Linux).
+Microkernel: Only essential services run in kernel space, others run in user space (e.g., Minix).
+Hybrid Kernel: Combines features of both monolithic and microkernel (e.g., Windows NT, macOS).
+Exokernel: Provides minimal abstractions, allowing applications to manage hardware directly (e.g., MIT’s Exokernel).
+
+4. what is shell scripting
+Shell scripting automates tasks by writing scripts for command-line interpreters in Unix/Linux. It uses shell commands, variables, and control structures to manage files, execute programs, and handle system tasks. Common shells include Bash and Zsh.
+
+* You can get the name of your shell prompt, with following command 
+echo $SHELL 
+
+*The sign #! is called she-bang and is written at top of the script
+
+* To run your script in a certain shell (shell should be supported by your system), start your script with #! followed by the shell name.
+#! /bin/bash
+echo hello world
+
+
+5.LINUX COMMANDS
+pwd : is used to display the location of the current working directory.
+ mkdir : is used to create a new directory under any directory.
+ rmdir : is used to delete a directory.
+ ls : is used to display a list of content of a directory.
+cd : is used to change the current directory.
+touch : is used to create empty files. We can create multiple empty files by executing it once.
+man : man command in Linux is used to display the user manual of any command that we can run on the terminal. It provides a detailed view of the command which includes NAME, SYNOPSIS, DESCRIPTION, OPTIONS, EXIT STATUS, RETURN VALUES, ERRORS, FILES, VERSIONS, EXAMPLES, AUTHORS.
+
+
+6.Linux file content commands
+cat [file]: Displays entire file content.
+less [file]: Views file content page-by-page, allows scrolling.
+more [file]: Views file content page-by-page, simpler than less.
+head [file]: Shows the first 10 lines of a file.it display the content of first 10 lines of file.
+tail [file]: Shows the last 10 lines of a file.
+grep [pattern] [file]: Searches for a pattern within a file and displays matching lines.
+
+
+7. Linux filter commands
+cut : is used to select a specific column of a file
+grep : is the most powerful and used filter in a Linux system.
+gzip : is used to truncate the file size. 
+gunzip : is used to decompress a file. 
+
+8.Linux user commands
+Here are some essential Linux user commands:
+
+- `whoami`: Displays the current logged-in user.
+- `id [username]`: Shows user and group information.
+- `useradd [username]`: Creates a new user.
+- `usermod [options] [username]`: Modifies user account details.
+- `passwd [username]`: Changes user password.
+- `deluser [username]`: Deletes a user account.
+
+
+9. Code ans syntax of shell bash
+
+if-elif-else Statement:
+
+if [ condition1 ]; then
+    # commands if condition1 is true
+elif [ condition2 ]; then
+    # commands if condition2 is true
+else
+    # commands if none of the conditions are true
+fi
+
+
+
+
+if [ $x -gt 10 ]; then
+    echo "x is greater than 10"
+else
+    echo "x is 10 or less"
+fi
+
+
+J A V A
+
+1.Can we override the main function in java
+
+No, we cannot override the main function in Java. The main method is static, and static methods cannot be overridden in Java because they belong to the class, not to instances of the class. Each class has its own version of the static method, and it cannot be modified by subclasses.
+
+2.Why is the main method declared as public static void?
+
+Public: So that it is accessible from outside the class.
+Static: So that it can be called without creating an instance of the class.
+Void: Because it doesn't return any value.
+
+3.What would happen if the main method is not declared as static?
+
+The program would not run. The JVM needs a static main method to start execution without needing an instance of the class.
+
+4.
+
+Yes, we can overload the main method by defining multiple main methods with different parameter lists. However, the JVM will only call the main method with the signature public static void main(String[] args).
+
+5.Why does the main method take a String[] argument?
+
+The String[] args parameter allows the program to accept command-line arguments.
+
+6.What is the significance of the public keyword in the main method declaration?
+
+It makes the main method accessible to the JVM, which calls it to start the program.
+
+7.What would happen if we change the return type of the main method from void to int?
+
+The program would compile but not run, as the JVM expects the main method to have a void return type.
+
+8.Can we declare the main method as private or protected?
+
+No, if the main method is declared as private or protected, the JVM will not be able to access it, and the program will not run.
+
+9.What is the entry point of a Java program?
+
+The entry point of a Java program is the main method with the signature public static void main(String[] args).
+
+10.Is it possible to have a main method in a non-public class?
+
+Yes, a main method can be in a non-public class. The JVM can still access it if the class has a public static void main(String[] args) method.
+
+11.Can a Java program run without a main method?
+
+No, a standard Java application requires a main method as the entry point. However, certain frameworks like Java EE or applets use different mechanisms to start execution.
+
+
+
+
+
+12.Wrapper Class : 
+Those classes which corresponds to primitive datatype . Wrapper class in java are used to convert the primitive data type into objects.
+
+13. Autoboxing OR Boxing:
+The conversion of Primitive data type into wrapper class is called auto.boxing
+
+14.what is Immutable why is is immutable and how we achieved it
+Immutable class means once the object of the class is created its fields cannot be modified or changed.
+
+Final Class:
+
+The class is declared final to prevent any subclass from altering its behavior or adding mutable state.
+java
+Copy code
+public final class ImmutableExample {
+Private and Final Fields:
+
+The field value is declared as private and final, ensuring it can only be set once and cannot be directly accessed or modified outside the class.
+java
+Copy code
+private final int value;
+Initialization through Constructor:
+
+The field value is initialized through the constructor, and since it's final, it can only be assigned once.
+java
+Copy code
+public ImmutableExample(int value) {
+    this.value = value;
+}
+
+15. Garbage collector:
+Garbage collection in Java is the automated process of deleting code that's no longer needed or used. Garbage Collection is a key feature of the Java programming language that automatically manages memory allocation and deallocation for objects that are created in an eden space.
+
+
+Exceptions:
+
+1.Throw : It is a keyword in java which is used to throw an exception from a method or any block of code.
+2. Throws : Throws is also a keyword in java which is used in the method to indicate that this method may throw specified exceptions.
+3. Throwable : Throwable is a super class for all types of errors and exceptions in java. it is combination of throw and throws.
+
+
+ 4. Exception : It is an unwanted or unexpected event, which occurs during the execution of a program, i.e. at run time, that disrupts the normal flow of the program’s instructions. 
+
+In Java, there are two types of exceptions:
+
+Checked exceptions: It is an exception that should be specified into method in which it is thrown.  Checked exception  happen at the compile time when the source code is transformed into executable code.
+Some common examples of Checked Exceptions include IOException, ParseException, and ClassNotFoundException, 
+
+Unchecked exceptions:An exception that occur at the runtime or at the time of execution is called unchecked exceptions.
+while examples of Unchecked Exceptions include NullPointerException, ArrayIndexOutOfBoundsException, and IllegalArgumentException.
+
+
+5.The try-with-resources : statement in Java is used to handle resources like files, sockets, or database connections that need to be closed after use. It ensures that resources are closed automatically, avoiding potential resource leaks.
+
+6.Enums: Special classes representing a group of constantss
+
+
+
+----------------------S D L C----------------------------------------------------------
+
+1.SDLC : 
+Software Development Life Cycle (SDLC) is a process of developing the software and it is used by the software industry to design, develop and test high quality software. The aim of SDLC is to produce a high-quality software that meets or exceeds customer expectations, reaches completion within times and cost estimates.
+
+advantages : 
+Structured Approach: Ensures systematic progress through defined phases, reducing risk and improving management.
+
+Improved Quality: Thorough planning, analysis, and testing enhance software quality and minimize defects.
+
+Customer Satisfaction: Aligns the final product with user needs and incorporates feedback for better results.
+	
+Efficient Resource Management: Optimizes time, budget, and resource allocation with clear objectives and documentation.
+
+
+Life cycle of SDLC :
+The life cycle defines a methodology for improving the quality of software and the overall development process.
+
+a)Planning
+Defines project scope, identifies resources, and conducts feasibility studies to ensure project viability.
+
+b)Analysis
+Gathers detailed requirements through interviews and surveys to understand business needs and document software requirements.
+
+c)Design
+Creates system architecture, data models, and user interfaces based on gathered requirements to ensure proper functionality.
+
+d)Implementation
+Developers write code, integrate modules, and perform unit testing to translate design into functional software.
+
+e)Testing
+Applies various testing methods to identify and fix bugs, ensuring the software meets all requirements and performs reliably.
+
+f)Deployment
+Releases software to the production environment, provides user training, and verifies real-world operation.
+
+g)Maintenance
+Monitors system performance, addresses issues, and implements updates and enhancements based on user feedback.
+
+
+Waterfall Model:
+The Waterfall model is a linear and sequential software development process where each phase must be completed before the next one begins.
+The Waterfall Model was the first Process Model to be introduced. It is very simple to understand and use. But it's good for working with large projects.Not a good model for complex and object-oriented projects.It is difficult to measure progress within stages.
+
+It involves distinct stages: requirements Analysis, system design, implementation, testing, deployment, and maintenance. 
+
+
+
+
+-------------------------------AGILE :--------------------------------------------
+
+Agile : Agile SDLC model is a combination of iterative and incremental process models with focus on process adaptability and customer satisfaction by rapid delivery of working software product. 
+The Agile is a software development approach that involves breaking of project into smaller , manageable units called iterations or sprint and it emphasizes on continuous collaboration and improvement. 
+Each iteration is considered as a short time "frame" in the Agile process model, which typically lasts from one to three weeks. The division of the entire project into smaller parts helps to minimize the project risk and to reduce the overall project delivery time requirements. Each iteration involves a team working through a full software development life cycle including planning, requirements analysis, design, coding, and testing before a working product is demonstrated to the client.
+
+
+The main aim of Agile is to deliver high-quality software quickly and efficiently by embracing flexibility, fostering customer collaboration, and continuously improving through iterative development.
+
+Advantages:
+Flexibility: Adapts to changing requirements and market conditions, allowing for iterative adjustments.
+Customer Satisfaction: Frequent releases and ongoing feedback ensure the product meets user needs.
+Faster Delivery: Shorter development cycles lead to quicker delivery of working software.
+Improved Quality: Continuous testing and integration enhance software quality and reduce defects.
+
+Disadvantages:
+Not suitable for handling complex dependencies.
+Depends heavily on customer interaction, so if the customer is not clear, team can be driven in the wrong direction.
+More risk of sustainability, maintainability and extensibility.
+
+Why we used agile:
+Agile is used for its adaptability, allowing quick adjustments to changing requirements and market conditions. It involves customers throughout the development process, ensuring their needs are continuously met and aligned. Agile facilitates faster delivery of functional software in shorter cycles, which accelerates time-to-market and realization of value. Additionally, it enhances software quality through continuous testing and iterative improvements, leading to early issue detection and better overall outcomes.
+
+
+
+
+--------------------------------------------3. Scrum :--------------------------------------------------------------------------
+
+Scrum is a project management framework for agile that helps teams structure and manage their work through a set of values, principles, and practices. The Scrum framework consists of Scrum Teams and their associated roles, events, artifacts, and rules .Scrum uses an iterative and incremental approach to enhance predictability and manage risk effectively. Each member of a Scrum Team must embody the five values:
+Commitment , courage , focus , openness , respect .
+
+Scrum aims to improve productivity, foster team collaboration, and deliver valuable software frequently.
+In Scrum the key elements include Project backlog , sprint backlog , Daily standup(15mint) , sprint(2-4weeks) , Release and Retrospective .
+
+The scrum framework implements the three pillars of empirical process control:
+Transparency:-Ensures that all aspects of the process are visible and accessible to those responsible for the outcome.
+Inspection :-Regularly examines progress and processes to identify any issues or deviations.
+Adaptation :-Makes adjustments based on inspection findings to improve and refine processes.
+
+Scrum has four formal events that help teams inspect their processes and adapt to change:
+Sprint Planning
+Daily Scrum
+Sprint Review
+Sprint Retrospective
+
+
+
+Scrum Team Structure:
+
+The Product Owner :-The Product Owner is sole person  responsible for managing the Product Backlog and maximizing the value produced by the Development Team. This includes making sure the Product Backlog is visible, transparent, and clearly prioritized, showing what the Scrum Team will work on next, and ensuring that the Development Team understands the backlog items to the necessary level of detail.
+
+The Development Team  :In Scrum, the Development Team is a cross-functional group responsible for delivering the product increment. They self-organize to complete work, collaborate closely, and ensure high-quality outputs. The team is responsible for all aspects of development, including design, coding, testing, and integration.
+
+Scrum Master :In Scrum, the Scrum Master is responsible for maintaining the Scrum process, ensuring that the team adheres to Scrum practices, and removing any obstacles that hinder progress. They support the Product Owner and Development Team, foster collaboration, and help improve team dynamics and performance.
+
+main function :The Scrum Master organizes Scrum events, removes obstacles, supports the team, and ensures compliance with Scrum practices.
+
+
+Sprint:
+
+A time-boxed iteration, typically lasting 2-4 weeks, during which the Development Team works on selected Product Backlog items.
+The goal is to deliver a usable and potentially releasable product increment.
+
+Sprint Planning:
+
+A collaborative meeting where the Scrum Team plans the work for the upcoming sprint.
+The Product Owner presents the highest-priority items, and the Development Team selects and commits to the work they can complete.
+
+Daily Stand-up:
+
+A brief, daily meeting (usually 15 minutes) where the Development Team discusses progress, plans for the day, and any obstacles faced.
+Helps ensure the team remains aligned and identifies issues early.
+
+Sprint Review:
+
+A meeting at the end of the sprint where the Development Team demonstrates the completed work to stakeholders.
+Provides an opportunity for feedback and for the Product Owner to update the Product Backlog based on the latest information.
+Sprint Retrospective:
+
+Sprint Retrospective:
+
+A reflective meeting held after the Sprint Review, where the Scrum Team discusses what went well, what could be improved, and how to implement changes.
+Aims to improve processes and performance in the next sprint.
+
+Product Backlog:
+
+The Product Backlog is an ordered list of everything that is known to be needed in the product. 
+It serves as the single source of requirements for any changes to be made to the product.
+
+Sprint Backlog:
+
+A subset of the Product Backlog items selected for a specific sprint.
+The Sprint Backlog is a subset of the Product Backlog, comprising items that the Development Team commits to completing during a specific sprint. It is a detailed plan for delivering the product increment within the sprint.
+Includes a plan for delivering the product increment and achieving the sprint goal.
+
+
+
+
+
+Scrum Structure :
+1.The Product Owner :The Product Owner is the sole person responsible for managing the Product Backlog and maximizing the product 
+2.The Development Team: Development Teams are structured and empowered by the organization to organize and manage their own work. 
+3.Scrum Master:A Scrum Master is a key role in the Scrum framework, responsible for ensuring that the Scrum process is followed and facilitating the agile development team's work.
+
+4. Scrum Ceremonies :Scrum ceremonies, also known as Scrum events, are structured meetings designed to facilitate the Scrum process. An essential part of putting agile into practice is meetings, or “ceremonies.
+   there are 4 scrum ceremonies : 
+    Sprint Planning
+    Daily stand-up
+    Sprint review
+    Sprint retrospective
+
+
+Kanban : Kanban is a popular framework used to implement Agile and DevOps software development. 
+
+A kanban board is an agile project management tool designed to help visualize work, limit work-in-progress, and maximize efficiency (or flow). Work items are represented visually on a kanban board, allowing team members to see the state of every piece of work at any time.
+kanban boards can be broken down into five components: 
+
+Visual Signals: Use cards or notes to represent tasks, showing essential details like descriptions and due dates for easy tracking.
+
+Columns: Organize tasks into stages (e.g., To Do, In Progress, Done) to reflect their current status in the workflow.
+
+Work in progress Limits: Set maximum limits on the number of tasks allowed in each column to avoid overloading and ensure focus on completing tasks.
+
+Commitment Point: Marks the moment a task is pulled from the backlog into active work, signifying a commitment to complete it during the workflow.
+
+Delivery Point: Indicates when a task has been finished and delivered, signifying its successful completion and closure.
+
+
+
+5.Maven:- Maven is open source , powerful build automation tool developed by the apache to build and manage any Java Projects. It simplifies the day to day work of Java developers and help them in their projects for performing daily to daily activities. Maven automates the process of downloading and managing libraries and plugins, ensuring that all required components are consistently available. It integrates well with various IDEs and tools, making it easier to develop, build, and deploy applications.
+In this process it takes care of following things:: Builds, Documentation , Reporting , Dependencies , SCMs , Releases , Distribution
+
+
+POM : The Maven POM (Project Object Model) is an XML file that contains information about the project and configuration details used by Maven to build the project. It includes the project's dependencies, plugins, build settings, and other configurations.
+Project
+modelVersion 
+groupId 
+artifactId 
+packaging 
+version
+name 
+url 
+description 
+
+
+Maven Commands : 
+mvn compile
+mvn test
+mvn package
+mvn install (Local Repo)
+mvn clean
+
+Maven life cycle : 
+Validate: Check that the project is set up correctly and has all needed information.
+Compile: Convert the project's source code into executable code.
+Test: Run unit tests on the compiled code without packaging or deploying it.
+Package: Bundle the compiled code into a distributable format, like a JAR file.
+Verify: Check the results of integration tests to ensure quality standards are met.
+Install: Add the packaged code to the local repository for use in other local projects.
+Deploy: Upload the final package to a remote repository for sharing with other developers and projects.
+
+
+Main goals :
+The primary goal of maven is to allow a developer complete the state of a development effort in the shortest period of time. In order to attain this goal, Maven deals with several areas of concern:
+
+a)Making the build process easy
+b)Providing a uniform build system
+c)Providing quality project information
+
+
+
+
+
+
+
+
+
+
+
+
+1.Serailizable: Serialization is the process of converting the state of an object to a byte stream.
+2.Framework : set of libraries that provide to the developer to reduce the boiler plate.
+
+
+
+
+4.Log: A log is a record of events that happen in a software system, used for monitoring, debugging, and auditing.
+5.Logging Levels
+Logging levels indicate the severity or importance of the log messages.
+
+TRACE: Fine-grained informational events; typically used for debugging.
+DEBUG: Detailed information on the flow through the system; useful for debugging.
+INFO: Informational messages that highlight the progress of the application.
+WARN: Potentially harmful situations; something unexpected happened, but the application is still running.
+ERROR: Error events that might still allow the application to continue running.
+FATAL: Very severe error events; typically, the application will abort
+
+
+1. ANnotaion: An annotation is a tag representing metadata about classes, interfaces, variables, methods, or fields.
+
+

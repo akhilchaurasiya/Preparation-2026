@@ -1,0 +1,251 @@
+---------------JAVASCRIPT-----------------------
+
+JavaScript is a popular web scripting language and is used for client-side and server-side development. It is used to program the behaviour of web page.
+
+There are 2 types of JavaScript:
+1)Internal: It is written using <script> tag inside the body of the HTML.
+2)External: It is written by explicitly creating .js file and linking it to html file in the head section.
+
+-------FEATURES--------------
+
+Lightweight
+interpreted programming language
+Open-source
+Object-oriented
+
+-------Data Types----------
+
+Boolean - For true and false values
+Null - For empty or unknown values
+Undefined - For variables that are only declared and not defined or initialized
+Number - For integer and floating-point numbers
+String - For characters and alphanumeric values
+Object - For collections or complex values
+Symbols - For unique identifiers for objects
+
+----------JavaScript Objects----------------------------------------------------------
+
+JavaScript objects are written with curly braces.
+Object properties are written as Key:value pairs, separated by commas.
+Example:
+var person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+
+
+-------------Variable Scope--------------------------------------------------------
+
+The Variable scope defines the lifetime and visibility of a variable. 
+
+Global Scope: Variables defined outside any function, block, or module have global scope.
+Function Scope: The variable declared in a function is only visible inside that function. 
+		var is the keyword to define variable for a function-scope accessibility.
+Block Scope: Block scope is the scope of the variables declared inside the {}.
+	     Example: let and const.
+Lexical Scope: Lexical scope is that a variable defined outside a function can access inside another function defined after the variable declaration.
+
+Lexical Scope defines where a variable can be accessed based on its position in the code.
+Closure is a feature that allows a function to access its lexical scope even after the outer function has finished executing.
+
+
+----------------Hoisting-------------------------------------------------------------------------------------------------------------
+
+Hoisting is a JavaScript mechanism where variables and function declarations are moved to the top of their scope before code execution. JavaScript Hoisting only moves the variable declaration to the top, not the variables that are declared and initialized in a single line.
+
+
+Variable Hoisting: Only the declaration of variables is hoisted, not the initialization. If you try to access a variable before it is declared, it will return undefined.
+
+Function Hoisting: Entire function declarations are hoisted, allowing you to call functions before they appear in the code.
+
+-----------------Type Coercion---------------------------------------------------------------------------------
+
+Type coercion is the process of converting value from one type to another.
+Types :
+Implicit type coercion : values can also be converted between different types automatically, and it is called implicit type coercion. 
+Explicit type coercion : Converting between types by writing a appropriate code like Number(value).
+
+Example:
+String(123) // explicit 
+123 + '' // implicit
+
+
+---------------Difference btw == & === ----------------------
+
+=== : strict equality operator
+Checks for both datatype and value
+The === operator compares both the value and the type without performing type conversion.
+Eg:   77 ==='77’
+          // false
+
+== : loose equality operator
+Checks for only value
+The == operator compares two values for equality after performing type conversion if necessary (type coercion).
+Eg: 77 == '77’
+       // true
+
+---------------Function--------------------------------------------------------------------
+
+A JavaScript function is a block of code designed to perform a particular task.
+A JavaScript function is executed when "something" invokes it (calls it).
+Syntax
+function name(parameter1, parameter2, parameter3) {
+    code to be executed
+}
+
+TYPES:-
+
+1) Anonymous Function: An anonymous function is a function without a name, often assigned to a variable to invoke it later. Anonymous function must be assigned to a variable
+Example:
+var showMessage = function (){ alert("Hello World!"); }; 
+showMessage(); 
+
+2) Callback Functions: A callback is a function that is to be executed after another function has finished executing or function that is passed as an argument is called a callback function.
+A callback function is a function passed as an argument to another function, which is then executed after the outer function completes.
+
+All functions in JavaScript are objects and a JavaScript function can be passed another function as an argument.
+A callback function can be created by using the callback keyword as the last parameter.
+
+Example:
+function doHomework(subject, callback)
+ {
+alert(`Starting my ${subject} homework.`);
+callback();
+}
+function alertFinished(){
+alert('Finished my homework');
+}
+doHomework('math', alertFinished); 
+
+3) Self Invoking Function: It is s a JavaScript function that runs as soon as it is defined.
+Syntax :
+(function () {
+    statements
+})();
+
+4) Closures: A closure is a function that remembers and accesses the variables and arguments of its outer function even after the function return. 
+The closure able to access the variables defined between its curly brackets, the outer function’s variables and the global variables.
+
+
+5) Arrow Functions: An arrow function expression is a compact alternative to a traditional function expression, with some semantic differences and deliberate limitations in usage:
+Arrow functions in JavaScript are a more concise way to write functions. They provide a shorter syntax for function expressions and have different behavior for this compared to regular functions.
+
+	a)should not be used as methods.
+	b)Arrow functions cannot be used as constructors.
+They are of 2 types:
+
+1)Single-line -> let func = (arg1, arg2, ...argN) => expression;
+2)Multiple-line -> let func = (arg1, arg2, ...argN) => {expression};
+
+
+
+--------------------This keyword----------------------------------------------------------------
+
+this keyword is a reference variable that refers to the current object.
+this alone: refers to a global Object
+Example:
+var person = {
+    firstName: "John",
+    lastName : "Doe",
+    id       : 5566,
+    fullName : function() {
+        return this.firstName + " " + this.lastName;
+    }
+};
+
+---------------Difference btw let, var and const keyword------------------------------------------------
+
+
+var is function-scoped and allows variables to be accessible throughout the function or globally if declared outside a function. It  allows re-declaration within the same scope, which can lead to potential bugs and confusion.
+
+let is block-scoped, meaning it is only accessible within the block (enclosed by {}) where it is declared.It does not allow re-declaration of the same variable within the same block, providing a clearer and more predictable variable scope.It can be reassigned.
+
+Const is also block-scoped, like let  Variables defined with const cannot be Redeclared
+Variables defined with const cannot be Reassigned
+Variables defined with const have Block Scope
+Once a const variable is assigned, its value cannot be reassigned, making it ideal for values that should remain constant.
+
+
+Summary Table
+Keyword	Scope		Hoisting	                        Reassignment
+var	Function         Yes, initialized as undefined	        Yes
+let	Block		Yes, but not initialized		Yes
+const	Block		Yes, but not initialized		No (value immutable but mutable objects)
+
+
+----------------Spread and Rest Operator-------------------------------------------------------
+
+
+1) SPREAD OPERATOR:
+
+The spread operator (...) expands an array, object, or iterable into individual elements. It's commonly used for array manipulation and object merging.
+The spread operator allows you to expand an iterable (like an array) into individual elements. 
+The spread operator divides an array or object into separate elements or properties. The spread operator is mostly used if you want to duplicate the content of an array or combine or combine multiple arrays/objects together.
+
+when you are preparing a fruit salad, you have different bowls that contain different fruits, and you want to combine them into one big bowl to mix the fruit.
+
+Usage:
+Arrays: To create a new array by including elements from another array or combine arrays.
+Objects: To copy properties from one object to another or merge objects.
+
+Example: 
+function fun(...input){ 
+	let sum = 0; 
+	for(let i of input){ 
+		sum+=i;  
+	} 
+	return sum; 
+} 
+console.log(fun(1,2)); //3 
+console.log(fun(1,2,3)); //6 
+console.log(fun(1,2,3,4,5)); //15	
+
+
+
+2) REST OPERATOR: 
+
+The rest operator (...) is used in function parameters to collect all remaining arguments into an array
+The rest parameter allows you to collect all remaining function arguments into an array.
+A rest operator is a type of parameter that gets all of the remaining parameters of a function call via an Array. It enables us to handle a variety of inputs as parameters in a function. 
+
+Usage :-
+Function Parameters: To handle an indefinite number of arguments as an array.
+Destructuring: To collect remaining properties into a new object or array.
+
+ Example: function myFunc(...args) { console.log(args); }
+function add(...numbersToAdd) { 
+    let sumSpread=0;
+    for(let i of numbersToAdd)
+        sumSpread+=i;
+
+        return sumSpread
+     }
+   
+     var numbers = [1, 2, 3];
+     console.log("Using Spread :: " +add(...numbers)); // this is a Spread operator   
+// The above is functionally the same as:
+   add(1, 2, 3);
+
+
+Difference :-
+Rest parameter is used to take a variable number of arguments and turns them into an array while the spread operator takes an array or an object and spreads it
+ Rest parameter is used in function declaration whereas the spread operator is used in function calls
+
+
+----------------------TEMPLATE LITERALS---------------------------------------------------
+
+Template Literal in ES6 provides new features to create a string that gives more control over dynamic strings. Traditionally, String is created using single quotes (‘) or double quotes (“) quotes. Template literal is created using the backtick (`) character.
+
+
+------------------------------------------------------Use Strict-----------------------------------------------------------
+
+sometimes the JavaScript code displays the correct result even it has some errors. 
+To overcome this problem we can use the JavaScript strict mode.
+
+The JavaScript provides "use strict"; expression to enable the strict mode. 
+If there is any silent error or mistake in the code, it throws an error.
+
+strict mode doesn’t work with block statements enclosed in {} braces. 
+
+
+
+
+
+

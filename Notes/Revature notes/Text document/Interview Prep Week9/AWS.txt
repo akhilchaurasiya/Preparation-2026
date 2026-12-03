@@ -1,0 +1,144 @@
+-----------------------------------Cloud Computing ------------------------------------------------
+
+Cloud computing refers to the delivery of computing services like servers, storage, databases, networking, software, and more over the internet ("the cloud") with pay-as-you-go pricing. It enables businesses and individuals to access scalable and flexible computing resources on-demand, without owning or managing physical hardware.
+
+Advantage:-
+Cost savings: Pay only for what you use, reducing upfront infrastructure costs.
+Scalability: Easily scale resources up or down based on demand.
+Flexibility: Access services from anywhere with an internet connection.
+Disaster recovery: Cloud providers offer robust backup and recovery options.
+Security: Enhanced security measures with encryption and compliance standards.
+
+Models of Cloud Computing:-
+
+IaaS (Infrastructure as a Service):S
+
+Provides virtualized computing resources over the internet, including servers, storage, and networking. Users can rent and configure these resources as needed.
+Real-life example: Amazon Web Services (AWS EC2) allows businesses to rent virtual servers for hosting websites, running apps, or storing data. Users can scale resources based on demand.
+
+
+PaaS (Platform as a Service):
+
+Offers a platform with a development environment for building, testing, and deploying applications without managing the underlying hardware or software infrastructure.
+Real-life example: Google App Engine provides a fully managed platform where developers can build and deploy apps without worrying about server management.
+
+SaaS (Software as a Service):
+
+Delivers software applications over the internet, accessible via a web browser. Users don’t need to install, maintain, or update the software themselves.
+Real-life example: Microsoft Office 365 provides access to apps like Word and Excel through the cloud, accessible on any device.
+
+---------------------------------Deployment Models of CC----------------------------------------
+
+Public Cloud:
+Definition: A cloud infrastructure offered to the general public by a third-party provider, such as AWS, Google Cloud, or Microsoft Azure. The infrastructure is owned, managed, and operated by the provider, and resources (like storage, servers) are shared between multiple customers.
+
+Private Cloud:
+Definition: A cloud infrastructure that is used exclusively by one organization. It can be hosted on-premises (within the company’s own data center) or by a third-party provider but is not shared with other organizations.
+
+Hybrid Cloud:
+Definition: A combination of both public and private clouds, allowing data and applications to move between them. This enables greater flexibility, as businesses can use the private cloud for sensitive data and the public cloud for less-critical workloads.
+
+
+
+
+----------------------------------------AWS------------------------------------------------
+
+Amazon Web Services (AWS) is a comprehensive cloud computing platform that offers a wide range of cloud services, including computing power, storage options, and networking capabilities
+AWS follows pay per use model means you only pay for what you use.
+You can get started with AWS for free, AWS runs a free usage tier in which you can use the AWS services in a very basic manner for free.
+AWS now spans 77 Availability Zones within 24 geographic regions around the world,
+
+AWS Regions:-
+A region is a geographically distinct area where AWS has multiple data centers.
+Each region consists of multiple Availability Zones, offering high availability and fault tolerance.
+Each AWS Region is designed to be isolated from the other AWS Regions.
+
+Availability Zones (AZs):
+An Availability Zone is a discrete data center with its own power, cooling, and networking within a region.
+Each region typically has multiple AZs (e.g., 2-6 AZs per region) to provide redundancy.
+An Availability Zone is represented by an AWS Region code followed by a letter identifier (for example, us-east-1a).
+
+
+-------------------------------------AWS Services-----------------------------------------------
+
+1. Compute---------------------
+
+AWS EC2  : It is a web service which provides re-sizable compute capacity in the cloud. It is designed to make the web-scale computing easier for developers. 
+
+ AWS Elastic Beanstalk : Elastic Beanstalk lets you quickly deploy and manage applications in AWS without worrying about the underlying infrastructure.
+
+AWS Elastic Load Balancing : ELB automatically manages the workload on your instances and distributes them to other instances in case of an instance failure.
+
+AWS Lambda : AWS Lambda is used to execute backend code without worrying about the underlying architecture, you just upload the code and it runs, it’s that simple!
+
+AWS Autoscaling : The Autoscaling feature is used to scale up and down automatically as and when required.
+
+
+2. Storage and Content Delivery---------------
+
+Amazon S3 : S3 stands for simple storage service, it is used for storing data in the form of objects in the AWS Cloud.
+
+Amazon CloudFront : CloudFront is a content delivery network which is used to cache data to an edge location which reduces latency.
+
+Amazon EBS : Amazon Elastic Block Storage is a storage service wherein each block of storage acts like a separate hard drive.
+
+Amazon Glacier :Glacier is an archiving service offered by Amazon, which offers low-cost data archiving.
+
+AWS Import/Export Snowball : It offers physical transfer of data between user’s location and AWS data centers, the device which is used to transfer the data is called Snowball.
+
+
+3. Database-----------------------------
+
+Amazon Aurora : It is a relational database engine that combines the speed and reliability of high-end commercial databases and the cost-effectiveness and simplicity of open-source databases.
+
+Amazon RDS : Amazon RDS is a managed relational database service which does routine database tasks in 6 familiar databases like Amazon Aurora, MySQL, MariaDB, Oracle, Microsoft SQL Server, and PostgreSQL.
+
+Amazon DynamoDB : It is a fully managed No-SQL database service. It is known for extremely low latencies and scalability.
+
+Amazon ElastiCache : It is a web service that makes it easy to set up, manage and scale a distributed cache-in environment in the cloud.
+
+Amazon Redshift : Amazon Redshift is a fully managed petabyte-scale data warehouse service in the cloud.
+
+
+4. Networking--------------------------------
+
+VPC AWS : Amazon VPC lets you launch AWS resources in a virtual network that you define. It closely resembles a traditional network that you’d operate in your data center.
+
+AWS Direct Connect : It helps you establish a private connection between your premises and AWS, therefore giving better network performance and throughput than an Internet-based connection.
+
+Amazon Route 53 : Route 53 is a highly scalable and highly available Domain Name System by Amazon AWS. The name is in reference to the TCP and UDP’s port 53 where DNS requests are addressed.
+
+
+5. Management Tool------------------------------
+
+Amazon CloudWatch : It is a monitoring tool by AWS which is used to keep a track on the AWS resources and the applications you run on Amazon AWS.
+
+AWS CloudFormation : It is a service which helps you set up and model your Amazon AWS resources so that you can spend less time managing these resources and more time focusing on the development.
+
+AWS CloudTrail : AWS CloudTrail is a logging service which records the API calls to your Amazon AWS account and delivers them to you.
+
+AWS Command Line Tool : It is an all in one tool to manage all your AWS services, by downloading and configuring only one tool you can manage all the AWS services through the command line.
+
+Trusted Advisor : Trusted Advisor is a customized cloud monitoring tool, that analyzes your AWS environment and gives insights on the expense, performance improvement, security gaps, and reliability.
+
+
+6. Security and Identity---------------------------=
+
+AWS Identity and Access Management(IAM) : It is an AWS service that helps you control access to your AWS resources for your users.
+
+AWS Key Management Service : It is a managed service that helps you create and control encryption keys which are used to encrypt your data, and uses Hardware Security Modules to protect the security of your keys.
+
+
+7. Messaging Services------------------------------
+
+Amazon SES : It is a cost-effective emailing service which is built on the scalable and reliable infrastructure of Amazon.com
+
+ Amazon SNS : It is a web service offered by AWS that manages the delivery of messages to subscribed endpoints or clients.
+
+Amazon SQS : It is a fast, reliable and scalable message queuing service, it can be used to transmit any volume of data at any level of throughput, without losing any messages or without the use of any other service.
+
+
+
+
+
+

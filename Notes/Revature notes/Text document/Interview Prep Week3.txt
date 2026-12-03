@@ -1,0 +1,587 @@
+----------------------JDBC---------------------------
+
+JDBC is a JAVA API used in java that allow java to interact with the database;
+JDBC stands for Java Database Connectivity. JDBC is a Java API to connect and execute the query with the database. JDBC API uses JDBC drivers to connect with the database.DBC API uses classes and interfaces to connect with databases. Some of the important classes and interfaces defined in JDBC architecture in java are the DriverManager class, Connection Interface, etc
+We can use JDBC API to handle database using Java program and can perform the following activities:
+1. Load the driver
+2.Connect to the database
+3.Execute queries and update statements to the database
+4.Retrieve the result received from the database.
+
+
+
+Steps to Connect Java Application with Database
+Below are the steps that explains how to connect to Database in Java:
+
+1. Load the Driver:-
+Loading the driver is essential to make a JDBC connection. Although JDBC 4.0+ automatically loads the driver if the JAR file is in the classpath, explicitly loading can sometimes clarify which driver is in use.
+Example:
+Class.forName("com.mysql.cj.jdbc.Driver"); // MySQL driver
+
+
+2. Establish Connection:-
+Use DriverManager.getConnection to connect to the database using a URL, username, and password. This URL typically includes the database type, host, port, and database name.
+Example:
+String url = "jdbc:mysql://localhost:3306/mydatabase";
+String username = "root";
+String password = "password";
+Connection con = DriverManager.getConnection(url, username, password);
+
+3. Create a Statement:-
+A Statement object is used to send SQL commands to the database. There are three types:
+Statement st = con.createStatement();
+
+1. Statement
+Purpose: Used for executing simple SQL queries (e.g., SELECT, INSERT, UPDATE, DELETE) where the query doesn’t require parameters.It doesn't prevent from the SQL injection.
+
+2. PreparedStatement
+Used for SQL queries with parameters, allowing dynamic input while offering better security against SQL injection.
+Example:
+String query = "SELECT * FROM students WHERE roll = ?";
+
+3. CallableStatement
+Purpose: Used to call stored procedures and functions in the database.
+When to Use: Ideal for executing complex database operations and transactions managed as stored procedures.
+String query = "{CALL getStudentName(?)}"; // SQL procedure call syntax
+
+4. Execute Query to Get Results:-
+Use the executeQuery method to execute a SQL SELECT query and retrieve data. The result is stored in a ResultSet object.
+
+You can iterate through ResultSet rows using while(rs.next()) to get each column value by column index or name.
+
+Example:
+
+ResultSet rs = st.executeQuery("SELECT * FROM students");
+while(rs.next()) {
+    System.out.println("Roll: " + rs.getInt("roll") + " Name: " + rs.getString("name"));
+}
+
+
+5. Close Connection:-
+Closing the Connection, Statement, and ResultSet objects is important for freeing resources.
+Since Java SE 7, you can use try-with-resources to automatically close these resources.
+Example:
+try (Connection con = DriverManager.getConnection(url, username, password);
+     Statement st = con.createStatement()) {
+     ResultSet rs = st.executeQuery("SELECT * FROM students");
+     while(rs.next()) {
+         System.out.println("Roll: " + rs.getInt("roll") + " Name: " + rs.getString("name"));
+     }
+} catch (SQLException e) {
+    e.printStackTrace();
+}
+
+
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class JDBCExample {
+    public static void main(String[] args) throws Exception {
+        // Step 1: Load the JDBC driver
+        Class.forName("com.mysql.cj.jdbc.Driver");
+        
+        // Step 2: Establish the connection
+        String url = "jdbc:mysql://localhost:3306/mydatabase"; // Database URL
+        String username = "root"; // Database username
+        String password = "password"; // Database password
+        Connection con = DriverManager.getConnection(url, username, password);
+
+        // Step 3: Create a statement
+        Statement st = con.createStatement();
+
+        // Step 4: Execute a query to get results
+        String query = "SELECT * FROM students"; // Sample query
+        ResultSet rs = st.executeQuery(query);
+
+        // Process the ResultSet
+        System.out.println("Student Records:");
+        while (rs.next()) {
+            int roll = rs.getInt("roll"); // Accessing by column name
+            String name = rs.getString("name");
+            System.out.println("Roll: " + roll + " Name: " + name);
+        }
+
+        // Example of an update statement
+        String updateQuery = "UPDATE students SET name = 'John Doe' WHERE roll = 1";
+        int rowsAffected = st.executeUpdate(updateQuery);
+        System.out.println("Rows affected by update: " + rowsAffected);
+
+        // Step 5: Close the resources
+        rs.close();
+        st.close();
+        con.close();
+    }
+}
+
+
+
+
+
+1. Statement : 
+It is used for accessing your database. Statement interface cannot accept parameters and useful when you are using static SQL statements at runtime. If you want to run SQL query only once then this interface is preferred over PreparedStatement. Heigher risk of Sql injection.
+
+Example – 
+
+//Creating The Statement Object  
+Statement prep_statement = con.createStatement();
+  
+//Executing The Statement  
+prep_statement.executeUpdate("CREATE TABLE STUDENT(ID NUMBER NOT NULL, NAME VARCHAR)"); 
+
+
+2.PreparedStatement : 
+It is used when you want to use SQL statements many times. The PreparedStatement interface accepts input parameters at runtime. Lower risk of sql injection.
+ 
+
+Example –  
+
+//Creating the PreparedStatement object 
+PreparedStatement prep_statement = con.prepareStatement("update STUDENT set NAME = ? where ID = ?");
+  
+//Setting values to place holders  
+//Assigns "RAM" to first place holder
+prep_statement.setString(1, "RAM");   
+          
+//Assigns "512" to second place holder
+prep_statement.setInt(2, 512);     
+ 
+//Executing PreparedStatement
+prep_statement.executeUpdate();
+
+
+3. ResultSet:-
+ResultSet in Java is an interface that represents the result set of a database query executed using a Statement or PreparedStatement. It provides methods to navigate through the data retrieved from the database and to access individual columns.
+
+Java ResultSet interface is a part of the java.sql package. It is one of the core components of the JDBC Framework. ResultSet Object is used to access query results retrieved from the relational databases.
+
+ResultSet maintains cursor/pointer which points to a single row of the query results. Using navigational and getter methods provided by ResultSet, we can iterate and access database records one by one. ResultSet can also be used to update data2E
+
+
+
+
+
+--------------------------------------JDBC MEthods------------------------------------
+
+These are methods of the Statement interface in JDBC, used to execute SQL queries on a database. Each method serves a specific purpose depending on the type of SQL operation:
+
+executeQuery(String sql):
+
+Used specifically for SELECT queries.
+Executes a given SQL query and returns a ResultSet object, which allows you to navigate through the retrieved rows.
+Ideal for retrieving data, as it provides access to rows returned by the query.
+executeUpdate(String sql):
+
+Used for DML statements like INSERT, UPDATE, DELETE or DDL statements such as CREATE or DROP.
+Executes the specified SQL statement and returns an integer representing the number of rows affected by the operation.
+Ideal for operations where you need to know how many records were modified.
+execute(String sql):
+
+A more general-purpose method for executing SQL statements, whether they are SELECT, INSERT, UPDATE, DELETE, CREATE, or DROP.
+Returns a boolean:
+true if the SQL statement returns a ResultSet.
+false if the SQL statement does not return a ResultSet (e.g., an UPDATE or INSERT).
+
+
+--------------------------JDBC DRIVERS--------------------------------------------------------
+
+A JDBC (Java Database Connectivity) driver is a software component that enables Java applications to interact with a database. It acts as an interface between the Java application and the database, facilitating communication and data exchange.
+To connect with a database using JDBC you need to select get the driver for the respective database and register the driver. You can register a database driver in two ways −
+
+Using Class.forName() method − The forName() method of the class named Class accepts a class name as a String parameter and loads it into the memory, Soon the is loaded into the memory it gets registered automatically.   Class.forName("com.mysql.jdbc.Driver");
+
+Using the registerDriver() method − The registerDriver() method of the DriverManager class accepts an object of the diver class as a parameter and, registers it with the JDBC driver manager.
+Driver myDriver = new com.mysql.jdbc.Driver();
+DriverManager.registerDriver(myDriver);
+
+Types :-
+Type-1 driver or JDBC-ODBC bridge driver:-
+The JDBC-ODBC bridge driver uses ODBC driver to connect to the database. The JDBC-ODBC bridge driver converts JDBC method calls into the ODBC function calls.
+
+Type-2 driver or Native-API driver:-
+The Native API driver uses the client-side libraries of the database. The driver converts JDBC method calls into native calls of the database API. It is not written entirely in java.
+
+Type-3 driver or Network Protocol driver:-
+The Network Protocol driver uses middleware (application server) that converts JDBC calls directly or indirectly into the vendor-specific database protocol. It is fully written in java.
+
+Type-4 driver or Thin driver or pure java driver:-
+The thin driver converts JDBC calls directly into the vendor-specific database protocol. That is why it is known as thin driver. It is fully written in Java language.
+
+
+
+
+-------------------------------SQL INJECTION--------------------------------------------------------------------------
+
+SQL Injection is a security vulnerability that occurs when an attacker can manipulate an SQL query by inserting or "injecting" malicious input into it. This can lead to unauthorized access, data leakage, data corruption, or even complete control over the database.
+
+types:-
+Boolean based sql injection
+Union based sql injection
+time based sql injection
+error based sql injection
+
+Prevention :-
+Using PreparedStatement
+Use Stored Procedures:
+Input Validation:
+Use Web Application Firewalls (WAF):
+
+-----------------------Collable Statement-----------------------------------------------------
+
+CallableStatement interface is used to call the stored procedures and functions.And It is used to execute multiple sQL  query into the databse.
+A CallableStatement in Java is used to execute stored procedures in a database. 
+It extends PreparedStatement and allows you to call procedures that can take input parameters, output parameters, or both.
+
+Basic Steps to Use CallableStatement:
+Establish a Connection:
+Create a CallableStatement:
+Set Input Parameters:
+Register Output Parameters:
+Execute the CallableStatement:
+Retrieve Output Parameters:
+
+
+--------------------------------------------Collection Freamwork :------------------------------------------------------
+
+The Collection in Java is a framework that provides an architecture to store and manipulate the group of objects.
+Java Collection means a single unit of objects. Java Collection framework provides many interfaces (Set, List, Queue, Deque) and classes (ArrayList, Vector, LinkedList, PriorityQueue, HashSet, LinkedHashSet, TreeSet).
+
+add, size,remove,removeAll,addAll,clear,iterate
+
+
+
+---------------------Singlwton Design Pattern------------------------------------------
+
+Singleton Pattern is a creational pattern in java used to ensure that a class that has only one instance and provides a global point of access to it".
+
+
+In other words, a class must ensure that only single instance should be created and single object can be used by all other classes.
+
+There are two forms of singleton design pattern:-
+
+Early Instantiation: creation of instance at load time.
+Lazy Instantiation: creation of instance when required.
+
+Advantage of Singleton design pattern
+Saves memory because object is not created at each request. Only single instance is reused again and again.
+
+
+---------------------------DAO-------------------------------------------------------------
+
+DAO (Data Access Object) is a structural design pattern that is used to separate the data persistence logic in an application.
+Data Access Object Pattern or DAO pattern is a way of organizing code to handle the communication between your program and a database. It helps keep your code clean and separates the logic for interacting with data from the rest of your application.It’s a blueprint that developers use to create a structured and orderly system for getting information from a data source, like a database.
+
+The primary purpose of the DAO pattern is to:
+
+Encapsulate the details of data storage and retrieval.
+Provide a consistent interface for data operations (CRUD: Create, Read, Update, Delete).
+Isolate business logic from persistence logic.
+
+Components of DAO:-
+
+1. Dao Interface :-Defines the methods that will be implemented for accessing the data.Lists methods for CRUD operations.
+This interface is implemented by concrete DAO classes that handle the actual database interaction.
+
+2. DAO Implementation :-  Contains the actual logic for interacting with the database, file system, or any other data source.
+Contains methods that perform SQL queries (like SELECT, INSERT, UPDATE, DELETE) to interact with the database.
+This implementation can vary depending on the database or the data source (like a file system, web service, etc.).
+
+3. Model/Entity class :- Represents the data  or table in the database. Contains fields and methods that correspond to columns in the database table.
+
+4. Service Layer :- Interacts with the DAO to perform business logic operations. 
+The service layer uses the DAO to fetch, update, and delete data, allowing you to separate business logic from data access code.
+This layer ensures that your business logic remains clean and not entangled with database operations.
+
+
+-------------------------------STREAM API-----------------------------------------------------------------------------
+
+The Stream API is a powerful feature introduced in Java 8 that provides a fluent, functional-style way to process collections of data.
+Stream: A sequence of elements that supports various methods which can be pipelined to produce a result.
+It provides a way to perform operations like filtering, mapping, and reducing on collections of data, often making the code more concise and readable.
+
+Operations:
+Intermediate Operations: Operations like filter(), map(), and sorted() that return a new stream. These operations are lazy and are not executed until a terminal operation is invoked.
+Terminal Operations: Operations like forEach(), collect(), and reduce() that produce a result or a side effect. They trigger the processing of the stream.
+List<String> names = Arrays.asList("Alice", "Bob", "Charlie", "David", "Eve");
+
+        // Using Stream API to filter and print names starting with 'A'
+        names.stream()
+             .filter(name -> name.startsWith("A"))
+             .forEach(System.out::println);
+
+Activity:-
+Activity 1: Basic Stream Operations
+Activity 2: Stream Operations with Custom Objects
+Activity 3: Using reduce for Aggregation
+Activity 4: Parallel Streams
+
+
+
+---------------------------Lambda Expression--------------------------
+
+Lambda Expression is a feature introduced in Java 8 that provides a clear and concise way to represent one method interface using an expression.
+Lambda expressions are used primarily to define the inline implementation of a functional interface, i.e., an interface with a single abstract method (SAM).
+The syntax of a lambda expression consists of the parameter list, the arrow operator ->, and the body of the function.
+
+Java lambda expression is consisted of three components:-
+1.Argument-list: It can be empty or non-empty as well.
+2.Arrow-token: It is used to link arguments-list and body of expression.
+3.Body: It contains expressions and statements for lambda expression.
+
+
+example of a lambda expression that takes two integers and returns their sum:
+(int x, int y) -> x + y
+
+(parameters) -> expression
+(parameters) -> { statements; }
+
+Activity:-
+Activity 1: Basic Lambda Expression
+Activity2:-Using Lambda Expressions with Java Collections
+Activity3 :-Filter a Collection Using Lambda
+Activity 4: Using Predicate with Lambda
+
+<--------------------JAVA 8---------------------------------------------------
+
+Java 8 is a major release of the Java programming language, introduced in March 2014. It brought several key features and enhancements that significantly changed how Java developers write code. 
+Key Features of Java 8:
+Lambda Expressions:-Lambda expressions provide a clear and concise way to represent one method interface (functional interface) using an expression.
+
+Functional Interfaces:-An interface with only one abstract method. Java 8 introduced several built-in functional interfaces like Runnable, Callable, Comparator, Function, Predicate, and Consumer.
+
+Stream API:-the Stream API allows for functional-style operations on collections of data, enabling operations like map-reduce transformations, filtering, and sorting in a more readable and declarative manner.
+
+Optional Class:-The Optional class is a container that may or may not contain a non-null value. It is used to avoid NullPointerException and to express the possibility of an absent value.
+
+Date and Time API :-A new date and time API was introduced to address the shortcomings of the old java.util.Date and java.util.Calendar classes.
+Classes like LocalDate, LocalTime, LocalDateTime, and ZonedDateTime offer a more comprehensive and intuitive way to handle dates and times.
+
+Default Method is a feature introduced in Java 8 that allows you to add a method with a default implementation inside an interface.
+
+
+---------------------Functional Interface-----------------------------------------------------
+
+An Interface that contains exactly one abstract method is known as functional interface. 
+It can have any number of default, static methods but can contain only one abstract method.
+Functional Interface is also known as Single Abstract Method Interfaces 
+
+------------Default method---------------
+
+Methods which are defined inside the interface and tagged with default are known as default methods. 
+These methods are non-abstract methods.
+
+
+--------------------Optional Class--------------------------------------------------
+
+Java 8, have a newly introduced Optional class in java.util package. 
+This class is introduced to avoid NullPointerException that we frequently encounters if we do not perform null checks in our code. 
+Using this class we can easily check whether a variable has null value or not and by doing this we can avoid the NullPointerException.
+
+Optional.ofNullable() 
+isPresent()  
+ifPresent()  
+
+
+
+----------------Collection API-----------------------------------------------------------
+
+The Collection API in Java provides a set of interfaces and classes for working with groups of objects. 
+A collection is an object that groups multiple elements into a single unit
+Used to store, retrieve, transform, and manipulate data
+It includes interfaces like Collection, List, Set, Queue, and classes like ArrayList, HashSet, LinkedList, and PriorityQueue.
+
+In the collection heairarchy there is a :- List,Queue,Set
+in list :- arraylist,linkedlist,vector and stack
+In queue :- PriorityQueue , Deque, Arraydeque
+In set :- HashSet , LinkedHashSet, TreeSet , SortedSet
+
+
+-----------------------Iterator Interface------------------------------------------
+
+Iterator Interface of java collections allows us to access elements of the collection and is used to iterate over the elements in the collection(Map, List or Set). 
+It helps to easily retrieve the elements of a collection and perform operations on each element. Iterator is a universal iterator as it can be applied to any Collection object.
+
+The Iterator interface is part of the java.util package and is used to iterate over collections. It provides methods to traverse the elements in a collection, allowing both forward traversal and removal of elements.
+
+Methods:-
+hasNext(): Checks if there are more elements.
+next(): Retrieves the next element.
+remove(): Removes the element returned by the last call to next().
+
+
+ Iterator<String> iterator = fruits.iterator();
+        while (iterator.hasNext()) {
+            String fruit = iterator.next();
+            System.out.println(fruit);
+            if (fruit.equals("Banana")) {
+                iterator.remove(); // Safely removes "Banana"
+            }
+        }
+
+---------------------------Iterable Interface-------------------------
+
+
+Iterable interface belongs to the java.lang package. It represents a data structure that can be iterated over.
+The Iterable interface is designed to represent a collection of objects that can be iterated over. It provides a mechanism to obtain an iterator for the collection.
+ The main method in the Iterable interface, which returns an Iterator instance that can be used to traverse the elements of the collection.
+The Iterable interface is a fundamental part of the Java Collections Framework. It represents a collection of objects that can be iterated sequentially. Classes that implement the Iterable interface provide a way to obtain an Iterator for their elements.
+
+There are three ways in which objects of Iterable can be iterated.
+
+Using enhanced for loop(for-each loop)
+Using Iterable forEach loop
+Using Iterator<T> interface
+
+
+-------------------------Comparator Interface------------------------------
+
+The Comparator interface is a part of java.util.package and it is used to define a custom ordering for objects. It is useful when you want to compare objects in multiple ways (e.g., by different fields).
+
+The Comparator interface in Java is used to define a custom order for objects of a class
+A comparator interface is used to order the objects of user-defined classes. 
+A comparator object is capable of comparing two objects of the same class. Following function compare obj1 with obj2.
+
+The Comparator interface in Java is used to define custom ordering of objects. Unlike the Comparable interface, which defines a natural order within a class, Comparator allows for different ways to compare objects, even for classes that do not implement Comparable.
+
+Syntax: 
+
+public int compare(Object obj1, Object obj2):
+
+Methods:
+compare(T o1, T o2):- Description: Compares two objects of type T and returns an integer result. 
+equals(Object obj):-  Checks if this comparator is equal to the specified object.
+Return Type: boolean
+
+---------------------------------Comparable Interface---------------------------------------
+
+The Comparable interface is a part of java.lang package and it is used to define a natural ordering of objects of a class. It is implemented by the class whose objects you want to compare.
+The Comparable interface is used to compare an object of the same class with an instance of that class, it provides ordering of data for objects of the user-defined class. The class has to implement the java.lang.Comparable interface to compare its instance, it provides the compareTo method that takes a parameter of the object of that class. 
+It allows objects of the class to be compared to each other and is primarily used for sorting elements.
+The Comparable interface in Java is used to define the natural ordering of objects in a class. It allows objects of a class to be compared with each other, enabling sorting of collections of these objects.
+
+compareTo(T o):-  Compares the current object with the specified object to determine their order.
+
+
+
+
+
+Feature	             Comparable	                                                Comparator
+Sorting Sequence	      Provides a single sorting sequence (based on one element).	Provides multiple sorting sequences (based on multiple elements).
+Impact on Original Class	Affects the original class; the class is modified.	Does not affect the original class; the class remains unchanged.
+Method Used	Provides the compareTo() method to sort elements.	Provides the compare() method to sort elements.
+Package	          Present in the java.lang package.      	       Present in the java.util package.
+Sorting Method	Can sort list elements using Collections.sort(List).	Can sort list elements using Collections.sort(List, Comparator).
+
+--------------------------------------Generics-------------------------------------------------------------------
+
+Generics :-
+Generics in Java allow you to create classes, interfaces, and methods that operate on types specified by the client code, providing type safety and code reusability without the need to cast objects explicitly.
+
+	 	
+
+--------------------------Thread ---------------------------------------------------
+
+Threads allows a program to operate more efficiently by doing multiple things at the same time.
+Threads can be used to perform complicated tasks in the background without interrupting the main program.
+
+Creating a Thread :-
+There are two ways to create a thread:-
+
+It can be created by extending the Thread class and overriding its run() method:
+
+Another way to create a thread is to implement the Runnable interface:
+
+------------------------------MultiThreading------------------------------------------------
+
+Multithreading in Java is the process of executing multiple threads simultaneously to maximize CPU utilization. Each thread can have its own task.
+Threads are lightweight processes within a program, and Java provides built-in support for multithreading, allowing developers to perform multiple tasks concurrently.
+
+Threads can be configured with a priority number which signifies which order threads are to be run in (Range is 1 – 10).
+MIN_PRIORITY (typically a 1)
+NORM_PRIORITY (defaults to 5)
+MAX_PRIORITY (typically a 10)
+
+Thread Methods :-
+Object methods that threads can use
+notify()
+notifyAll()
+wait()
+
+exmple:-
+In a web browser, multithreading allows each open tab, network request, and JavaScript operation to run independently, ensuring a smooth and responsive experience. The main thread handles the interface, keeping it responsive for user actions like opening or closing tabs. Each tab often runs in its own thread, so if one tab crashes or loads slowly, it doesn’t affect others. A separate network thread manages requests, allowing pages to load concurrently, and JavaScript threads handle dynamic content smoothly. This design lets the browser perform multiple tasks at once, improving speed and stability.
+
+
+
+Life Cycle of Thread--
+
+New: The thread is created but hasn't started yet. It's like preparing a car to start the journey, but the engine isn't on yet.
+
+Runnable: The thread has started and is ready to run. It's like the car engine is on, and it's waiting for the green light to go.
+
+Waiting: The thread is paused, waiting for another thread to finish a task. It's like the car is stopped at a red light, waiting for the light to turn green.
+
+Timed Waiting: The thread is paused for a specific amount of time. It goes back to the runnable state after the time has expired.
+It's like setting a timer while the car waits at a traffic light that changes based on time.
+
+Terminated: The thread has finished its work and stopped running. It's like the car has reached its destination and turned off the engine.
+
+
+
+
+
+The main states are as follows:
+
+New: The thread is created but hasn’t started yet. It’s in the "new" state immediately after instantiation using new Thread().
+
+Thread thread = new Thread();
+
+
+Runnable: Once the thread’s start() method is called, it moves to the "runnable" state. Here, it’s ready to run but may wait in a queue for CPU time if other threads are also runnable.
+
+thread.start();
+
+Blocked: A thread enters the "blocked" state if it’s trying to access a synchronized block or resource currently held by another thread. It remains here until the resource becomes available.
+
+Waiting: A thread moves to the "waiting" state when it’s waiting indefinitely for another thread to perform a specific action. It’s usually put in this state by calling methods like wait(), join(), or park() and remains here until notified by another thread.
+
+Timed Waiting: Similar to "waiting," but the thread will remain in this state for a specified period, after which it automatically moves back to the runnable state. This is triggered by methods like sleep(milliseconds) or wait(milliseconds).
+
+Terminated: A thread reaches the "terminated" state once it has completed execution or has been stopped due to an error. It cannot move to any other state after termination.
+
+
+
+
+-------------------------------Synchronization----------------------------------------------
+
+Synchronization in Java is a mechanism that ensures that only one thread can access a resource or a block of code at a time. This is crucial when multiple threads need to modify shared resources like variables, data structures, or files, preventing data inconsistency and thread interference.
+
+Problem: When two or more threads are trying to access a method or process, a race condition may occur. If one thread is writing data to a file, the other thread may overwrite that data which may cause issues in the program.
+Solution: synchronize the action of multiple threads and make sure that only one thread can access the resource at a given point in time. This is implemented using a concept called monitors. Each object in Java is associated with a monitor, which a thread can lock or unlock. Only one thread at a time may hold a lock on a monitor.
+
+
+
+
+-------------------------------------------------------------------
+Hash set:-A HashSet is a collection that stores elements with no particular order and does not allow duplicates. It uses a hash table for storage.
+key values pairs
+does not have duplicate value
+it contains only one null key and multiple null values
+
+
+Tree set :-TreeSet is a collection that stores elements in a sorted order (ascending by default). It does not allow duplicates.
+
+tree like structure data stored it looks like key value form
+does not have duplicate value
+it doesn't contains  null value
+
+
+
+HashMap:- A HashMap is a map that stores key-value pairs with no particular order. It allows one null key and multiple null values but does not allow duplicate keys.
+duplicate values
+it contains only one null key and multiple null values
+
+TreeMap:-  A TreeMap is a map that stores key-value pairs in sorted order of the keys (ascending by default). It does not allow duplicate keys.
+ordered map
+do not allow null values

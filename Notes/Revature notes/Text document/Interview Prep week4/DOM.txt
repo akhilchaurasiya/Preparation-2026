@@ -1,0 +1,99 @@
+---------------------------------DOM--------------------------------------------
+
+The Document Object Model (DOM) is a programming API for HTML and XML documents. 
+The browser creates a tree-like hierarchical representation of the HTML document, that tree-like structure is known as DOM Structure or a DOM tree.
+The root of the DOM is <html> element.
+
+
+The W3C DOM standard is separated into 3 different parts:
+Core DOM - standard model for all document types
+XML DOM - standard model for XML documents
+HTML DOM - standard model for HTML documents.
+
+---------------------------------HTML DOM-----------------------------------------
+
+The HTML DOM is a standard for how to get, change, add, or delete HTML elements.
+
+In Dom:
+HTML element-object
+position - nodes
+tags - element nodes
+attribute - attribute node
+text - text node
+
+--------------------------------HTML DOM ELements------------------------------------
+
+Element by Id
+Elements by Tag Name
+Elements by Class Name
+Elements by CSS Selectors
+Elements by HTML Object Collections
+
+1) --------Element by Id---------
+
+The getElementById() method returns an element with a specified value  and returns null if the element does not exist.
+
+Any id should be unique, but if two or more elements with rthe same id exist, getElementById() returns the first.
+
+2) ----------Element by Class Name-------
+
+The getElementsByClassName() method returns a collection of elements with a specified class name(s) and returns an HTMLCollection.
+
+HTMLCollection
+
+An HTMLCollection is an array-like collection (list) of HTML elements. The length Property returns the number of elements in the collection. The elements can be accessed by index.
+
+3) ---------Element by Tag Name---------
+
+The getElementsByTagName() method returns a collection of all elements with a specified tag name and returns an HTMLCollection.
+The getElementsByTagName() property is read-only.
+getElementsByTagName("*") returns all elements in the document.
+
+4) ----------Element by CSS Selector-------
+
+If you want to find all HTML elements that matches a specified CSS selector (id, class names, types, attributes, values of attributes, etc), use the querySelectorAll() method.
+
+Example:- var x = document.querySelectorAll("p.intro");
+
+--------------------------------DOM MANIPULATION-------------------------------------
+
+It is done in the 4 steps:
+
+1) Create a DOM element: The createElement() method is used to create a new element and attach it to the DOM tree.
+var elmt = document.createElement('div');
+
+2) Insert an element:The insertBefore() method is used to insert a node before another node as a child node of a parent node.
+
+ 
+3) Removing an element: The removeChild() method is used to remove an element from the DOM tree.
+The replaceChild() method is used to remove an element from the DOM tree and insert a new one in its place.
+
+4) Append or prepend to an element: The appendChild() method is used to add a node to the end of the list of child nodes of a specified parent node.
+
+
+----------------------------------Traversing a DOM-------------------------------------
+
+If we want to do anything with elements and their content then we need to reach their corresponding DOM object, this is know as traversing a DOM.
+Various properties used are:
+document.documentElement property - refers the DOM node of the <html> tag.
+document.head property - refers the DOM node of the <head> tag.
+document.body property - refers the DOM node of theS <body> tag
+S
+3 elements:
+
+1)Parent Node: The parent of any node is the node that is one level above in the DOM tree. 
+There are two properties to get the parent — parentNode and parentElement. 
+The parentNode is most commonly used for traversing the DOM.
+ 
+2)Child Node: The children of a node are the nodes that are one level below it. The properties are listed below:
+
+childNodes property - returns a list of child nodes, including text nodes.
+firstChild property - give access to the first child node.
+lastChild property - give access to the last child node.
+
+3)Sibling Node: Siblings are nodes that are children of the same parent. 
+The siblings of a node are any node on the same tree level in the DOM.
+
+previousElementSibling property - give access to the previous sibling Node, i.e. the node that immediately precedes the specified node.
+nextElementSibling property - give access to the next sibling Node, i.e. the node that immediately precedes or follows the specified node.
+
