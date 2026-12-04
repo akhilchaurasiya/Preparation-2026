@@ -1,0 +1,80 @@
+-----------------------------1. JAR FILE -----------------------------
+
+It stands for java acrchieve. It is a file that package your application , java classes , resources , metadata into one archeive.
+It allow you to run your application without an ID.
+
+Executable Jar File
+
+Normal jar file may contain java classes and resources, but it is not necessarily directly executable.
+In this jar file, it also includes:-
+Application Classes
+Required Libaries
+runtime dependencies
+Springboot Launcher
+embedded web server for web applications.
+Manifest information that identifies how to start the application.
+
+For executable jar file, dependencies are usually stored in BOOT-INF/lib and classes stored in BOOT-INF/classes.
+
+Component									Purpose
+META-INF/MANIFEST.MF		Contains metadata and application startup information
+BOOT-INF/classes/			Contains compiled application code and resources
+BOOT-INF/lib/				Contains runtime dependencies
+Spring Boot Loader			Loads application classes and dependencies and launches the application
+
+Command
+
+Generate jar file :-   mvn clean package
+Generate jar file without tescases :-  mvn clean package -DskipTests   
+(-D sets a property and skipTests instructs the relevant Maven test plugins to skip test execution.)
+
+Run jar file :  java -jar target/your_application_name.jar 
+
+mvn -> It executes maven
+clean -> It removes previous build output, normally from the target folder.
+package -> It executes the build phase up to packaging the application.
+
+
+Note: When you run the command to generate the jar file , so what happens internally:-
+
+1.Clean -> Removes the previous target directory.
+2.Validate -> Checks the project configuration.
+3.Compile -> Compiles Java source files into bytecode (.class files).
+4.Test -> Compiles and executes unit tests using the configured test plugins.
+5.Package -> Packages compiled classes and resources into a JAR file.
+6.Repackage -> The configured Spring Boot Maven plugin creates an executable Spring Boot JAR.
+
+Note: The JAR filename is generally determined by the artifactId and version specified in pom.xml.
+
+<groupId>com.techm</groupId>
+<artifactId>civic-problem-reporting</artifactId>
+<version>0.0.1-SNAPSHOT</version>
+<packaging>jar</packaging>
+
+So, it generates the jar file with name civic-problem-reporting-0.0.1-SNAPSHOT.jar
+
+Note: When you run the jar file, what happens internally:- 
+1.JVM Starts
+2.Reads MANIFEST.MF
+3.Spring Boot Launcher loads classes and dependencies
+4.Executes application main() method
+5.Initializes Spring ApplicationContext
+6.Starts embedded Tomcat and initializes application services
+7.Application ready(http://localhost:8080)
+
+
+Important commands for creating the jar file
+
+Command										Purpose
+mvn package						Builds and packages the application
+mvn clean package				Removes previous build output and creates a fresh package
+mvn clean install				Builds, packages and installs the artifact into the local Maven repository
+mvn clean package -DskipTests	Builds the JAR without executing tests
+mvnw.cmd clean package			Builds using Maven Wrapper on Windows CMD
+./mvnw clean package			Builds using Maven Wrapper in Bash
+java -jar target/app.jar		Runs the executable JAR
+jar tf target/app.jar			Lists the contents of the JAR
+
+
+
+
