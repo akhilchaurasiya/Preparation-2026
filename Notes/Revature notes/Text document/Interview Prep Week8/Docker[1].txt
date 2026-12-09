@@ -13,7 +13,7 @@ docker vs virtual machines:
 
 ****************************************************************************
 
-Docker architecture : 
+Docker architecture : Docker uses a client-server architecture.
 
 - Docker client : The Docker Client is the user interface that allows you to interact with Docker. It sends commands like docker run or docker build to the Docker Daemon (server).
 

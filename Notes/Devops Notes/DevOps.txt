@@ -25,7 +25,7 @@ Spring Boot Loader			Loads application classes and dependencies and launches the
 Command
 
 Generate jar file :-   mvn clean package
-Generate jar file without tescases :-  mvn clean package -DskipTests   
+Generate jar file without testcases :-  mvn clean package -DskipTests   
 (-D sets a property and skipTests instructs the relevant Maven test plugins to skip test execution.)
 
 Run jar file :  java -jar target/your_application_name.jar 
@@ -74,6 +74,691 @@ mvnw.cmd clean package			Builds using Maven Wrapper on Windows CMD
 ./mvnw clean package			Builds using Maven Wrapper in Bash
 java -jar target/app.jar		Runs the executable JAR
 jar tf target/app.jar			Lists the contents of the JAR
+
+
+
+
+----------------------------2.WAR FILE ------------------------------------
+
+It stand for Web Application Archeive. It is a zip-based archieve format that is used to package your application, including compiled class, dependencies,
+JSP files, HTML files and configuration files for deployment to a compatible web container or application server. 
+
+What are Maven coordinates (GAV)?
+GAV stands for:
+- G — Group ID
+- A — Artifact ID
+- V — Version
+
+
+Testing:-
+
+# Execute unit tests
+mvn test
+
+# Fresh test execution
+mvn clean test
+
+# Execute a specific test class
+mvn test -Dtest=UserServiceTest
+
+# Execute tests and create JAR
+mvn clean package
+
+# Build and perform configured verification
+mvn clean verify
+
+# Skip test execution
+mvn clean package -DskipTests
+
+
+
+
+------------------------------3 .env file-----------------------------------------
+
+A .env file is a plain-text file containing named configuration values in key-value format, commonly used by tools
+such as Docker Compose to supply environment-specific configuration.
+
+
+-------------------------------4  .env.example--------------------------------------
+
+Suppose you upload your project to GitHub.
+
+You should not upload your real .env file because it may contain sensitive credentials.
+
+But how will another developer know which environment variables are required?
+
+For this purpose, we create a .env.example file.
+This file contains placeholders or safe sample values rather than real secrets.
+
+Note: How can the developer use it
+cp .env.example .env
+The developer then replaces the sample values with their own configuration.
+
+
+
+--------------------------------5.  Github Secrets-------------------------------------
+
+GitHub Actions Secrets allow you to securely store sensitive values for use in GitHub Actions workflows.
+
+
+
+
+
+
+
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+----------------Physical Server------------------
+A physical server is an actual computer containing hardware resources such as CPU, RAM, storage and network interfaces, designed to provide services to other computers.
+Your laptop and a physical server share many fundamental computing components.
+
+
+----------------Virtualization-----------------------
+Virtualization is a technology that enables multiple virtual computing environments to run on a single physical machine by abstracting its hardware resources.
+
+
+------------------Hypervisor------------------------
+A hypervisor is software or firmware that creates, runs and manages virtual machines by providing them with virtualized hardware resources.
+
+
+
+-----------------Kernel-------------------------
+
+The kernel is the core component of an operating system that manages hardware resources, memory, processes, networking, filesystems and communication between software and hardware.
+
+
+
+
+--------------------Docker-------------------
+
+Docker is an open-source containerization platform that enables developers to package applications along with their required runtime,
+libraries, dependencies and configuration defaults into portable images and execute them in isolated environments called containers.
+									Or
+Docker is an open-source containerization platform that allows developers to build, package, ship, and run applications along
+ with their dependencies in isolated environments called containers.
+ 
+ Docker allows us to package our Spring Boot application together with:
+- Java runtime.
+- Executable JAR.
+- Required operating system libraries.
+- Application startup instructions.
+- Necessary supporting files.
+
+
+
+-------------Containerization---------------------------
+
+Containerization is the process of packaging an application along with its required dependencies, libraries, and runtime environment into an isolated unit called a container.
+
+It ensures that the application runs consistently across different computing environments.
+
+Note:- Docker vs Containerization:
+- Containerization: A concept or technique.
+- Docker: A platform used to implement containerization.
+
+
+
+
+Note:-
+
+Docker Container: A lightweight, isolated environment that runs an application along with its dependencies while sharing the host operating system's kernel.
+
+Virtual Machine (VM): A virtual computer that has its own operating system, virtual CPU, RAM, and storage, and runs on a physical machine using a hypervisor.
+
+
+
+Docker Architecture:-
+Docker uses a client-server architecture.
+
+Component				Responsibility
+Docker Client	 	Accepts Docker commands from the user
+Docker API			Enables communication between client and daemon
+Docker Daemon		Manages Docker resources
+Docker Host			Machine on which Docker Engine runs
+Docker Image		Read-only application template
+Docker Container	Isolated running instance of an image
+Docker Registry		Stores and distributes Docker images
+containerd			Manages container lifecycle
+runc				Creates and starts isolated container processes
+
+
+1. Docker Client :- Docker Client is the command line  interface through which you interact with Docker.
+
+Whenever you execute commands in Git Bash, such as:
+docker build -t employee-app .
+docker images
+docker ps
+docker run employee-app
+
+You are interacting with the Docker Client.
+
+The Docker Client does not directly create or run containers. It sends requests to the Docker Daemon using the Docker API.
+User → Docker CLI → Docker API → Docker Daemon
+
+
+Check your Docker client and server versions:
+docker version
+
+You will see separate sections for Client and Server.
+
+
+
+2.Docker Daemon:-
+The Docker Daemon is a background service called dockerd.
+
+It is responsible for managing:
+- Docker images and containers
+- Docker networks
+- Docker volumes
+- Image builds and downloads
+- Container lifecycle operations
+For example, when you execute:
+docker stop employee-app
+
+
+The client sends a request to the daemon, which coordinates stopping the container.
+
+Check Docker Engine information:
+docker info
+
+
+3. Docker host :-
+The Docker Host is the machine or environment where Docker Engine runs.
+
+In your case:
+Environment	Docker Host
+Local development	Linux environment managed by Docker Desktop on Windows
+Cloud deployment	AWS EC2 Linux instance
+
+The host provides CPU, RAM, storage, networking and the operating system kernel that containers use.
+
+
+
+4. Docker Images:- 
+A Docker image is a read-only template containing everything needed to run an application, apart from the host kernel and any external services or configuration it requires.
+Docker image layer architecture:
+Container writable layer
+Application layer
+Java runtime layer
+System libaries
+base images filesystems
+
+Docker images are built using layers. Filesystem-changing instructions such as RUN and COPY generally create filesystem layers.
+
+
+Consider your Dockerfile's final stage:
+
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.war app.war
+
+EXPOSE 8081
+
+ENTRYPOINT ["java", "-jar", "app.war"]
+
+
+Instruction	Responsibility
+FROM	Specifies the base image
+WORKDIR	Sets the working directory
+COPY	Copies your WAR into the image
+EXPOSE	Documents the application port
+ENTRYPOINT	Defines the startup command
+
+
+
+build docker images:-
+
+docker build -t civic-app:1.0 .
+
+
+docker		Docker CLI
+build		Builds a Docker image
+-t	    	Specifies an image name and optionally a tag
+civic-app	Image name
+1.0			Image tag
+.			Current directory as the build context
+
+
+
+docker run -d -p 8081:8080 employee-image
+
+- Left port (8081): Your host machine's port (laptop or EC2).
+- Right port (8080): The port on which your application runs inside the container.
+
+When you execute this command:
+- Docker creates and starts the container.
+- The application runs in the background.
+- Docker returns the container ID.
+- Your terminal becomes available immediately.
+- You can execute other commands while your application continues running.
+
+Even if you close your Git Bash terminal, the detached container continues running, provided Docker Engine and the host machine remain running.
+
+
+
+
+
+
+5. Docker Container:-
+A Docker container is an isolated instance of a Docker image.
+
+Think of an image as a Java class and containers as objects created from that class.
+
+A Docker container is an isolated instance created from a Docker image, with its own runtime configuration and writable filesystem layer.
+
+An image is a template. A container is an instance created from that template.
+
+
+LifeCycle:-
+State			Meaning
+Created		Container exists but has not started
+Running		Main application process is executing
+Paused		Container processes are temporarily suspended
+Exited		Main application process has stopped
+Restarting	Docker is attempting to restart the container
+Removed		Container has been deleted
+
+
+
+
+
+6. Docker Registry:-
+
+A Docker Registry is a service that stores Docker images.
+
+Examples include Docker Hub, GitHub Container Registry (GHCR) and Amazon Elastic Container Registry (ECR).
+
+
+
+
+Note:- What happens internally when you execute docker run?
+Suppose you execute:
+docker run -d --name employee-app -p 8081:8081 employee-app
+
+
+The following operations happen internally:
+1. Docker Client receives your command.
+2. Client sends a request to the Docker Daemon through the API.
+3. Docker checks whether the required image exists locally.
+4. If unavailable, Docker attempts to pull it from a registry.
+5. Docker creates a writable container layer.
+6. Docker configures networking, port mapping and requested mounts.
+7. containerd coordinates container creation using the runtime.
+8. Namespaces and cgroups are configured.
+9. The application startup command is executed.
+10. Spring Boot starts embedded Tomcat on port 8081, assuming the application configuration and database connection are valid.
+
+
+
+
+
+14. How does Docker provide isolation?
+Linux containers rely on operating system features, particularly namespaces and control groups.
+Technology	Responsibility
+Namespaces	Isolate processes, networking, mounts and other system resources
+Cgroups	Track and control resource usage such as CPU and memory
+
+
+Namespaces
+Namespaces allow a container to have its own isolated view of certain system resources.
+
+For example, a container can see its own processes and network interfaces without seeing everything running on the host.
+Cgroups
+Cgroups allow resource usage to be measured and limited.
+
+For example:
+docker run -d \
+  --name limited-nginx \
+  --memory=512m \
+  --cpus=1.0 \
+  nginx
+
+
+Here, the container has a configured memory limit of 512 MiB and a CPU quota equivalent to one CPU.
+
+Containers share the kernel, so container isolation should not be treated as identical to virtual machine isolation.
+
+				Or
+
+How does Docker actually provide isolation?
+Docker uses features already available in the Linux operating system kernel.
+
+There are three important concepts:
+A. Namespaces — Visibility isolation
+Namespaces determine what a container can see and access.
+
+Suppose your host machine has 100 running processes.
+
+Container A may see only its own 5 processes, while Container B may see only its own 3 processes.
+
+Container A normally cannot see Container B's processes.
+
+However, the host operating system can see processes belonging to both containers.
+
+Different types of namespaces:
+Namespace	What it isolates
+PID	Processes
+NET	Network interfaces, IP addresses and ports
+MNT	Filesystem mounts
+UTS	Hostname
+IPC	Inter-process communication
+USER	User and group IDs, when configured
+
+B. Cgroups — Resource control
+Cgroups stands for Control Groups.
+
+Suppose your EC2 instance has 8 GB RAM and 4 CPUs.
+
+What if one application starts consuming all the available memory? Other applications could become slow or stop working.
+
+Docker uses cgroups to control resource consumption when limits are configured.
+Understand resource limits practically
+Example host: 8 GB RAM and 4 CPUsContainer memory limit
+
+2 GB
+2 GB
+Container CPU limit
+
+1 CPU
+1
+
+docker run -d \
+  --memory="2g" \
+  --cpus="1" \
+  --name employee-app \
+  employee-image
+ Copy command
+These are resource limits, not reserved resources. The command illustrates resource configuration; your actual application also needs its database configuration.
+By default, Docker containers do not have explicit CPU and memory limits. You can configure them according to your requirements.
+C. Layered filesystem — File isolation
+Suppose you create two containers from the same Docker image.
+
+Both containers share the read-only image layers, but each gets its own writable layer.
+Separate writable layers on top of shared read-only image layers.
+If you create a file inside Container A, it will not automatically appear inside Container B unless you explicitly configure shared storage, such as a volume.
+
+
+
+
+
+
+
+
+
+Docker Engine:-
+
+Docker Engine is the core containerization technology used to build and run containers.
+
+Its main components include the daemon, API and command-line interface, along with underlying container runtime components.
+What are containerd and runc?
+Component	Responsibility
+Docker CLI	Accepts user commands
+dockerd	Coordinates Docker operations
+containerd	Manages low-level container lifecycle operations
+runc	Creates and starts containers according to OCI runtime specifications
+Linux kernel	Enforces process isolation and resource management
+
+A simplified internal flow is:
+Docker CLI
+    ↓
+Docker Daemon
+    ↓
+containerd
+    ↓
+runc
+    ↓
+Linux kernel
+    ↓
+Application process
+
+
+For Java backend interviews, understanding this conceptual flow is generally sufficient.
+
+
+
+
+
+
+
+Commands:- 
+docker --version				Check installed CLI version
+docker version					Check client and server versions
+docker info						Inspect Docker system information
+docker context ls				Display available Docker contexts
+docker context show				Display the active Docker context
+docker run container_name  		Run your container
+docker images					check your images present it locally
+docker ps 						check running container
+docker ps -a 					to view stopped container
+docker run nginx				Creates a new container from an image and starts it.
+docker start existing-container Starts an existing stopped container
+docker images 					show created image
+docker image ls 				show the list of created image
+docker build -t civic-app:1.0 .		Build an image
+docker build --pull -t civic-app:1.0 .   check for updated base images
+docker stop civic-container					Stop a container
+docker start civic-container				Start a stopped container
+docker restart civic-container				Restart a container
+docker pause civic-container				Pause a container
+docker kill civic-container					Forcefully terminate a container
+docker rm civic-container					Removed a stopped container
+docker rmi civic-app:1.0					Remove an image
+
+
+Note:-	docker run = docker create + docker start
+
+
+
+
+
+
+
+
+
+-------------------DockerFile-----------------------------
+
+A Dockerfile is a plain-text file containing a sequence of instructions that describes how Docker should build an application image.
+
+It defines the base environment, required files, dependencies, working directory and startup behavior.
+
+
+Important Dockerfile instructions
+Instruction						Purpose
+FROM					Specifies a base image or new build stage
+WORKDIR					Sets the working directory
+COPY					Copies files into the image
+ADD						Copies files with additional capabilities
+RUN						Executes commands during image building
+CMD						Defines default runtime command or arguments
+ENTRYPOINT				Defines the default container executable
+EXPOSE					Documents the intended container listening port
+ENV						Sets environment variables
+ARG						Defines build-time variables
+USER					Specifies the user executing subsequent instructions and runtime process
+LABEL					Adds image metadata
+HEALTHCHECK				Defines a container health test
+VOLUME					Declares a volume mount point
+SHELL					Changes the shell used for shell-form instructions
+
+
+
+Single Stage Dockerfile:-
+
+
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY target/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+
+The FROM instruction specifies the base image.
+
+Here:
+Part	Meaning
+eclipse-temurin	Image repository name
+:	Separates image name and tag
+17-jre	Image tag containing Java 17 runtime
+
+
+WORKDIR /app:-
+This sets /app as the working directory inside the image for subsequent applicable instructions and the container's default working directory.
+If the directory does not exist, Docker creates it.
+
+
+- target/*.jar refers to the JAR inside the build context.
+- app.jar is the destination filename, relative to /app.
+
+
+This declares that the application inside the container is intended to listen on port 8080.
+However, it does not publish or open that port on your host machine.
+You must use port publishing when starting the container if you want to access it from the host browser.
+
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+This defines the default executable command that will start when a container is launched from this image.
+
+
+
+
+
+
+
+
+-------------------------------.DockerIgnore-----------------------------------
+
+A .dockerignore file specifies files and directories that should be excluded from the Docker build context.
+
+
+.git
+.github
+.settings
+.classpath
+.project
+
+.env
+.env.*
+*.pem
+*.p12
+*.log
+
+src/
+
+
+When you execute:
+docker build -t civic-app:1.0 .
+
+The final dot represents the build context, which is the current directory in this example.
+Docker's builder receives or accesses the relevant contents of this context.
+
+
+
+------------------------------------------------------------------------
+
+
+
+
+--------------Port------------------------------
+
+A network port is a numerical identifier used to distinguish communication endpoints associated with network services on a computer.
+
+Common ports:
+Port	Common service
+22	SSH
+80	HTTP
+443	HTTPS
+3306	MySQL
+5432	PostgreSQL
+8080	Spring Boot or other web applications
+6379	Redis
+
+
+
+
+
+
+
+
+
+---------------MultiStage docker file-----------------------------------------
+
+A multi-stage Dockerfile uses multiple FROM instructions to divide the image build into separate stages, allowing required artifacts to be copied into the final image while leaving unnecessary build tools and files behind.
+
+For Java applications, we generally use:
+- Build stage: JDK, Maven, source code and build dependencies.
+- Runtime stage: JRE and executable JAR.
+
+
+# Stage 1: Build the application
+FROM maven:3.9-eclipse-temurin-17 AS build
+
+WORKDIR /app
+
+COPY pom.xml .
+
+RUN mvn -B dependency:go-offline
+
+COPY src ./src
+
+RUN mvn -B clean package
+
+
+# Stage 2: Run the application
+FROM eclipse-temurin:17-jre
+
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
+
+
+mvn	Maven command
+-B	Batch mode, useful for non-interactive builds
+dependency:go-offline	Attempts to resolve dependencies and plugins in advance
+
+Part	Meaning
+COPY	Copy an artifact
+--from=build	Use the stage named build as the source
+/app/target/*.jar	Source JAR inside the build stage
+app.jar	Destination filename inside the runtime stage
+
+
+
+
+
+
+
+
+
+------------------
+The docker exec command executes an additional command inside an existing running container.
+Open a shell inside the container
+docker exec -it civic-container sh
+
+Part	Meaning
+exec	Executes a command inside a running container
+-i	Keeps standard input open
+-t	Allocates a pseudo-terminal
+civic-container	Container name
+sh	Shell program
+
+
+
 
 
 

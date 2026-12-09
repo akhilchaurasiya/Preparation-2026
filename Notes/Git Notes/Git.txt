@@ -99,7 +99,7 @@ Commands:-
   The branch, staging area and tracked working files are reset to the previous commit.  ->  git reset --hard HEAD~1
 
 Git Merge
-Git merge is an operation that integrates changes from one development history into another.
+Git merge is an operation that integrates changes from one development history into another (branch history).
 git merge branch_name
 
 Git Reset :
