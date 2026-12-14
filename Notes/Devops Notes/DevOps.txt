@@ -562,6 +562,160 @@ Note:-	docker run = docker create + docker start
 
 
 
+
+---------------------Docker Volume-----------------------------------
+
+A Docker Volume is a persistent storage mechanism managed by Docker that exists independently of a container's lifecycle.
+
+Why do we need Docker Volume?
+Suppose you are running MySQL inside a Docker container. Your application stores employee information in that database.
+
+By default, data written to a container's writable layer is lost when the container is removed. To prevent this, we use Docker Volumes.
+
+
+Step 1: Create a volume
+docker volume create mysql-data
+
+Here, mysql-data is the volume name.
+
+Step 2: Attach the volume to a container
+docker run -d \
+  --name mysql-db \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -e MYSQL_DATABASE=employee2026 \
+  -v mysql-data:/var/lib/mysql \
+  mysql:8.0
+
+
+Whenever MySQL stores data in /var/lib/mysql, that data is stored in the mounted Docker Volume.
+
+Even if you delete the container and create another container using the same volume, you can access your previous data.
+
+
+
+
+
+
+
+
+----------------------------Dcoker Network----------------------------------
+
+Docker Network is a networking mechanism that enables communication between containers and external systems.
+A Docker Network allows containers to communicate with each other and, depending on the network configuration, with external systems.
+
+
+Why do we need Docker Network?
+Suppose you have your Employee Management System deployed using two containers:
+- Spring Boot application container
+- MySQL database container
+Your Spring Boot application needs to communicate with the MySQL container. For this, we can use a Docker Network.
+
+
+Step 1: Create a network
+docker network create employee-network
+
+
+Step 2: Run MySQL inside the network
+docker run -d \
+  --name mysql-db \
+  --network employee-network \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -e MYSQL_DATABASE=employee2026 \
+  -v mysql-data:/var/lib/mysql \
+  mysql:8.0
+
+
+Step 3: Run Spring Boot inside the same network
+docker run -d \
+  --name employee-app \
+  --network employee-network \
+  -p 8080:8080 \
+  -e DB_URL=jdbc:mysql://mysql-db:3306/employee2026 \
+  -e DB_USERNAME=root \
+  -e DB_PASSWORD=root \
+  employee-app:latest
+  
+  
+  
+  
+  
+  
+  
+
+
+
+
+------------------------------Docker Compose-----------------------------
+
+Docker Compose is a tool used to define and manage multi-container applications. It simplifies deployment by managing containers, networks, volumes
+and environment variables through a single YAML configuration file.
+
+Currently, we are manually creating a volume, creating a network, starting MySQL and starting Spring Boot using separate commands.
+
+With Docker Compose, we can define all these configurations inside a single compose.yml file and start the entire application using just one command:
+
+
+Instead of executing all the previous commands, we define everything inside a single compose.yml file.
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: employee2026
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  employee-app:
+    image: employee-app:latest
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://mysql-db:3306/employee2026
+      DB_USERNAME: root
+      DB_PASSWORD: root
+
+volumes:
+  mysql-data:
+  
+  
+ 
+Note:-
+ 
+ Now execute just one command:
+docker compose up -d
+
+
+Docker Compose automatically creates the default network, creates the volume and starts both containers.
+For a real deployment, use secure credentials instead of hardcoded passwords and configure MySQL health checks so Spring Boot can connect when the database is ready.
+  
+
+
+Command							Purpose
+docker compose up -d			Create and start all services
+docker compose down				Remove service containers and project networks
+docker compose stop				Stop all services
+docker compose start			Start existing service containers
+docker compose logs				Display logs
+docker compose ps				Display service containers
+docker compose up -d --build	Build configured images and start services
+  
+  
+  
+  
+Simply remember:
+- Docker Container → Runs the application.
+- Docker Volume → Persists the data.
+- Docker Network → Connects the containers.
+- Docker Compose → Manages all of them together.
+
+
+
+
+
+
+
+
 -------------------DockerFile-----------------------------
 
 A Dockerfile is a plain-text file containing a sequence of instructions that describes how Docker should build an application image.
@@ -694,7 +848,8 @@ Port	Common service
 
 ---------------MultiStage docker file-----------------------------------------
 
-A multi-stage Dockerfile uses multiple FROM instructions to divide the image build into separate stages, allowing required artifacts to be copied into the final image while leaving unnecessary build tools and files behind.
+A multi-stage Dockerfile uses multiple FROM instructions to divide the image build into separate stages, allowing required artifacts to be copied into the final image
+ while leaving unnecessary build tools and files behind.
 
 For Java applications, we generally use:
 - Build stage: JDK, Maven, source code and build dependencies.
