@@ -1,3 +1,4 @@
+
 ----------------------JDBC---------------------------
 
 JDBC is a JAVA API used in java that allow java to interact with the database;

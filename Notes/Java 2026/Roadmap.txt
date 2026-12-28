@@ -1,0 +1,713 @@
+----------------------------------------ROADMAP---------------------------------------
+
+
+Phase 1: Core Java-------------------------
+Module 1: Java fundamentals and internal working
+- Introduction to Java and its features
+- JDK, JRE and JVM
+- Java compilation and execution process
+- Compiler vs interpreter
+- Bytecode and machine code
+- JIT compiler
+- ClassLoader and class loading process
+- Main method and its internal execution
+- Variables, data types and operators
+- Primitive vs reference types
+- Wrapper classes
+- Autoboxing and unboxing
+- Type casting
+- Java pass-by-value
+- Stack and heap memory introduction
+
+
+Module 2: Object-Oriented Programming (OOP)
+- Class and object
+- Object creation and initialization
+- Constructors and constructor chaining
+- Encapsulation
+- Abstraction
+- Inheritance
+- Polymorphism
+- Method overloading and overriding
+- Compile-time vs runtime polymorphism
+- Abstract class vs interface
+- Default and static interface methods
+- this and super
+- static, final and access modifiers
+- Association, aggregation and composition
+- IS-A and HAS-A relationships
+- Inner and nested classes
+- Immutable classes
+- SOLID principles
+
+
+Module 3: Strings, arrays and Java utility concepts
+- String internal working
+- String Constant Pool
+- String immutability
+- == vs equals()
+- String vs StringBuilder vs StringBuffer
+- One-dimensional and multidimensional arrays
+- Arrays utility class
+- Enum
+- Java records
+- Varargs
+- Date and Time API
+- Object class methods
+- equals() and hashCode() contract
+- Shallow copy vs deep copy
+
+
+Module 4: Exception handling
+- Exception hierarchy
+- Exception vs Error
+- Checked vs unchecked exceptions
+- try, catch and finally
+- throw vs throws
+- Custom exceptions
+- Try-with-resources
+- Multiple catch blocks
+- Exception propagation
+- Exception handling best practices
+- Real-world exception handling in service layers
+
+
+
+Phase 2: Advanced Java-------------------------------
+
+
+Module 5: Java Collections Framework
+This is one of the most important topics for Java interviews.
+Map is separate from the Collection interface hierarchy.
+Topics:
+- Collection vs Collections
+- List, Set, Queue, Deque and Map
+- ArrayList and LinkedList internal working
+- HashMap internal working
+- Hashing, buckets and collision handling
+- HashSet internal working
+- TreeMap and TreeSet
+- Comparable vs Comparator
+- Iterator and ListIterator
+- Fail-fast and weakly consistent iterators
+- ConcurrentHashMap
+- Collections time complexity
+- Choosing the correct collection for a requirement
+
+
+Module 6: Generics, Java 8 and modern Java features
+- Generic classes and methods
+- Bounded types and wildcards
+- Type erasure
+- Lambda expressions
+- Functional interfaces
+- Predicate, Function, Consumer and Supplier
+- Method references
+- Stream API
+- Intermediate and terminal operations
+- map() vs flatMap()
+- filter(), reduce() and collect()
+- Grouping and partitioning
+- Parallel streams
+- Optional
+- Java 9–17 important features
+- Java 21 features, including virtual threads
+- Pattern matching and sealed classes
+We will also solve practical Stream API coding questions frequently used in interviews.
+
+
+Module 7: Multithreading and concurrency
+- Process vs thread
+- Thread lifecycle
+- Creating threads
+- Runnable vs Callable
+- Synchronization
+- Race conditions
+- Critical sections
+- Deadlock, starvation and livelock
+- volatile keyword
+- Atomic variables
+- Java Memory Model
+- Locks and ReentrantLock
+- ExecutorService
+- Thread pools
+- Future and CompletableFuture
+- Concurrent collections
+- BlockingQueue
+- CountDownLatch and Semaphore
+- Virtual threads
+- Asynchronous programming in Spring Boot
+
+
+Module 8: JVM internals and memory management
+- JVM architecture
+- ClassLoader subsystem
+- Execution engine
+- Runtime data areas
+- Heap and stack
+- Metaspace
+- Program Counter
+- Native method stack
+- Garbage collection
+- Young and old generations
+- GC roots
+- Strong, weak, soft and phantom references
+- Memory leaks
+- OutOfMemoryError
+- StackOverflowError
+- JIT optimization
+- JVM tuning fundamentals
+- Java profiling and thread dumps
+
+
+Phase 3: Data Structures and Algorithms----------------------------------
+
+
+Module 9: Complete DSA preparation using Java
+We will learn how data structures work internally before relying on predefined Java Collection methods.
+Topic	What we will practice
+Complexity	Big O, time and space complexity
+Arrays	Searching, sorting, prefix sums
+Strings	Anagrams, palindrome, frequency counting
+Linked List	Creation, insertion, deletion, reversal
+Stack	Implementation, brackets, monotonic stack
+Queue	Implementation, deque, priority queue
+Hashing	Frequency maps, duplicates, two sum
+Searching	Linear and binary search
+Sorting	Bubble, selection, insertion, merge, quick sort
+Recursion	Base case, recursive calls, call stack
+Backtracking	Subsets, permutations, combinations
+Trees	Binary trees, BST, traversals
+Heap	Min heap, max heap, top K problems
+Graph	BFS, DFS, shortest paths
+Greedy	Intervals and optimization problems
+Dynamic Programming	Memoization and tabulation
+Bit manipulation	Bitwise operations and common patterns
+Important problem-solving patterns
+- Two pointers
+- Sliding window
+- Fast and slow pointers
+- Prefix sum
+- Binary search on answer
+- Monotonic stack
+- Top K elements
+- Merge intervals
+- BFS and DFS
+- Recursion and backtracking
+We will target the commonly asked easy and medium-level problems first, followed by advanced problems.
+
+
+Phase 4: Database and Persistence-----------------------------
+
+
+Module 10: SQL and MySQL
+- Database and DBMS
+- RDBMS
+- Tables, rows and columns
+- Primary, foreign, candidate and composite keys
+- Constraints
+- DDL, DML, DQL, DCL and TCL
+- SQL joins
+- Subqueries and correlated subqueries
+- Aggregate functions
+- GROUP BY and HAVING
+- Views
+- Common Table Expressions (CTE)
+- Window functions
+- Indexes and internal working
+- Normalization and denormalization
+- ACID properties
+- Transactions
+- Transaction isolation levels
+- Dirty reads, non-repeatable reads and phantom reads
+- Database locking and deadlocks
+- Stored procedures and triggers
+- Query optimization
+- Execution plans using EXPLAIN
+- Database connection pooling
+
+
+Module 11: JDBC
+- What is JDBC?
+- JDBC architecture
+- JDBC drivers
+- Database connection
+- DriverManager and DataSource
+- Statement vs PreparedStatement
+- CallableStatement
+- ResultSet
+- SQL injection prevention
+- Batch processing
+- Transaction management
+- Connection pooling
+- JDBC limitations
+- Spring JdbcTemplate
+
+
+Module 12: Hibernate, ORM and JPA
+- ORM fundamentals
+- Hibernate vs JPA
+- Entity lifecycle
+- Transient, persistent, detached and removed states
+- EntityManager
+- Session and SessionFactory
+- Persistence context
+- First-level and second-level cache
+- Dirty checking
+- One-to-One relationship
+- One-to-Many relationship
+- Many-to-One relationship
+- Many-to-Many relationship
+- Owning and inverse sides
+- mappedBy and JoinColumn
+- Lazy vs eager loading
+- Cascade types
+- Orphan removal
+- JPQL and HQL
+- Native SQL queries
+- N+1 query problem
+- Fetch joins and entity graphs
+- Optimistic and pessimistic locking
+- Hibernate batch processing
+- Transaction management
+
+
+
+Phase 5: Spring and Spring Boot--------------------------------------
+
+
+This will be the most important phase for your Java Backend Developer preparation.
+Module 13: Spring Framework and Spring Core
+- Why Spring was introduced
+- Problems with traditional Java applications
+- Coupling and cohesion
+- Tight coupling vs loose coupling
+- Inversion of Control (IoC)
+- Dependency Injection (DI)
+- IoC container
+- BeanFactory vs ApplicationContext
+- Spring beans
+- Bean lifecycle
+- Bean scopes
+- Constructor, setter and field injection
+- @Component, @Service and @Repository
+- @Autowired
+- @Qualifier and @Primary
+- @Bean and @Configuration
+- Component scanning
+- Circular dependency
+- Spring AOP
+- Aspect, advice, pointcut and join point
+- Spring proxies
+
+
+Module 14: Spring Boot
+- Spring vs Spring Boot
+- Spring Boot architecture
+- Spring Boot starters
+- Auto-configuration
+- @SpringBootApplication internal working
+- Embedded Tomcat
+- Spring Initializr
+- Application startup lifecycle
+- ApplicationRunner and CommandLineRunner
+- Application properties and YAML
+- Profiles
+- Conditional annotations
+- ConfigurationProperties
+- Spring Boot Actuator
+- Logging
+- Developer tools
+- Layered architecture
+- Clean project structure
+
+
+Module 15: Spring MVC and REST APIs
+Client
+Browser, Postman or frontend
+
+
+Embedded Tomcat
+Receives HTTP request
+
+
+Filters and security chain
+Authentication and authorization
+
+
+DispatcherServlet
+Front controller
+
+
+Controller
+Handles API request
+
+
+Service
+Business logic
+
+
+Repository
+Database interaction
+
+
+Database
+MySQL
+
+
+The response travels back through the relevant application layers to the client.
+Topics:
+- Client-server architecture
+- HTTP request and response
+- HTTP methods
+- HTTP status codes
+- HTTP headers
+- REST architecture
+- REST constraints
+- REST vs SOAP
+- Statelessness
+- DispatcherServlet internal working
+- @Controller vs @RestController
+- @RequestMapping
+- GET, POST, PUT, PATCH and DELETE
+- RequestBody, PathVariable and RequestParam
+- ResponseEntity
+- DTOs
+- Entity-to-DTO mapping
+- Bean validation
+- Global exception handling
+- Pagination and sorting
+- API versioning
+- Idempotency
+- Content negotiation
+- Swagger and OpenAPI
+- Filters vs interceptors
+- CORS
+- REST API best practices
+
+
+Module 16: Spring Data JPA and Transactions
+- Repository architecture
+- CrudRepository vs JpaRepository
+- Derived query methods
+- Custom queries using @Query
+- JPQL and native SQL
+- Projections
+- Specifications
+- Pagination
+- Auditing
+- @Transactional internal working
+- Transaction propagation
+- Transaction isolation
+- Transaction rollback rules
+- Read-only transactions
+- Spring transaction proxies
+- Self-invocation problem
+- Managing concurrent database updates
+
+
+Module 17: Spring Security
+Incoming request
+Username/password or token
+SecurityFilterChain
+Security filters process the request
+Authentication
+Verify user identity
+SecurityContext
+Store authenticated identity
+Authorization
+Verify roles and permissions
+Controller
+Access protected functionality
+
+Topics:
+- Authentication vs authorization
+- Spring Security architecture
+- SecurityFilterChain
+- AuthenticationManager
+- AuthenticationProvider
+- UserDetails and UserDetailsService
+- PasswordEncoder and BCrypt
+- SecurityContextHolder
+- Session-based authentication
+- Cookies
+- Basic authentication
+- JWT-based authentication
+- Access token and refresh token
+- JWT validation
+- Stateless authentication
+- Role-based access control
+- Method-level security
+- @PreAuthorize
+- CSRF and CORS
+- OAuth 2.0
+- OpenID Connect
+- OAuth 2.0 Resource Server
+- Common web security vulnerabilities
+- Securing microservices
+We will implement authentication and authorization ourselves instead of only copying generated code.
+
+
+Module 18: Application testing and code quality
+We have already covered the fundamentals of JUnit and Mockito, so this time we will focus on practical backend testing.
+- Unit testing
+- Integration testing
+- JUnit lifecycle and assertions
+- Mockito
+- Mock vs Spy
+- Stubbing and verification
+- Testing service layers
+- MockMvc
+- @WebMvcTest
+- @DataJpaTest
+- @SpringBootTest
+- Testcontainers
+- API testing using Postman
+- Test coverage and JaCoCo
+- Clean code practices
+- SonarQube fundamentals
+
+
+Phase 6: Advanced Backend Development-----------------------------------------
+
+
+Module 19: Microservices architecture
+- Monolithic architecture
+- Modular monolith
+- Microservices architecture
+- Monolith vs microservices
+- Advantages and challenges
+- Service decomposition
+- Domain-driven design fundamentals
+- Database per service
+- Synchronous communication
+- Asynchronous communication
+- REST-based service communication
+- OpenFeign and HTTP clients
+- Service discovery
+- Eureka
+- API Gateway
+- Spring Cloud Gateway
+- Centralized configuration
+- Load balancing
+- Resilience4j
+- Circuit breaker
+- Retry and timeout
+- Rate limiting
+- Bulkhead pattern
+- Distributed tracing
+- Distributed transactions
+- Saga pattern
+- Transactional outbox pattern
+- Event-driven architecture
+
+
+Module 20: Apache Kafka and messaging
+Order Service
+Producer publishes OrderCreated event
+Apache Kafka
+Topic: order-eventsPartition 0
+
+
+Partition 1
+
+
+Partition 2
+
+
+
+
+Payment
+Consumer service
+
+Inventory
+Consumer service
+
+Notification
+Consumer service
+
+
+
+Topics:
+- Message queues
+- Kafka architecture
+- Producer and consumer
+- Broker
+- Topics and partitions
+- Offsets
+- Consumer groups
+- Replication
+- Kafka message ordering
+- Delivery semantics
+- Serialization and deserialization
+- Retry and dead-letter topics
+- Idempotent consumers
+- Kafka integration with Spring Boot
+- Kafka vs RabbitMQ
+
+
+Module 21: Redis and caching
+- What is caching?
+- Why caching improves performance
+- Redis fundamentals
+- In-memory storage
+- Redis data types
+- TTL and expiration
+- Cache-aside pattern
+- Write-through and write-behind
+- Cache eviction
+- Cache invalidation
+- Spring Cache
+- @Cacheable
+- @CachePut
+- @CacheEvict
+- Distributed caching
+- Cache penetration
+- Cache stampede
+- Redis-based rate limiting
+- Distributed session management
+
+
+Module 22: Additional backend technologies
+- MongoDB and NoSQL fundamentals
+- SQL vs NoSQL
+- WebSockets
+- Server-Sent Events
+- GraphQL fundamentals
+- gRPC fundamentals
+- Sending emails using Spring Boot
+- File upload and download
+- AWS S3 integration
+- Payment gateway integration
+- Scheduling using @Scheduled
+- Asynchronous tasks using @Async
+- Batch processing using Spring Batch
+- Spring AI fundamentals
+- LLM integration and embeddings
+- RAG-based applications
+
+
+Phase 7: System Design and Interview Preparation
+Module 23: Low-Level Design (LLD)
+- SOLID principles in depth
+- Clean code
+- DRY, KISS and YAGNI
+- UML class diagrams
+- Separation of concerns
+- Design patterns
+Category	Important patterns
+Creational	Singleton, Factory, Abstract Factory, Builder
+Structural	Adapter, Decorator, Proxy, Facade
+Behavioral	Strategy, Observer, Template Method, Chain of Responsibility
+Practical design problems:
+- Parking lot system
+- Library management system
+- ATM system
+- Notification system
+- Payment processing system
+- Elevator system
+- E-commerce order management
+
+
+Module 24: High-Level Design (HLD)
+- Client-server architecture
+- Scalability
+- Vertical and horizontal scaling
+- Load balancers
+- Reverse proxies
+- Database replication
+- Database sharding
+- CAP theorem
+- Consistency models
+- Availability and reliability
+- Caching
+- Message queues
+- Distributed systems
+- Rate limiting
+- CDN
+- Object storage
+- Distributed ID generation
+- Database selection
+- Stateless services
+- API design
+- Fault tolerance
+- Performance bottlenecks
+- Observability
+Practical system design questions:
+- URL shortener
+- E-commerce platform
+- Notification delivery system
+- Payment system
+- Online ticket booking system
+- File storage system
+
+
+Module 25: Industry-level projects and interview preparation
+We will use your existing Civic Problem Reporting Platform and a microservices-based e-commerce application for practical implementation.
+Project 1 — Civic Problem Reporting Platform
+Advanced monolithic or modular Spring Boot applicationRole-based security, JWT, REST APIs, database transactions, payments, caching, testing and deployment.
+
+
+Project 2 — RevShop E-commerce Microservices
+Distributed backend applicationUser, Product, Order, Inventory, Payment and Notification services, API Gateway, Kafka, Redis and distributed transactions.
+
+
+
+Interview preparation will include theoretical questions, scenario-based questions, output-based Java questions, live coding, SQL queries, project-based questions, debugging, system design and mock technical interviews.
+How we will study every module
+We will follow a consistent learning process instead of simply memorizing hundreds of interview questions.
+1
+
+Concept
+Understand what it is and why we need it.
+
+2
+
+Internal working
+Understand what happens behind the scenes.
+
+3
+
+Practical coding
+Implement the concept using Java.
+
+4
+
+Real-world example
+Understand how companies use it.
+
+5
+
+Interview questions
+Prepare definitions and scenario-based answers.
+
+6
+
+Independent exercise
+Solve a problem without relying on AI-generated solutions.
+
+7
+
+Revision
+Summarize important points for handwritten notes.
+
+
+Suggested 16-week preparation schedule
+Week	Topics
+1	Core Java and OOP
+2	Strings, exceptions and Collections
+3	Java 8, Streams and Generics
+4	Multithreading and JVM
+5	SQL and JDBC
+6	Hibernate and JPA
+7	Spring Core and Spring Boot
+8	Spring MVC and REST APIs
+9	Spring Data JPA and transactions
+10	Spring Security and JWT
+11	Testing and project improvements
+12	Microservices and Spring Cloud
+13	Kafka and Redis
+14	Advanced backend concepts and design patterns
+15	System design and project preparation
+16	Mock interviews and complete revision
+DSA and Java coding practice should continue alongside all 16 weeks.

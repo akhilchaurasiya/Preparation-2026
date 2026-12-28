@@ -1,0 +1,146 @@
+
+---------------------------OOPS------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------Anonymous Objects----------------------
+
+
+An object created without assigning its reference to a named variable is commonly called an anonymous object.
+
+class Calculator {
+
+    void add(int a, int b) {
+        System.out.println(a + b);
+    }
+}
+
+new Calculator().add(10, 20);
+
+
+
+----------------------------------------------
+
+Different Ways to Create Objects in Java--------------
+
+This is a commonly asked interview question.
+
+1. Using the new keyword
+Employee emp = new Employee();
+
+2. Using Reflection
+Employee emp = Employee.class
+        .getDeclaredConstructor()
+        .newInstance();
+
+- Creates an object dynamically.
+- Invokes the specified constructor.
+- Requires handling reflection-related exceptions.
+- Frameworks can use reflection for object creation.
+
+3. Using clone()
+Employee e2 = (Employee) e1.clone();
+
+- Creates a copy of an object.
+- Requires an accessible clone() implementation.
+- Normally requires implementing Cloneable.
+- Object.clone() performs a shallow copy.
+- The copied object's constructor is not invoked.
+
+4. Using Deserialization
+Employee emp = (Employee) inputStream.readObject();
+
+- Reconstructs an object from serialized data.
+- Requires appropriate serialization support.
+- For standard Java serialization, constructors of serializable classes are skipped.
+
+5. Using a Factory Method
+Employee emp = Employee.createEmployee();
+
+- Object creation logic is controlled by a method.
+- The method may create a new object or return an existing object.
+- This is a design approach to object creation.
+
+
+
+
+--------------------------------Constructor-------------------------------------
+
+A constructor is a special member of a Java class that initializes an object when it is created.
+- Its name must be the same as the class name.
+- It does not have a return type, including void.
+- It is invoked during object creation using new.
+- It is primarily used to initialize instance variables.
+- It can also execute validation and initialization logic.
+
+
+Types of Constructors :-
+
+Default Constructor
+Definition for notes: A default constructor is a constructor automatically provided by the Java compiler when a class declares no constructors.
+
+No-Argument Constructor
+Definition for notes: A no-argument constructor is a constructor that accepts zero arguments.
+
+Parameterized Constructor
+A parameterized constructor accepts arguments to initialize an object with specific values.
+
+Copy Constructor
+Definition for notes: A copy constructor creates a new object by accepting another object of the same class and copying its data.
+Java does not automatically generate copy constructors. Developers implement them manually.
+
+Private Constructor
+Definition for notes: A private constructor restricts object creation from outside its permitted class scope.
+
+
+
+
+------------------------------------------------------
+
+Constructor Chaining
+Definition for notes: Constructor chaining is the process of invoking one constructor from another constructor during object initialization.
+
+There are two main types.
+Keyword	Purpose
+this()	Calls another constructor of the same class
+super()	Calls a constructor of the immediate parent class
+
+
+---------------------------------------------------
+
+Vairable Shadowing
+
+Employee(int id) {
+    this.id = id;
+}
+
+- this.id represents the instance variable.
+- id represents the constructor parameter.
+This concept is called variable shadowing.
+
+
+----------------------------------

@@ -1,0 +1,175 @@
+
+-------------------------------------------JAVA------------------------------------------------
+
+What is Java?
+Java is a high-level, class-based, object-oriented programming language designed to support platform-independent application development through the Java Virtual Machine.
+
+Why is Java widely used for backend development?
+- Platform independence
+- Object-oriented programming
+- Automatic memory management
+- Multithreading support
+- Strong type checking
+- Exception handling
+- Extensive libraries and frameworks
+- Support for large enterprise applications
+
+
+
+Difference between Java and C++
+Java and C++ are both statically typed, object-oriented programming languages, but they differ in terms of execution, memory management, portability, and usage.
+
+Platform Independence: Java is platform independent because Java source code is compiled into bytecode, which can run on any operating system having a compatible JVM.
+ On the other hand, C++ source code is typically compiled directly into platform-specific machine code, requiring separate compilation for different platforms.
+
+Memory Management: Java provides automatic memory management through the Garbage Collector, which reclaims memory occupied by unreachable objects. In C++,
+ developers have more control over memory allocation and deallocation through mechanisms such as new, delete, RAII and smart pointers.
+
+Performance: C++ generally provides better performance and greater control over hardware because it is compiled directly into native machine code. However,
+ Java also provides high performance through its JIT (Just-In-Time) compiler, which converts frequently executed bytecode into optimized native machine code during runtime.
+
+Pointers: C++ supports explicit pointers, direct memory access and pointer arithmetic. Java uses object references instead of explicit pointers and does not
+ allow pointer arithmetic, reducing the risk of invalid memory access.
+
+Multiple Inheritance: C++ supports multiple inheritance through classes, whereas Java does not support multiple class inheritance to avoid complexities such as the
+ diamond problem. However, Java allows a class to implement multiple interfaces.
+
+Exception Handling: Both languages support exception handling, but Java provides checked and unchecked exceptions. Checked exceptions must be handled or declared at
+ compile time, whereas C++ does not enforce such a requirement.
+
+Real-world Usage: Java is widely used for enterprise applications, banking systems, backend development, web applications and microservices. C++ is primarily used
+ for game development, operating systems, embedded systems and performance-critical applications.
+
+I chose Java because it provides a good balance between performance, platform independence, scalability, security and maintainability. 
+Compared to C++, Java simplifies development through automatic memory management, managed object references and robust exception handling. 
+Additionally, Java provides a mature ecosystem through Spring Boot, which simplifies REST API development, database integration, dependency
+injection, security and transaction management. These features allow developers to focus more on business logic rather than low-level memory
+management and infrastructure configuration, making Java a suitable choice for enterprise backend applications.
+
+
+
+
+
+Q. What is the difference between Java and C++, and why did you choose Java over C++?
+
+Both Java and C++ support object-oriented programming, but C++ is a multi-paradigm language that supports both procedural
+and object-oriented programming, whereas Java is primarily designed around classes and objects.
+Java provides platform independence through the JVM, automatic memory management through garbage collection, and improved memory safety
+by eliminating explicit pointer arithmetic. Although C++ provides greater control over hardware and memory, Java reduces development complexity and improves maintainability.
+I chose Java for backend development because it provides a good balance between performance, scalability, portability and maintainability.
+Additionally, its mature Spring Boot ecosystem simplifies the development of enterprise applications, allowing developers to focus more on
+business logic rather than low-level implementation details.
+
+
+
+Important terms:------
+
+Scalability: The ability of an application to handle an increasing workload by adding resources without significantly affecting performance.
+
+Example: Your application initially supports 1,000 users. Later, by adding more servers or increasing server capacity, it can support 100,000 users.
+
+Robustness: The ability of an application to handle unexpected inputs, errors and exceptional situations without failing unexpectedly.
+
+Example: If a user enters invalid data, the application returns a meaningful error message instead of crashing.
+
+Portability: The ability of an application to run on different operating systems or environments with minimal or no modifications.
+
+Example: A Java JAR file developed on Windows can run on Linux with a compatible JVM.
+
+Maintainability: The ability to easily understand, modify, debug and fix an application's code.
+
+Example: Separating a Spring Boot application into Controller, Service and Repository layers makes it easier to maintain.
+
+Reliability: The ability of an application to consistently perform its expected functionality correctly over time.
+
+Example: A banking application processes transactions correctly without losing transaction records.
+
+Performance: How efficiently an application executes operations and utilizes resources such as CPU and memory.
+
+Example: An API returning employee details in 100 milliseconds instead of 2 seconds.
+
+Availability: The ability of an application to remain accessible and operational whenever users need it.
+
+Example: An online banking application remains accessible 24/7.
+
+Fault Tolerance: The ability of a system to continue operating even when one of its components fails.
+
+Example: If one application server fails, another server continues handling requests.
+
+Resilience: The ability of a system to withstand failures and recover from them.
+
+Example: If a database connection temporarily fails, the application reconnects and resumes normal operations.
+
+Extensibility: The ability to add new functionality without making significant changes to existing code.
+
+Example: Adding another payment method without modifying the entire payment system.
+
+Reusability: The ability to use existing code or components in multiple places without rewriting them.
+
+Example: Using a common email service for registration, password reset and notifications.
+
+Modularity: Dividing an application into smaller, independent and manageable components.
+
+Example: Separating an e-commerce application into Order, Payment, Inventory and User modules.
+
+Security: Protecting an application and its data from unauthorized access, modification and attacks.
+
+Example: Using Spring Security, JWT, password hashing and role-based authorization.
+
+Interoperability: The ability of different applications, technologies or systems to communicate and exchange information.
+
+Example: A Java Spring Boot application communicating with a Python application through REST APIs.
+
+Concurrency: The ability to make progress on multiple tasks during the same period of time.
+
+Example: A Spring Boot application handling multiple HTTP requests concurrently.
+
+Parallelism: Executing multiple tasks at exactly the same time, typically using multiple CPU cores.
+
+Example: Processing two independent calculations simultaneously on two CPU cores.
+
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+---------------JIT------------------------
+
+The Just-In-Time compiler converts frequently executed bytecode into optimized native machine code during application execution to improve performance.
+
+
+
+------------------JVM-------------------------------
+
+1.ClassLoader subsystem :- 
+Loading 
+Linking
+Initialization
+
+
+2. Runtime Data Areas(JVM Memory Areas):-
+heap				PC register
+Method area			Native Method Stack
+JVM Stack				Runtime constant pool
+
+
+3. Execution engine and runtime services
+Interpreter
+JIT Compiler
+Garbage Collector
+
+
+
+Note :- 
+There are three major areas you should understand first:
+Component						Responsibility
+ClassLoader subsystem		Loads, links and initializes classes
+Runtime data areas			Stores objects, local variables, class information and execution state
+Execution engine			Executes bytecode using interpretation and compilation
+
+
+
+
+Note :-
+
+In stack it cause StackOverflowError.
+In head it cause OutOfMemoryError.
