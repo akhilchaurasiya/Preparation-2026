@@ -168,8 +168,189 @@ Execution engine			Executes bytecode using interpretation and compilation
 
 
 
+---------------------StackOverflowError-------------------------------
+A StackOverflowError occurs when a thread requires more stack space than is available.
+
+The most common beginner example is recursion without a valid terminating condition.
+public class Main {
+
+    static void display() {
+
+        display();
+    }
+
+    public static void main(String[] args) {
+
+        display();
+    }
+}
+
+
+--------------OutOfMemoryError-------------------------
+An OutOfMemoryError can occur when the JVM cannot satisfy a memory allocation request.
+
+For example, this program continuously retains allocated objects:
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        List<byte[]> list = new ArrayList<>();
+
+        while (true) {
+
+            list.add(new byte[1024 * 1024]);
+        }
+    }
+}
 
 Note :-
 
 In stack it cause StackOverflowError.
 In head it cause OutOfMemoryError.
+
+
+
+---------Garbage Collection---------------------------
+
+Garbage collection is the automatic memory management process through which the JVM identifies objects that are no longer reachable
+and reclaims their heap memory when appropriate.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-----------------------------Java Programs-------------------------------
+
+Boliler Code :- 
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}
+
+
+public → An access modifier that allows a class, method or variable to be accessed from anywhere, subject to Java's accessibility rules.
+
+class → A class is a blueprint or template for creating objects. It defines the state and behaviour of an object.
+
+A class can contain:
+- Data / Properties (Variables)
+- Behaviour (Methods)
+- Constructors
+- Initialization blocks
+Main → Main is simply the name of the class. It is not a reserved keyword. If the class is public, the filename must match the class name (Main.java).
+
+main() → It is the entry point of a standalone Java application. The Java launcher looks for an appropriate main() method to start application execution.
+
+void → It is a return type that indicates that the method does not return any value.
+
+static → It is a non-access modifier that indicates that a variable or method belongs to the class rather than an object. We can access a static member without creating an object of the class.
+
+String[] args → It is an array of String objects used to receive command-line arguments passed to a Java program. args is a parameter name and can be renamed.
+
+System → System is a predefined final class belonging to the java.lang package. Since java.lang is automatically imported by Java, we do not need to explicitly import the System class.
+
+out → It is a public, static and final field of the System class. Its type is PrintStream, and it holds a reference to the standard output stream.
+
+println() → It is a non-static, overloaded method of the PrintStream class. It prints the supplied value and moves the cursor to the next line.
+
+
+
+
+------------------------------------------------------------------------------
+
+------------Variable--------------------
+
+A variable is a named storage location that holds a value of a particular data type during program execution.
+
+Java variables types:-
+1. Primitive type = byte,short,int,char,boolean,float,long
+2. Non-primitive type(reference type) = classes,interface,arrays,string,enums,records
+
+
+-------------------------
+A. Local variables
+Local variables are declared within a method, constructor or block.
+
+
+B.Instance variables
+Instance variables are declared inside a class but outside methods, without the static keyword.
+
+Every object has its own instance fields.
+
+C. Static variable
+A static variable is associated with the class rather than an individual instance.
+
+For a particular loaded class definition, its static field is shared among its instances.
+
+
+
+
+
+
+
+-----------------------Wrapper Class-------------------------------
+
+A wrapper class provides an object representation of a primitive data type, allowing primitive values to be used in places where Java requires objects.
+
+
+-----------Autoboxing-------------
+Autoboxing is the automatic conversion of a primitive value into its corresponding wrapper type.
+
+
+----------Unboxing--------------------------
+Unboxing is the automatic conversion of a wrapper object into its corresponding primitive value.
+
+
+
+-------------------Type Casting----------------------
+
+Type casting is the process of explicitly converting a value from one data type to another compatible or permitted type.
+
+Java also performs certain conversions automatically.
+
+There are two important categories:
+- Primitive type conversions.
+- Reference type conversions.
+
+
+
+
+--------------Pass by value--------------------
+
+Java always uses pass-by-value, meaning that when an argument is passed to a method, the method receives a copy of the argument's value.
+
+For primitives, the primitive value is copied.
+
+For objects, the reference value is copied.
+
+Java does not use pass-by-reference for method arguments.

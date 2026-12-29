@@ -2,7 +2,13 @@
 ---------------------------OOPS------------------------------------------------
 
 
+-----Doubt-----
 
+access modifiers question doubt
+dynamic binding
+
+
+--------------
 
 
 
@@ -144,3 +150,50 @@ This concept is called variable shadowing.
 
 
 ----------------------------------
+
+
+Super-----------------
+
+super is a Java keyword used to access superclass members and invoke superclass constructors from a subclass.
+
+It is useful when parent and child classes contain members with the same name.
+
+
+
+-----------------------
+Upcasting
+
+Payment payment = new UpiPayment();
+
+Assigning a child object to a parent or interface reference is called upcasting.
+- Happens automatically when types are compatible.
+- Does not create another object.
+- Allows programming against a common abstraction.
+
+
+
+-------------------------
+
+Downcasting
+Payment payment = new UpiPayment();
+
+UpiPayment upi = (UpiPayment) payment;
+
+- Converts a reference to a more specific type.
+- Requires an explicit cast.
+- The runtime object must be compatible.
+
+
+
+----------------------------
+Abstract class
+An abstract class is a class declared using the abstract keyword that cannot be directly instantiated.
+
+It can contain:
+- Abstract methods.
+- Concrete methods.
+- Constructors.
+- Instance variables.
+- Static members.
+- Final methods.
+- Private methods.
