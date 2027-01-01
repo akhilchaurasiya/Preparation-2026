@@ -1,0 +1,1022 @@
+
+--------------------------------------------OOPS-------------------------------------------------
+
+1. Reference Type vs. Actual Object Type
+One of the most important concepts in Java OOP is understanding the difference between the reference type (left side) and the actual object type (right side).
+
+Consider:
+Parent obj = new Child();
+
+
+Here:
+- Parent is the reference type (declared type).
+- obj is the reference variable.
+- new Child() creates the actual object in heap memory.
+- Child is the actual object type.
+Java uses two different rules when accessing members:
+
+Reference Type (Left Side):
+
+The compiler checks the reference type to determine whether a particular member is accessible and whether the method call is valid.
+
+Actual Object Type (Right Side):
+
+At runtime, Java determines which overridden instance method implementation should execute based on the actual object.
+Golden Rule
+- Instance methods follow the actual object type (right side).
+- Static methods follow the reference type (left side).
+- Instance variables (fields) follow the reference type (left side).
+Remember that the actual object type does not change the compile-time visibility of members.
+Example
+class Parent {
+
+    void show() {
+        System.out.println("Parent Instance Method");
+    }
+
+    static void display() {
+        System.out.println("Parent Static Method");
+    }
+
+    int value = 100;
+}
+
+class Child extends Parent {
+
+    @Override
+    void show() {
+        System.out.println("Child Instance Method");
+    }
+
+    static void display() {
+        System.out.println("Child Static Method");
+    }
+
+    int value = 200;
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Parent obj = new Child();
+
+        obj.show();
+        obj.display();
+
+        System.out.println(obj.value);
+    }
+}
+
+
+Output:
+Child Instance Method
+Parent Static Method
+100
+
+
+Explanation:
+1. obj.show() calls the Child method because instance methods support runtime polymorphism.
+2. obj.display() calls the Parent method because static methods are resolved using the reference type.
+3. obj.value accesses the Parent variable because fields are resolved using the reference type.
+Note: The Child object still has its own value field. The reference determines which field is accessed.
+2. Field Hiding vs. Method Hiding vs. Method Overriding
+These three concepts look similar because they involve a Parent and Child class having members with the same name. However, their behaviour is different.
+A. Field Hiding (Variable Hiding)
+Field hiding occurs when a Child class declares an instance variable with the same name as an instance variable in its Parent class.
+
+Both variables exist independently as part of the Child object.
+
+Example:
+class Parent {
+
+    int value = 100;
+}
+
+class Child extends Parent {
+
+    int value = 200;
+
+    void show() {
+
+        System.out.println(value);
+        System.out.println(this.value);
+        System.out.println(super.value);
+    }
+}
+
+
+Output:
+200
+200
+100
+
+
+Explanation:
+- value accesses the Child variable inside the Child class.
+- this.value explicitly accesses the Child variable.
+- super.value accesses the Parent variable.
+Important points:
+- Fields are not overridden in Java.
+- Field access is resolved at compile time.
+- Fields follow the reference type when accessed through a reference.
+- Both Parent and Child fields can exist in the same Child object.
+B. Method Hiding (Static Methods)
+Method hiding occurs when a Child class declares a static method with the same signature as a static method in its Parent class.
+
+Static methods belong to classes rather than individual objects.
+
+Example:
+class Parent {
+
+    static void display() {
+        System.out.println("Parent Static Method");
+    }
+}
+
+class Child extends Parent {
+
+    static void display() {
+        System.out.println("Child Static Method");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Parent obj = new Child();
+
+        obj.display();
+    }
+}
+
+
+Output:
+Parent Static Method
+
+
+Important points:
+- Static methods cannot be overridden.
+- They can be hidden by declaring another static method with the same signature in the Child class.
+- Static method calls are resolved at compile time.
+- The reference type determines which static method is called.
+- The @Override annotation cannot be used for static method hiding.
+- It is better to call static methods using the class name.
+For example:
+Parent.display();
+Child.display();
+
+
+C. Method Overriding (Dynamic Method Dispatch)
+Method overriding occurs when a Child class provides its own implementation of an instance method already defined in its Parent class.
+
+It is one of the most important concepts behind runtime polymorphism.
+
+Example:
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal obj = new Dog();
+
+        obj.sound();
+    }
+}
+
+
+Output:
+Dog barks
+
+
+Explanation:
+
+The reference type is Animal, but the actual object is Dog.
+
+At runtime, Java executes the overridden method belonging to the actual object.
+
+Important points:
+- Only instance methods participate in normal method overriding.
+- The method name and parameter list must match.
+- The return type must be the same or covariant (a subtype of the original return type).
+- The overriding method cannot reduce the visibility of the inherited method.
+- A final method cannot be overridden.
+- A private method cannot be overridden because it is not inherited.
+- A static method cannot be overridden.
+- The @Override annotation is recommended because it helps the compiler detect incorrect overriding.
+Where is Method Overriding Used?
+Method overriding is heavily used in:
+- Runtime polymorphism.
+- Spring Boot applications.
+- Java collections.
+- Framework development.
+- Inheritance-based application design.
+- Plug-and-play business logic.
+For example:
+Animal a1 = new Dog();
+Animal a2 = new Cat();
+
+a1.sound();
+a2.sound();
+
+
+Both references have the same declared type, but different implementations execute depending on the actual objects.
+3. Polymorphism in Java
+Polymorphism means one thing having many forms.
+
+In Java, polymorphism allows the same method name or reference type to represent different behaviours.
+
+There are two main types of polymorphism.
+A. Compile-Time Polymorphism (Method Overloading)
+Method overloading occurs when multiple methods in the same class have the same name but different parameter lists.
+
+Example:
+class Calculator {
+
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+
+The compiler determines which method to call based on the arguments provided.
+
+Important points:
+- Method names must be the same.
+- Parameters must differ in number, type, or order.
+- Changing only the return type is not method overloading.
+- Static methods can also be overloaded.
+- Constructors can also be overloaded.
+B. Runtime Polymorphism (Method Overriding)
+Runtime polymorphism occurs when a Parent reference points to a Child object and the Child overrides an instance method.
+
+Example:
+Animal animal = new Dog();
+
+animal.sound();
+
+
+The method implementation is selected at runtime based on the actual object.
+
+Important distinction:
+- Overloading = Compile-time polymorphism.
+- Overriding = Runtime polymorphism.
+4. Abstract Class vs. Interface
+Both abstract classes and interfaces are used to achieve abstraction in Java.
+
+However, they have different purposes and capabilities.
+A. Abstract Class
+An abstract class is a class declared using the abstract keyword.
+
+It cannot be instantiated directly.
+
+It is mainly used when multiple related classes share common properties, state, or behaviour.
+
+Example:
+abstract class Animal {
+
+    String name;
+
+    Animal(String name) {
+        this.name = name;
+    }
+
+    abstract void sound();
+
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+
+    Dog(String name) {
+        super(name);
+    }
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+
+Important points:
+1. An abstract class can contain abstract and concrete methods.
+2. It can have instance variables and static variables.
+3. It can have private, protected, public and default members.
+4. It can have constructors.
+5. It can contain static and final methods.
+6. It can contain instance initialization blocks and static initialization blocks.
+7. It cannot be instantiated directly.
+8. It can extend another class and implement multiple interfaces.
+9. A class can extend only one class, whether abstract or concrete.
+10. An abstract class does not necessarily need to contain an abstract method.
+B. Interface
+An interface is a contract that specifies behaviour a class must provide.
+
+It is declared using the interface keyword.
+
+A class uses the implements keyword to implement an interface.
+
+Example:
+interface Animal {
+
+    void sound();
+
+    default void eat() {
+        System.out.println("Animal is eating");
+    }
+
+    static void info() {
+        System.out.println("Animal Interface");
+    }
+}
+
+class Dog implements Animal {
+
+    @Override
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+
+Important points:
+1. Interfaces can contain abstract methods.
+2. Interfaces can contain default methods with implementations.
+3. Interfaces can contain static methods.
+4. Interfaces can contain private methods (Java 9 onwards).
+5. Interface fields are implicitly public static final.
+6. Interface abstract methods are implicitly public abstract.
+7. Interfaces cannot have constructors.
+8. Interfaces cannot have ordinary instance variables.
+9. A class can implement multiple interfaces.
+10. An interface can extend multiple interfaces.
+11. Interfaces cannot be instantiated directly.
+Example of interface constants:
+interface Vehicle {
+
+    int SPEED = 100;
+}
+
+
+The above variable is automatically treated as:
+public static final int SPEED = 100;
+
+
+You cannot modify its value after initialization.
+When Should You Use an Abstract Class?
+Use an abstract class when:
+- Related classes share common properties.
+- You want to provide common implementation.
+- You need constructors.
+- You need instance variables to maintain object state.
+- You want to provide partial implementation to subclasses.
+Example: Animal, Vehicle, Employee.
+When Should You Use an Interface?
+Use an interface when:
+- You want to define a common contract.
+- Unrelated classes should follow the same behaviour.
+- You need multiple inheritance of type.
+- You want loosely coupled application design.
+Example: Runnable, Comparable, Serializable.
+5. Overriding Rules in Abstract Classes and Interfaces
+Understanding which methods must be overridden and which methods can be inherited is important for interviews.
+A. Abstract Methods
+An abstract method does not have a method body.
+
+Example:
+abstract class Animal {
+
+    abstract void sound();
+}
+
+
+Any first concrete subclass must implement the inherited abstract method.
+
+However, if the subclass is also abstract, it can leave the method unimplemented.
+B. Default Methods in Interfaces
+Default methods have a method body.
+
+Example:
+interface Animal {
+
+    default void eat() {
+        System.out.println("Eating");
+    }
+}
+
+
+Implementing classes inherit the default method automatically.
+
+Overriding it is optional.
+C. Concrete Instance Methods
+A concrete instance method already has an implementation.
+
+Example:
+class Animal {
+
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+
+A Child class can inherit it or override it.
+
+Overriding is optional unless the method is abstract in the inheritance contract.
+D. Static Methods
+Static methods cannot be overridden.
+
+They can be hidden by another static method with the same signature.
+
+In interfaces, static methods are not inherited by implementing classes.
+
+They must be called using the interface name.
+interface Animal {
+
+    static void info() {
+        System.out.println("Animal Information");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal.info();
+    }
+}
+
+
+E. Final Methods
+A final method cannot be overridden by a subclass.
+class Parent {
+
+    final void show() {
+        System.out.println("Parent");
+    }
+}
+
+
+A Child class cannot provide another implementation of show().
+6. Multiple Inheritance in Java
+Multiple inheritance means inheriting properties or behaviour from more than one Parent class.
+
+Java does not support multiple inheritance through classes.
+
+For example, this is not allowed:
+class A { }
+
+class B { }
+
+// Not allowed
+class C extends A, B { }
+
+
+Why?
+
+Because it can create ambiguity, especially when both Parent classes contain methods with the same signature.
+
+This problem is commonly explained using the Diamond Problem.
+
+However, Java supports multiple inheritance through interfaces.
+
+Example:
+interface A {
+
+    void show();
+}
+
+interface B {
+
+    void display();
+}
+
+class C implements A, B {
+
+    public void show() {
+        System.out.println("A method");
+    }
+
+    public void display() {
+        System.out.println("B method");
+    }
+}
+
+
+A class can implement multiple interfaces.
+What if Two Interfaces Have the Same Default Method?
+If two interfaces provide the same default method, the implementing class must resolve the conflict by overriding that method.
+interface A {
+
+    default void show() {
+        System.out.println("A");
+    }
+}
+
+interface B {
+
+    default void show() {
+        System.out.println("B");
+    }
+}
+
+class C implements A, B {
+
+    @Override
+    public void show() {
+        A.super.show();
+    }
+}
+
+
+Here, A.super.show() explicitly calls the default method from interface A.
+7. Access Modifiers in Java
+Access modifiers control the visibility and accessibility of classes, methods, constructors and variables.
+
+Java provides four access levels:
+
+A. Private
+
+A private member is accessible only inside the class where it is declared.
+class Employee {
+
+    private int salary = 50000;
+}
+
+
+It cannot be accessed directly from another class, even from a subclass.
+
+B. Default (Package-Private)
+
+When no access modifier is specified, Java uses default access.
+
+A default member is accessible only within the same package.
+class Employee {
+
+    int salary = 50000;
+}
+
+
+Classes inside the same package can access it, but unrelated classes in other packages cannot.
+
+C. Protected
+
+Protected members are accessible:
+- Inside the same class.
+- Within the same package.
+- Within subclasses located in different packages, subject to Java's protected-access rules.
+class Parent {
+
+    protected int value = 100;
+}
+
+
+D. Public
+
+Public members can be accessed from anywhere, provided the declaring class itself is accessible.
+public class Employee {
+
+    public int salary = 50000;
+}
+
+
+Important Protected Rule
+This is a particularly important interview concept.
+
+Suppose Parent and Child classes belong to different packages.
+
+A Child class can access an inherited protected member through itself or another reference whose type is Child (or its subclass), but cannot access it through an arbitrary Parent reference.
+
+Example:
+// Package: package1
+
+package package1;
+
+public class Parent {
+
+    protected int value = 100;
+}
+
+
+// Package: package2
+
+package package2;
+
+import package1.Parent;
+
+public class Child extends Parent {
+
+    void show() {
+
+        System.out.println(value);       // Allowed
+
+        System.out.println(this.value);  // Allowed
+
+        Child obj = new Child();
+
+        System.out.println(obj.value);   // Allowed
+
+        Parent p = new Parent();
+
+        // System.out.println(p.value);  // Not allowed
+    }
+}
+
+
+Why?
+
+Because outside the package, protected access is granted through the subclass inheritance relationship, not through any arbitrary Parent object.
+
+Remember:
+- Same package: protected works like default access plus subclass access.
+- Different package: protected access is available to subclasses under the inheritance-based access rules.
+8. this vs. super Keywords
+These two keywords are commonly used in inheritance and constructors.
+A. this Keyword
+this refers to the current object.
+
+It is used to:
+1. Access current class instance variables.
+2. Call current class methods.
+3. Call another constructor in the same class using this().
+4. Pass the current object as an argument.
+5. Return the current object from a method.
+Example:
+class Employee {
+
+    int id;
+
+    Employee(int id) {
+        this.id = id;
+    }
+}
+
+
+Here, this.id represents the instance variable, whereas id represents the constructor parameter.
+B. super Keyword
+super refers to the immediate Parent class portion of the current object.
+
+It is used to:
+1. Access Parent class variables.
+2. Call Parent class methods.
+3. Call the Parent class constructor using super().
+Example:
+class Parent {
+
+    int value = 100;
+
+    void show() {
+        System.out.println("Parent Method");
+    }
+}
+
+class Child extends Parent {
+
+    int value = 200;
+
+    void display() {
+
+        System.out.println(this.value);
+        System.out.println(super.value);
+
+        super.show();
+    }
+}
+
+
+Output:
+200
+100
+Parent Method
+
+
+Important constructor rule:
+- this() calls another constructor in the same class.
+- super() calls the immediate Parent class constructor.
+- Either must be the first statement in a constructor.
+- You cannot use both explicitly in the same constructor.
+- If neither is written, Java inserts an implicit no-argument super() call, provided the Parent has an accessible no-argument constructor.
+9. Constructor Inheritance and Overriding
+Constructors are special members used to initialize objects.
+
+Important points:
+- Constructors are not inherited by Child classes.
+- Constructors cannot be overridden.
+- Constructors can be overloaded.
+- A Parent constructor executes before the Child constructor.
+- If a constructor does not explicitly call another constructor, Java attempts to insert super().
+- Abstract classes can have constructors even though they cannot be instantiated directly.
+Example:
+class Parent {
+
+    Parent() {
+        System.out.println("Parent Constructor");
+    }
+}
+
+class Child extends Parent {
+
+    Child() {
+        System.out.println("Child Constructor");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Child obj = new Child();
+    }
+}
+
+
+Output:
+Parent Constructor
+Child Constructor
+
+
+The Parent constructor executes first because the Child object must initialize its inherited Parent portion.
+10. final, finally and finalize
+These three terms look similar but have different meanings.
+A. final Keyword
+The final keyword is used to restrict modification.
+
+It can be applied to variables, methods and classes.
+
+Final variable: Its value can be assigned only once.
+final int age = 25;
+
+
+Final method: Cannot be overridden by subclasses.
+final void show() {
+    System.out.println("Hello");
+}
+
+
+Final class: Cannot be extended.
+final class Employee {
+
+}
+
+
+Example: String is a final class in Java.
+B. finally Block
+The finally block is used with exception handling.
+
+It generally executes whether an exception occurs or not.
+try {
+
+    int result = 10 / 2;
+
+} catch (Exception e) {
+
+    System.out.println(e);
+
+} finally {
+
+    System.out.println("Finally executed");
+}
+
+
+It is commonly used for cleanup operations, although try-with-resources is generally preferred for closing resources.
+C. finalize() Method
+finalize() was an old method associated with garbage collection.
+
+The garbage collector could invoke it before reclaiming an object, but its execution was never guaranteed.
+
+It is deprecated for removal and should not be used in modern Java applications.
+11. Upcasting and Downcasting
+These concepts are closely related to runtime polymorphism.
+A. Upcasting
+Upcasting means converting a Child reference into a Parent reference.
+
+It happens automatically.
+class Animal { }
+
+class Dog extends Animal { }
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Animal obj = new Dog();
+    }
+}
+
+
+Here, a Dog object is referenced using an Animal reference.
+
+Advantages:
+- Supports runtime polymorphism.
+- Helps write reusable and flexible code.
+- Allows different Child objects to be handled using a common Parent type.
+B. Downcasting
+Downcasting means converting a Parent reference back into a Child reference.
+
+It requires an explicit cast.
+Animal obj = new Dog();
+
+Dog d = (Dog) obj;
+
+
+This is valid because the actual object is Dog.
+
+However:
+Animal obj = new Animal();
+
+Dog d = (Dog) obj;
+
+
+This causes ClassCastException at runtime.
+
+To avoid this, use instanceof.
+if (obj instanceof Dog) {
+
+    Dog d = (Dog) obj;
+
+    System.out.println("Valid Dog object");
+}
+
+
+Java also supports pattern matching for instanceof:
+if (obj instanceof Dog d) {
+
+    System.out.println("Valid Dog object");
+}
+
+
+12. Important OOP Concepts to Remember
+A. Encapsulation
+Encapsulation means wrapping data and methods together inside a class and controlling access to the data.
+
+It is commonly achieved using private variables and public getter/setter methods.
+
+Example:
+class Employee {
+
+    private int salary;
+
+    public void setSalary(int salary) {
+
+        if (salary > 0) {
+            this.salary = salary;
+        }
+    }
+
+    public int getSalary() {
+        return salary;
+    }
+}
+
+
+Benefits:
+- Data protection.
+- Controlled access.
+- Better maintainability.
+- Validation before modifying data.
+B. Abstraction
+Abstraction means hiding implementation details and exposing only essential functionality.
+
+It can be achieved using abstract classes and interfaces.
+
+Example:
+
+When you use an ATM, you know how to withdraw money, but you do not need to understand the internal banking operations.
+C. Inheritance
+Inheritance allows one class to acquire properties and methods from another class.
+
+It is implemented using extends.
+class Animal { }
+
+class Dog extends Animal { }
+
+
+Benefits:
+- Code reusability.
+- Reduced duplication.
+- Easier maintenance.
+- Supports method overriding.
+D. Polymorphism
+Polymorphism means one reference or method name can represent multiple behaviours.
+
+It is achieved through method overloading and overriding.
+13. Additional Important Interview Rules
+Keep these points in your revision notes.
+
+1. Can we override a private method?
+
+No. Private methods are not inherited by subclasses, so they cannot be overridden.
+
+2. Can we override a final method?
+
+No. A final method cannot be overridden.
+
+3. Can we overload static methods?
+
+Yes. Static methods can be overloaded because overloading is based on different parameter lists.
+
+4. Can we overload the main() method?
+
+Yes. But JVM starts execution from the standard entry point:
+public static void main(String[] args)
+
+
+5. Can an abstract class have a constructor?
+
+Yes. Its constructor executes when a concrete subclass object is created.
+
+6. Can an abstract class have zero abstract methods?
+
+Yes. You can declare a class abstract even if it does not contain any abstract methods.
+
+7. Can an interface extend another interface?
+
+Yes. An interface can extend one or multiple interfaces.
+
+8. Can a class extend an interface?
+
+No. A class implements an interface.
+
+9. Can an interface implement another interface?
+
+No. An interface extends another interface.
+
+10. Can we create an object of an abstract class?
+
+No. But we can create a reference of an abstract class and point it towards a concrete subclass object.
+Animal obj = new Dog();
+
+
+11. Can a constructor be static, final or abstract?
+
+No. Constructors cannot be declared static, final or abstract.
+
+12. Can we override a method with a more restrictive access modifier?
+
+No. An overriding method cannot reduce the visibility of the Parent method.
+
+For example, if the Parent method is public, the Child method must also be public.
+
+13. Can we change the return type while overriding?
+
+Yes, but only when the new return type is covariant (a subtype of the original reference return type). Primitive return types must match exactly.
+
+14. Can we override a method declared in an interface?
+
+Yes. A class implementing an interface provides implementations for its abstract methods and can override its default methods.
+
+15. Can we create an object of an interface?
+
+No. But we can create an interface reference pointing to an implementing class object.
+Runnable r = new Thread();
+
+
+14. Final Revision: Golden Rules
+These are the most important rules to remember before an interview.
+1. Instance methods: Follow the actual object type at runtime.
+2. Static methods: Follow the reference type at compile time.
+3. Instance variables: Follow the reference type at compile time.
+4. Method overloading: Same method name, different parameters.
+5. Method overriding: Child class provides a new implementation of an inherited instance method.
+6. Method hiding: Child class declares a static method with the same signature as a Parent static method.
+7. Field hiding: Parent and Child declare variables with the same name.
+8. Abstract class: Can have constructors, instance variables, abstract methods and concrete methods.
+9. Interface: Can have abstract, default, static and private methods, but no constructors or ordinary instance fields.
+10. Multiple inheritance: Not supported through classes, but supported through interfaces.
+11. Private: Accessible only inside the declaring class.
+12. Default: Accessible within the same package.
+13. Protected: Accessible within the same package and through subclass inheritance across packages, subject to protected-access restrictions.
+14. Public: Accessible wherever the declaring class is accessible.
+15. this: Refers to the current object.
+16. super: Accesses the immediate Parent class implementation or constructor.
+17. final variable: Cannot be reassigned after initialization.
+18. final method: Cannot be overridden.
+19. final class: Cannot be extended.
+20. Upcasting: Child object referenced by Parent type.
+21. Downcasting: Parent reference explicitly converted to Child type; the actual object must be compatible.

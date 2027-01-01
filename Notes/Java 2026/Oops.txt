@@ -2,35 +2,6 @@
 ---------------------------OOPS------------------------------------------------
 
 
------Doubt-----
-
-access modifiers question doubt
-dynamic binding
-
-
---------------
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ----------------Anonymous Objects----------------------
@@ -162,7 +133,7 @@ It is useful when parent and child classes contain members with the same name.
 
 -----------------------
 Upcasting
-
+Upcasting means converting a Child reference into a Parent reference.
 Payment payment = new UpiPayment();
 
 Assigning a child object to a parent or interface reference is called upcasting.
@@ -175,6 +146,7 @@ Assigning a child object to a parent or interface reference is called upcasting.
 -------------------------
 
 Downcasting
+Downcasting means converting a Parent reference back into a Child reference.
 Payment payment = new UpiPayment();
 
 UpiPayment upi = (UpiPayment) payment;
@@ -193,7 +165,126 @@ It can contain:
 - Abstract methods.
 - Concrete methods.
 - Constructors.
-- Instance variables.
+- Instance & Static fields.
 - Static members.
 - Final methods.
 - Private methods.
+Initialization blocks.
+
+
+
+---------------------------------------
+Concrete Method
+A concrete method is simply a method that has a body (implementation).
+
+A default method is a concrete instance method declared inside an interface using the default keyword.
+
+---------------------------------------
+
+Abstract method :-
+
+An abstract method in Java is a method declared without a body (implementation) that forces any concrete subclass to provide its own implementation.
+It can extend only one class and implement multiple interface at a time.
+
+One class + multiple interface
+
+It contain:-
+Abstract and concrete method.
+Instance and static variables
+public,private,protected,default members.
+constructors
+Static block,initialization blocks.
+static and final method
+
+
+
+-----------------------------------------
+Interface:
+
+An interface in Java can contain constants, abstract methods, default methods, static methods, and private helper methods—but it cannot contain instance fields or constructors.
+
+It contain:-
+concrete method
+default method with implementations.
+Static method
+private method
+abstract method
+
+
+
+Note:- We can not override the static method  inside abstract class , normal class , or interface.
+
+
+
+
+-----------------------------------------
+
+Method dispatch:-
+Method dispatch is the process Java uses to decide which version of an overridden method to execute when a method is called through a parent reference (Parent obj = new Child();).
+Because this decision happens while the program is actively running rather than during compilation, it is called Dynamic Method Dispatch (or Runtime Polymorphism).
+
+How Method Dispatch Works
+
+When you write Parent obj = new Child(); and call obj.show(), two versions of show() exist—one in Parent and one in Child.
+1. Compile Time: The compiler checks the reference type (Parent) just to verify that a show() method actually exists so the code is valid. It does not pick the code to run yet.
+2. Runtime (Method Dispatch): When the program runs, the JVM looks at the actual object in memory (new Child()), finds Child's version of show(), and executes it.
+
+
+
+
+
+------------------------------------------------
+
+Dynamic binding:-
+
+What is Dynamic Binding?
+Dynamic Binding means the method implementation to execute is determined at runtime rather than being fixed based on the reference type at compile time.
+
+Consider:
+Parent obj = new Child();
+
+obj.show();
+
+
+At compile time:
+- Java checks whether show() exists in the Parent class.
+- It verifies that the method can be accessed.
+- It confirms that the method call is valid.
+But Java does not permanently bind this call to Parent.show().
+
+Why?
+
+Because the actual object is Child.
+
+Therefore, the final method implementation is determined at runtime.
+
+This behaviour is called Dynamic Binding (also known as late binding).
+
+Remember: Dynamic Binding is the mechanism or rule of deciding the method implementation at runtime.
+
+
+
+
+
+---------------------------------------------------
+
+Dynamic Method Dispatch:-
+
+Dynamic Method Dispatch is the process through which Java selects and executes the appropriate overridden instance method at runtime.
+
+Let's use the same example:
+Parent obj = new Child();
+
+obj.show();
+
+Output:- child method
+
+At runtime:
+1. JVM knows that obj refers to a Child object.
+2. It identifies the overridden show() method.
+3. It executes the Child class implementation.
+
+
+Note;-
+- Dynamic Binding: The concept that the method implementation is determined at runtime.
+- Dynamic Method Dispatch: The mechanism/process that selects and invokes the appropriate overridden method at runtime.
